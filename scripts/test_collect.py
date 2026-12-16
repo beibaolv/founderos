@@ -69,12 +69,39 @@ class AnalysisTests(unittest.TestCase):
         from analyze import build
         d=collect(fixture,clock=CLOCK);a=build(d)
         self.assertEqual(a["counts"]["registered"],48)
-        self.assertEqual(a["counts"]["evidenceDisposition"],39)
+        self.assertEqual(a["counts"]["evidenceDisposition"],44)
         self.assertEqual(a["counts"]["review"]+a["counts"]["context"],len(d["observations"]))
         self.assertEqual(a["counts"]["go"],0)
         self.assertEqual(len(a["candidates"]),7)
         self.assertTrue(all(len(x["gates"])==6 for x in a["candidates"]))
         self.assertTrue(all(x["deltas"]["7"] is None for x in a["githubTrends"]))
+    def test_commercial_context_and_unknown_gates(self):
+        from analyze import build
+        a=build(collect(fixture,clock=CLOCK))
+        rows={x['evidenceId']:x for x in a['commercialEvidence']}
+        self.assertEqual(set(rows),{'T4','T5','T6'})
+        self.assertEqual(rows['T6']['revenue30dUSD'],360)
+        self.assertEqual(rows['T6']['mrrUSD'],324)
+        self.assertEqual(rows['T6']['revenue30dGrowthPct'],393)
+        self.assertIsNone(rows['T4']['revenue30dGrowthPct'])
+        self.assertTrue(all(x['arrUSD'] is None and x['scope']=='adjacent-product' for x in rows.values()))
+        construction=next(c for c in a['candidates'] if c['id']=='construction')
+        self.assertEqual(construction['verdict'],'VALIDATE')
+        self.assertIn('未知',construction['gates']['低饱和度'])
+        self.assertIn('未验证目标付款',construction['gates']['付费证明'])
+        self.assertEqual(set(construction['commercialContextIds']),{'T5'})
+    def test_commercial_rejects_budget_price_growth_and_mismatched_unit(self):
+        from analyze import commercial_context
+        import copy,json
+        from pathlib import Path
+        e=next(x for x in json.loads((Path(__file__).resolve().parents[1]/'research/round.json').read_text())['evidence'] if x['id']=='T4')
+        for kind in ('budget','price','growth','adoption'):
+            bad=dict(e,kind=kind)
+            with self.assertRaises(ValueError):commercial_context([bad])
+        for field,value in [('arrUSD',2460),('revenue30dGrowthPct',50),('scope','direct-payment'),('mrrUSD',True)]:
+            bad=copy.deepcopy(e);bad['commercial'][field]=value
+            with self.assertRaises(ValueError):commercial_context([bad])
+        with self.assertRaises(ValueError):commercial_context([dict(e,value=999)])
     def test_exact_history_and_acceleration(self):
         from analyze import build
         d=collect(fixture,clock=CLOCK)
@@ -110,3 +137,4 @@ class DiscoveryTests(unittest.TestCase):
         ids=[x['id'] for x in a['registry']['entities']];self.assertEqual(len(ids),len(set(ids)))
         self.assertTrue(all(x['periods']==1 for x in a['registry']['entities']))
 if __name__=="__main__":unittest.main()
+

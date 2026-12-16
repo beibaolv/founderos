@@ -1,8 +1,9 @@
 """V2.2 evidence coverage and opportunity triage. No network, no inferred revenue."""
-import json, re
+import json, re, math
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
 GATES=['长期痛点','付费证明','低饱和度','现有方案不足','AI 数量级改善','低平台替代风险']
@@ -38,10 +39,46 @@ def trends(data,history):
         accel=None if val(7) is None or val(14) is None else o['value']-2*val(7)+val(14)
         result.append(dict(id=observation_id(o),title=o['title'],url=o['url'],period=o['period'],total=o['value'],deltas=ds,acceleration7=accel,days=len(dates)))
     return result
+# V2.4a: only manually reviewed, payment-platform-attributed adjacent products.
+# A metric is not a payment by the candidate ICP. No derived ARR, profit or growth.
+COMMERCIAL_FIELDS=('mrrUSD','arrUSD','lifetimeRevenueUSD','revenue30dUSD','activeSubscriptions','revenue30dGrowthPct')
+COMMERCIAL_UNITS={'USD MRR':'mrrUSD','USD trailing 30d revenue':'revenue30dUSD','USD lifetime revenue':'lifetimeRevenueUSD'}
+def commercial_context(evidence):
+    rows=[]
+    for e in evidence:
+        if 'commercial' not in e:continue
+        c=e['commercial']
+        if (e['source']!='trustmrr' or e['kind']!='revenue'
+            or urlsplit(e['url']).hostname!='trustmrr.com'
+            or c.get('basis')!='platform-reported-payment-processor'
+            or c.get('scope')!='adjacent-product'
+            or c.get('processor') not in ('Stripe','Polar','RevenueCat','DodoPayment','LemonSqueezy')
+            or not e.get('period') or not e.get('observed')
+            or set(c)!=set(COMMERCIAL_FIELDS)|{'basis','scope','processor'}):
+            raise ValueError('invalid commercial provenance: '+e['id'])
+        for k in COMMERCIAL_FIELDS:
+            v=c[k]
+            if v is None:continue
+            if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or (k!='revenue30dGrowthPct' and v<0):
+                raise ValueError('invalid commercial metric: '+e['id'])
+        if c['activeSubscriptions'] is not None and type(c['activeSubscriptions']) is not int:
+            raise ValueError('subscription count must be an integer')
+        if c['arrUSD'] is not None:
+            raise ValueError('ARR not independently sourced in V2.4a')
+        if c['revenue30dGrowthPct'] is not None and (c['revenue30dUSD'] is None or c['revenue30dGrowthPct'] < -100):
+            raise ValueError('growth requires reported 30-day revenue and valid change')
+        metric=COMMERCIAL_UNITS.get(e['unit'])
+        if not metric or e['value'] is None or c[metric]!=e['value']:
+            raise ValueError('commercial display unit/value mismatch: '+e['id'])
+        rows.append(dict(evidenceId=e['id'],subject=e['subject'],period=e['period'],observed=e['observed'],url=e['url'],**c))
+    return rows
+
 def build(data,history=(),root=ROOT):
     round_=json.loads((root/'research/round.json').read_text()); candidates=json.loads((root/'research/candidates.json').read_text())
     ev={x['id']:x for x in round_['evidence']}
     assert len(ev)==len(round_['evidence']) and len(round_['audits'])==47
+    commercial=commercial_context(ev.values())
+    commercial_ids={x['evidenceId'] for x in commercial}
     audit={a['source']:a for a in data['audits']}; ids={x['id'] for x in candidates}
     assert len(ids)==len(candidates)
     for c in candidates:
@@ -60,9 +97,10 @@ def build(data,history=(),root=ROOT):
         gates=['有初步自述' if any(e['kind']=='pain' for e in support) else '缺直接痛点',
                '未验证目标付款（预算/相邻营收仅线索）','未知；需直接竞争与替代品比较',
                '假设；需实际工作流与差评验证','未实测','未知；需平台替代压力测试']
+        if c['id']=='construction':gates[2]='竞争反证：GCPay / Siteline 已服务相邻流程，住宅细分饱和度未知';gates[3]='未知：现有自动化已解决相邻步骤，目标缺口需对照测试'
         if c['id']=='generic':gates[2]='反证：成熟供给与低收入';gates[3]='反证：现有产品已覆盖部分工作流'
         assessed.append({**c,'verdict':'HOLD' if c['id']=='generic' else 'RESEARCH' if c['id'] in ('archive','cfo','homewarranty') else 'VALIDATE',
-            'gates':dict(zip(GATES,gates)),'sourceFamilies':family,'evidence':[ev[i] for i in c['ids']],
+            'commercialContextIds':[i for i in c['ids'] if i in commercial_ids], 'gates':dict(zip(GATES,gates)),'sourceFamilies':family,'evidence':[ev[i] for i in c['ids']],
             'liveContextIds':[x['id'] for x in obs if c['id'] in x['candidateIds']]})
     referenced={i for c in candidates for i in c['ids']}
     research=[dict(e,candidateIds=[c['id'] for c in candidates if e['id'] in c['ids']],disposition='reviewed' if e['id'] in referenced else 'market-context' if e['id']=='G6' else 'review',reason='总体流量降幅是规模不等于增长的反证，不能据此立项' if e['id']=='G6' else '已进入明确机会判断' if e['id'] in referenced else '需进一步分析') for e in ev.values()]
@@ -72,8 +110,9 @@ def build(data,history=(),root=ROOT):
         source_rows.append(dict(id=a['id'],name=a['name'],manualStatus=a['status'],evidenceCount=count,apiStatus=auto['status'] if auto else 'not-connected',liveCount=auto['count'] if auto else 0,limitation=a['limitation'],nextAction='核查失败；保留历史' if auto and auto['status']=='failed' else '继续同期追踪与质量审查' if auto else a['required'],url=a['url']))
     extra=audit.get('stackexchange')
     source_rows.append(dict(id='stackexchange',name='Stack Exchange (公开聚合)',manualStatus='new',evidenceCount=0,apiStatus=extra['status'] if extra else 'not-collected',liveCount=extra['count'] if extra else 0,limitation='限定社区关键词提问数，非市场需求规模或付费；不存储个人身份/正文',nextAction='验证真实场景和独立付费' if extra and extra['status']=='ok' else '核查失败；保留历史',url='https://api.stackexchange.com/docs/advanced-search'))
-    return dict(schemaVersion=1,asOf=data['asOf'],researchAsOf=round_['asOf'],sourceCoverage=source_rows,observations=obs,researchEvidence=research,candidates=assessed,githubTrends=trends(data,history),counts=dict(registered=len(source_rows),apiOk=sum(x['apiStatus']=='ok' for x in source_rows),evidence=len(research),evidenceDisposition=sum(x['disposition']!='review' for x in research),observation=len(obs),context=sum(x['disposition']=='context' for x in obs),review=sum(x['disposition']=='review' for x in obs),go=0))
+    return dict(schemaVersion=1,asOf=data['asOf'],researchAsOf=round_['asOf'],sourceCoverage=source_rows,observations=obs,researchEvidence=research,commercialEvidence=commercial,commercialPolicy='相邻产品平台报告；不视为目标客户付费。未知 ARR/增长为 null；不推算利润。',candidates=assessed,githubTrends=trends(data,history),counts=dict(registered=len(source_rows),apiOk=sum(x['apiStatus']=='ok' for x in source_rows),evidence=len(research),evidenceDisposition=sum(x['disposition']!='review' for x in research),observation=len(obs),context=sum(x['disposition']=='context' for x in obs),review=sum(x['disposition']=='review' for x in obs),go=0))
 if __name__=='__main__':
     import sys
     d=Path(sys.argv[1]); latest=json.loads(d.read_text()); history=[json.loads(p.read_text()) for p in sorted(d.parent.glob('history/*.json'))]
     print(json.dumps(build(latest,history),ensure_ascii=False,indent=2))
+
