@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "mode": "live-public-api",
-  "asOf": "2026-12-16T15:39:40.515452+00:00",
+  "asOf": "2026-12-16T16:11:33.012257+00:00",
   "audits": [
     {
       "source": "appstore",
       "name": "Apple RSS",
-      "status": "ok",
-      "count": 20,
+      "status": "failed",
+      "count": 0,
       "docs": "https://rss.marketingtools.apple.com/",
       "method": "public documented endpoint",
-      "error": null
+      "error": "TimeoutError"
     },
     {
       "source": "github",
@@ -56,353 +56,62 @@
       "docs": "https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/api/generic-registry-api.md",
       "method": "public documented endpoint",
       "error": null
+    },
+    {
+      "source": "wordpress",
+      "name": "WordPress.org Plugins API",
+      "status": "ok",
+      "count": 15,
+      "docs": "https://developer.wordpress.org/reference/functions/plugins_api/",
+      "method": "public documented endpoint",
+      "error": null
     }
   ],
   "observations": [
-    {
-      "source": "appstore",
-      "key": "6753807741",
-      "title": "frenzy - friends only",
-      "metric": "rank",
-      "value": 1,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/frenzy-friends-only/id6753807741",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6760173601",
-      "title": "Muse from Meta",
-      "metric": "rank",
-      "value": 2,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/muse-from-meta/id6760173601",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6741796873",
-      "title": "TikTok Pro - Events",
-      "metric": "rank",
-      "value": 3,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/tiktok-pro-events/id6741796873",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6448311069",
-      "title": "ChatGPT",
-      "metric": "rank",
-      "value": 4,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/chatgpt/id6448311069",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6767364919",
-      "title": "Trump Accounts: Official App",
-      "metric": "rank",
-      "value": 5,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/trump-accounts-official-app/id6767364919",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6473753684",
-      "title": "Claude by Anthropic",
-      "metric": "rank",
-      "value": 6,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "632064380",
-      "title": "Vinted: Pre-loved marketplace",
-      "metric": "rank",
-      "value": 7,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/vinted-pre-loved-marketplace/id632064380",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6768593043",
-      "title": "BlinkDrama - HD Short Dramas",
-      "metric": "rank",
-      "value": 8,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/blinkdrama-hd-short-dramas/id6768593043",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6754134922",
-      "title": "PineDrama - Short Dramas",
-      "metric": "rank",
-      "value": 9,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/pinedrama-short-dramas/id6754134922",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "1223471316",
-      "title": "Shop: Track, Pay, Discover",
-      "metric": "rank",
-      "value": 10,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6477489729",
-      "title": "Google Gemini",
-      "metric": "rank",
-      "value": 11,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/google-gemini/id6477489729",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6446202561",
-      "title": "KICK - Live Streaming",
-      "metric": "rank",
-      "value": 12,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/kick-live-streaming/id6446202561",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "1500855883",
-      "title": "CapCut: Video & Photo Editor",
-      "metric": "rank",
-      "value": 13,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "284815942",
-      "title": "Google",
-      "metric": "rank",
-      "value": 14,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/google/id284815942",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "535886823",
-      "title": "Google Chrome",
-      "metric": "rank",
-      "value": 15,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/google-chrome/id535886823",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "333903271",
-      "title": "X",
-      "metric": "rank",
-      "value": 16,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/x/id333903271",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6803276000",
-      "title": "Claude Duet by Anthropic",
-      "metric": "rank",
-      "value": 17,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/claude-duet-by-anthropic/id6803276000",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "422689480",
-      "title": "Gmail - Email by Google",
-      "metric": "rank",
-      "value": 18,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/gmail-email-by-google/id422689480",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "6446901002",
-      "title": "Threads",
-      "metric": "rank",
-      "value": 19,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/threads/id6446901002",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "appstore",
-      "key": "835599320",
-      "title": "TikTok - Videos, Shop & LIVE",
-      "metric": "rank",
-      "value": 20,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "scope": "US Apple apps top-free",
-      "url": "https://apps.apple.com/us/app/tiktok-videos-shop-live/id835599320",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
     {
       "source": "github",
       "key": "1177402105",
       "title": "heygen-com/hyperframes",
       "metric": "stars",
-      "value": 108080,
+      "value": 108112,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/heygen-com/hyperframes",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1024554267",
       "title": "NousResearch/hermes-agent",
       "metric": "stars",
-      "value": 273434,
+      "value": 273447,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/NousResearch/hermes-agent",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "846698999",
       "title": "aaif-goose/goose",
       "metric": "stars",
-      "value": 57747,
+      "value": 57748,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/aaif-goose/goose",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
@@ -414,175 +123,175 @@
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/docling-project/docling",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "262296122",
       "title": "PaddlePaddle/PaddleOCR",
       "metric": "stars",
-      "value": 94553,
+      "value": 94554,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/PaddlePaddle/PaddleOCR",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1481116531",
       "title": "wrong-nebula/sculta",
       "metric": "stars",
-      "value": 29553,
+      "value": 29595,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/wrong-nebula/sculta",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1459971684",
       "title": "erkamyaman/rust-anything",
       "metric": "stars",
-      "value": 17041,
+      "value": 17047,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/erkamyaman/rust-anything",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1497050842",
       "title": "walidboulanouar/freefall",
       "metric": "stars",
-      "value": 15370,
+      "value": 15696,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/walidboulanouar/freefall",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1489890511",
       "title": "tiann/iDroid",
       "metric": "stars",
-      "value": 14562,
+      "value": 14579,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/tiann/iDroid",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1461163610",
       "title": "microsoft/FreeHand",
       "metric": "stars",
-      "value": 12514,
+      "value": 12520,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/microsoft/FreeHand",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1486230957",
       "title": "skuza-oss/vodka",
       "metric": "stars",
-      "value": 12098,
+      "value": 12131,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/skuza-oss/vodka",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1471593203",
       "title": "rokartur/rscode",
       "metric": "stars",
-      "value": 11510,
+      "value": 11532,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/rokartur/rscode",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1473500322",
       "title": "gary23w/f-ck_data_brokers",
       "metric": "stars",
-      "value": 9888,
+      "value": 9907,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/gary23w/f-ck_data_brokers",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1474889702",
       "title": "nvdriver/nvdriver",
       "metric": "stars",
-      "value": 9022,
+      "value": 9030,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/nvdriver/nvdriver",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "github",
       "key": "1471422729",
       "title": "alesha-pro/llm.asm",
       "metric": "stars",
-      "value": 8680,
+      "value": 8686,
       "unit": "stars",
       "period": "2026-12-16",
       "scope": "public repository cumulative",
       "url": "https://github.com/alesha-pro/llm.asm",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "npm",
@@ -594,10 +303,10 @@
       "period": "2026-12-09/2026-12-15",
       "scope": "rolling last-week 7-day window",
       "url": "https://api.npmjs.org/downloads/point/last-week/pdf-parse",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-09/2026-12-15"
     },
     {
       "source": "npm",
@@ -609,10 +318,10 @@
       "period": "2026-12-09/2026-12-15",
       "scope": "rolling last-week 7-day window",
       "url": "https://api.npmjs.org/downloads/point/last-week/@types/pdf-parse",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-09/2026-12-15"
     },
     {
       "source": "npm",
@@ -624,10 +333,10 @@
       "period": "2026-12-09/2026-12-15",
       "scope": "rolling last-week 7-day window",
       "url": "https://api.npmjs.org/downloads/point/last-week/playwright",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-09/2026-12-15"
     },
     {
       "source": "npm",
@@ -639,10 +348,10 @@
       "period": "2026-12-09/2026-12-15",
       "scope": "rolling last-week 7-day window",
       "url": "https://api.npmjs.org/downloads/point/last-week/zod",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-09/2026-12-15"
     },
     {
       "source": "npm",
@@ -654,37 +363,67 @@
       "period": "2026-12-09/2026-12-15",
       "scope": "rolling last-week 7-day window",
       "url": "https://api.npmjs.org/downloads/point/last-week/n8n",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "hn",
-      "key": "50919789",
-      "title": "Decoupling the Unix Dynamic Linker from the C Library",
-      "metric": "score",
-      "value": 78,
-      "unit": "points",
-      "period": "2026-12-16",
-      "scope": "HN top 10 story score",
-      "url": "https://news.ycombinator.com/item?id=50919789",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-09/2026-12-15"
     },
     {
       "source": "hn",
       "key": "50920167",
       "title": "Micron and Apple expand partnership with American-made memory",
       "metric": "score",
-      "value": 46,
+      "value": 117,
       "unit": "points",
       "period": "2026-12-16",
       "scope": "HN top 10 story score",
       "url": "https://news.ycombinator.com/item?id=50920167",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
+    },
+    {
+      "source": "hn",
+      "key": "50920909",
+      "title": "Opensky – The best open-source alternative to OpenAI Skydive",
+      "metric": "score",
+      "value": 62,
+      "unit": "points",
+      "period": "2026-12-16",
+      "scope": "HN top 10 story score",
+      "url": "https://news.ycombinator.com/item?id=50920909",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
+    },
+    {
+      "source": "hn",
+      "key": "50919789",
+      "title": "Decoupling the Unix Dynamic Linker from the C Library",
+      "metric": "score",
+      "value": 98,
+      "unit": "points",
+      "period": "2026-12-16",
+      "scope": "HN top 10 story score",
+      "url": "https://news.ycombinator.com/item?id=50919789",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
+    },
+    {
+      "source": "hn",
+      "key": "50921547",
+      "title": "Gemini Titanium",
+      "metric": "score",
+      "value": 18,
+      "unit": "points",
+      "period": "2026-12-16",
+      "scope": "HN top 10 story score",
+      "url": "https://news.ycombinator.com/item?id=50921547",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
       "comparison": "baseline",
       "previousPeriod": null
@@ -694,117 +433,87 @@
       "key": "50918356",
       "title": "Ubiquiti Introduces UniFi Remote and Hardware KVM",
       "metric": "score",
-      "value": 127,
+      "value": 152,
       "unit": "points",
       "period": "2026-12-16",
       "scope": "HN top 10 story score",
       "url": "https://news.ycombinator.com/item?id=50918356",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "hn",
       "key": "50917360",
       "title": "Volumetric clouds in WebGL 2, rendered in real time in the browser",
       "metric": "score",
-      "value": 300,
+      "value": 325,
       "unit": "points",
       "period": "2026-12-16",
       "scope": "HN top 10 story score",
       "url": "https://news.ycombinator.com/item?id=50917360",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "hn",
       "key": "50912948",
       "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
       "metric": "score",
-      "value": 889,
+      "value": 906,
       "unit": "points",
       "period": "2026-12-16",
       "scope": "HN top 10 story score",
       "url": "https://news.ycombinator.com/item?id=50912948",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "hn",
-      "key": "50920909",
-      "title": "Opensky – The best open-source alternative to OpenAI Skydive",
-      "metric": "score",
-      "value": 11,
-      "unit": "points",
-      "period": "2026-12-16",
-      "scope": "HN top 10 story score",
-      "url": "https://news.ycombinator.com/item?id=50920909",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "hn",
       "key": "50906571",
       "title": "Researcher releases iOS zero-day after no response from Apple",
       "metric": "score",
-      "value": 2394,
+      "value": 2410,
       "unit": "points",
       "period": "2026-12-16",
       "scope": "HN top 10 story score",
       "url": "https://news.ycombinator.com/item?id=50906571",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "hn",
       "key": "50914441",
       "title": "AI attack tools are making margin calls on tech debt",
       "metric": "score",
-      "value": 369,
+      "value": 388,
       "unit": "points",
       "period": "2026-12-16",
       "scope": "HN top 10 story score",
       "url": "https://news.ycombinator.com/item?id=50914441",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "hn",
-      "key": "50887950",
-      "title": "WD TrackFlex switches between conventional and shingled capacity levels",
+      "key": "50919046",
+      "title": "OpenAI: Dynamic Weird Machine Programming",
       "metric": "score",
-      "value": 17,
+      "value": 19,
       "unit": "points",
       "period": "2026-12-16",
       "scope": "HN top 10 story score",
-      "url": "https://news.ycombinator.com/item?id=50887950",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
-      "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
-    },
-    {
-      "source": "hn",
-      "key": "50873515",
-      "title": "Myths of Maths: The Golden Ratio",
-      "metric": "score",
-      "value": 134,
-      "unit": "points",
-      "period": "2026-12-16",
-      "scope": "HN top 10 story score",
-      "url": "https://news.ycombinator.com/item?id=50873515",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "url": "https://news.ycombinator.com/item?id=50919046",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
       "comparison": "baseline",
       "previousPeriod": null
@@ -819,10 +528,10 @@
       "period": "2026-12-16",
       "scope": "Hub reported model downloads; search OCR",
       "url": "https://huggingface.co/baidu/Unlimited-OCR",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "huggingface",
@@ -834,10 +543,10 @@
       "period": "2026-12-16",
       "scope": "Hub reported model downloads; search OCR",
       "url": "https://huggingface.co/zai-org/GLM-OCR",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "huggingface",
@@ -849,10 +558,10 @@
       "period": "2026-12-16",
       "scope": "Hub reported model downloads; search OCR",
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "huggingface",
@@ -864,10 +573,10 @@
       "period": "2026-12-16",
       "scope": "Hub reported model downloads; search OCR",
       "url": "https://huggingface.co/datalab-to/chandra-ocr-2",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "huggingface",
@@ -879,10 +588,10 @@
       "period": "2026-12-16",
       "scope": "Hub reported model downloads; search OCR",
       "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_server_det",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "huggingface",
@@ -894,10 +603,10 @@
       "period": "2026-12-16",
       "scope": "Hub reported model downloads; search OCR",
       "url": "https://huggingface.co/datalab-to/surya-ocr-2.5",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "huggingface",
@@ -909,10 +618,10 @@
       "period": "2026-12-16",
       "scope": "Hub reported model downloads; search OCR",
       "url": "https://huggingface.co/baidu/Unlimited-OCR-2",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "huggingface",
@@ -924,10 +633,10 @@
       "period": "2026-12-16",
       "scope": "Hub reported model downloads; search OCR",
       "url": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "huggingface",
@@ -939,10 +648,10 @@
       "period": "2026-12-16",
       "scope": "Hub reported model downloads; search OCR",
       "url": "https://huggingface.co/datalab-to/surya-ocr-2-gguf",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "huggingface",
@@ -954,10 +663,10 @@
       "period": "2026-12-16",
       "scope": "Hub reported model downloads; search OCR",
       "url": "https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -969,10 +678,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -984,10 +693,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -999,10 +708,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1014,10 +723,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1029,10 +738,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1044,10 +753,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1059,10 +768,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1074,10 +783,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1089,10 +798,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1104,10 +813,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1119,10 +828,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1134,10 +843,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1149,10 +858,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1164,10 +873,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1179,10 +888,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1194,10 +903,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1209,10 +918,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1224,10 +933,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1239,10 +948,10 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
-      "comparison": "baseline",
-      "previousPeriod": null
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
     },
     {
       "source": "mcp",
@@ -1254,7 +963,232 @@
       "period": "2026-12-16",
       "scope": "MCP Registry search invoice; latest version; first page",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
-      "observedAt": "2026-12-16T15:39:40.515452+00:00",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "same period; no delta",
+      "previousPeriod": "2026-12-16"
+    },
+    {
+      "source": "wordpress",
+      "key": "woocommerce-pdf-invoices-packing-slips",
+      "title": "PDF Invoices &amp; Packing Slips for WooCommerce",
+      "metric": "activeInstalls",
+      "value": 300000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/woocommerce-pdf-invoices-packing-slips/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "woocommerce-delivery-notes",
+      "title": "Print Invoice &amp; Delivery Notes for WooCommerce",
+      "metric": "activeInstalls",
+      "value": 30000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/woocommerce-delivery-notes/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "pepro-ultimate-invoice",
+      "title": "PeproDev Ultimate Invoice",
+      "metric": "activeInstalls",
+      "value": 5000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/pepro-ultimate-invoice/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "invoice-gateway-for-woocommerce",
+      "title": "Invoice Gateway for WooCommerce &#8211; Invoice Payment Gateway",
+      "metric": "activeInstalls",
+      "value": 2000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/invoice-gateway-for-woocommerce/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "webappick-pdf-invoice-for-woocommerce",
+      "title": "PDF Invoices &amp; Packing Slips for WooCommerce – Challan Invoice Plugin",
+      "metric": "activeInstalls",
+      "value": 5000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/webappick-pdf-invoice-for-woocommerce/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "print-invoices-packing-slip-labels-for-woocommerce",
+      "title": "WebToffee WooCommerce PDF Invoices, Packing Slips, Delivery Notes &amp; Shipping Labels",
+      "metric": "activeInstalls",
+      "value": 50000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/print-invoices-packing-slip-labels-for-woocommerce/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "sliced-invoices",
+      "title": "Sliced Invoices &#8211; WordPress Invoice Plugin",
+      "metric": "activeInstalls",
+      "value": 4000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/sliced-invoices/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "easy-invoice",
+      "title": "Easy Invoice – Invoice Generator, PDF Quotes &amp; Payments",
+      "metric": "activeInstalls",
+      "value": 600,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/easy-invoice/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "wc-invoice-gateway",
+      "title": "Invoice Payment Gateway for WooCommerce",
+      "metric": "activeInstalls",
+      "value": 2000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/wc-invoice-gateway/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "zero-bs-crm",
+      "title": "Jetpack CRM &#8211; Clients, Leads, Invoices, Billing, Email Marketing, &amp; Automation",
+      "metric": "activeInstalls",
+      "value": 30000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/zero-bs-crm/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "jetpack",
+      "title": "Jetpack &#8211; AI Agents &amp; MCP, Security, Backup &amp; Analytics",
+      "metric": "activeInstalls",
+      "value": 3000000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/jetpack/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "flexible-invoices",
+      "title": "Flexible PDF Invoices for WooCommerce &amp; WordPress",
+      "metric": "activeInstalls",
+      "value": 6000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/flexible-invoices/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "woocommerce-jetpack",
+      "title": "Booster for WooCommerce – PDF Invoices, Abandoned Cart, Variation Swatches &amp; 100+ Tools",
+      "metric": "activeInstalls",
+      "value": 30000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/woocommerce-jetpack/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "erp-pdf-invoice",
+      "title": "PDF invoice for WP ERP",
+      "metric": "activeInstalls",
+      "value": 1000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/erp-pdf-invoice/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
+      "delta": null,
+      "comparison": "baseline",
+      "previousPeriod": null
+    },
+    {
+      "source": "wordpress",
+      "key": "pdf-invoice-japan-for-woocommerce",
+      "title": "PDF Invoice Japan for WooCommerce",
+      "metric": "activeInstalls",
+      "value": 300,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "url": "https://wordpress.org/plugins/pdf-invoice-japan-for-woocommerce/",
+      "observedAt": "2026-12-16T16:11:33.012257+00:00",
       "delta": null,
       "comparison": "baseline",
       "previousPeriod": null
@@ -1262,54 +1196,12 @@
   ],
   "signals": [
     {
-      "source": "appstore",
-      "key": "6753807741",
-      "title": "frenzy - friends only",
-      "metric": "rank",
-      "scope": "US Apple apps top-free",
-      "value": 1,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "delta": null,
-      "url": "https://apps.apple.com/us/app/frenzy-friends-only/id6753807741",
-      "assessment": "榜单名次：验证需求及竞争，不代表收入",
-      "verdict": "RESEARCH"
-    },
-    {
-      "source": "appstore",
-      "key": "6760173601",
-      "title": "Muse from Meta",
-      "metric": "rank",
-      "scope": "US Apple apps top-free",
-      "value": 2,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "delta": null,
-      "url": "https://apps.apple.com/us/app/muse-from-meta/id6760173601",
-      "assessment": "榜单名次：验证需求及竞争，不代表收入",
-      "verdict": "RESEARCH"
-    },
-    {
-      "source": "appstore",
-      "key": "6741796873",
-      "title": "TikTok Pro - Events",
-      "metric": "rank",
-      "scope": "US Apple apps top-free",
-      "value": 3,
-      "unit": "rank",
-      "period": "2026-12-16",
-      "delta": null,
-      "url": "https://apps.apple.com/us/app/tiktok-pro-events/id6741796873",
-      "assessment": "榜单名次：验证需求及竞争，不代表收入",
-      "verdict": "RESEARCH"
-    },
-    {
       "source": "github",
       "key": "1024554267",
       "title": "NousResearch/hermes-agent",
       "metric": "stars",
       "scope": "public repository cumulative",
-      "value": 273434,
+      "value": 273447,
       "unit": "stars",
       "period": "2026-12-16",
       "delta": null,
@@ -1323,7 +1215,7 @@
       "title": "heygen-com/hyperframes",
       "metric": "stars",
       "scope": "public repository cumulative",
-      "value": 108080,
+      "value": 108112,
       "unit": "stars",
       "period": "2026-12-16",
       "delta": null,
@@ -1337,7 +1229,7 @@
       "title": "PaddlePaddle/PaddleOCR",
       "metric": "stars",
       "scope": "public repository cumulative",
-      "value": 94553,
+      "value": 94554,
       "unit": "stars",
       "period": "2026-12-16",
       "delta": null,
@@ -1393,7 +1285,7 @@
       "title": "Researcher releases iOS zero-day after no response from Apple",
       "metric": "score",
       "scope": "HN top 10 story score",
-      "value": 2394,
+      "value": 2410,
       "unit": "points",
       "period": "2026-12-16",
       "delta": null,
@@ -1407,7 +1299,7 @@
       "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
       "metric": "score",
       "scope": "HN top 10 story score",
-      "value": 889,
+      "value": 906,
       "unit": "points",
       "period": "2026-12-16",
       "delta": null,
@@ -1421,7 +1313,7 @@
       "title": "AI attack tools are making margin calls on tech debt",
       "metric": "score",
       "scope": "HN top 10 story score",
-      "value": 369,
+      "value": 388,
       "unit": "points",
       "period": "2026-12-16",
       "delta": null,
@@ -1512,6 +1404,48 @@
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
       "assessment": "生态供给：需验证真实使用与竞争",
       "verdict": "RESEARCH"
+    },
+    {
+      "source": "wordpress",
+      "key": "jetpack",
+      "title": "Jetpack &#8211; AI Agents &amp; MCP, Security, Backup &amp; Analytics",
+      "metric": "activeInstalls",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "value": 3000000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "delta": null,
+      "url": "https://wordpress.org/plugins/jetpack/",
+      "assessment": "插件采用量代理：舍入统计，非付费或实际活跃客户",
+      "verdict": "RESEARCH"
+    },
+    {
+      "source": "wordpress",
+      "key": "woocommerce-pdf-invoices-packing-slips",
+      "title": "PDF Invoices &amp; Packing Slips for WooCommerce",
+      "metric": "activeInstalls",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "value": 300000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "delta": null,
+      "url": "https://wordpress.org/plugins/woocommerce-pdf-invoices-packing-slips/",
+      "assessment": "插件采用量代理：舍入统计，非付费或实际活跃客户",
+      "verdict": "RESEARCH"
+    },
+    {
+      "source": "wordpress",
+      "key": "print-invoices-packing-slip-labels-for-woocommerce",
+      "title": "WebToffee WooCommerce PDF Invoices, Packing Slips, Delivery Notes &amp; Shipping Labels",
+      "metric": "activeInstalls",
+      "scope": "WordPress plugin search invoice; first page; platform rounded count",
+      "value": 50000,
+      "unit": "active installs",
+      "period": "2026-12-16",
+      "delta": null,
+      "url": "https://wordpress.org/plugins/print-invoices-packing-slip-labels-for-woocommerce/",
+      "assessment": "插件采用量代理：舍入统计，非付费或实际活跃客户",
+      "verdict": "RESEARCH"
     }
   ],
   "notAutomated": {
@@ -1522,5 +1456,3501 @@
     "appfigures": "plan/API authorization required",
     "openrouter": "no verified app-ranking API in this collector"
   },
-  "opportunityStatus": "Evidence only. No automatic GO or payment claims."
+  "opportunityStatus": "Evidence only. No automatic GO or payment claims.",
+  "intelligence": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-16T16:11:33.012257+00:00",
+    "researchAsOf": "2026-12-16",
+    "sourceCoverage": [
+      {
+        "id": "appstore",
+        "name": "App Store",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "failed",
+        "liveCount": 0,
+        "limitation": "榜单不等于下载或收入；地区、类别、榜单口径一致",
+        "nextAction": "核查失败；保留历史",
+        "url": "https://apps.apple.com/us/iphone/room/6845065712"
+      },
+      {
+        "id": "toolify",
+        "name": "Toolify",
+        "manualStatus": "sample",
+        "evidenceCount": 2,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "访问量估算非收入，广告/提交偏差；勿未经许可抓取",
+        "nextAction": "公开排名人工/授权导出",
+        "url": "https://www.toolify.ai/Best-trending-ai-tools"
+      },
+      {
+        "id": "taaft",
+        "name": "There's An AI For That",
+        "manualStatus": "failed",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "目录曝光非实际活跃用户；API及许可待确认",
+        "nextAction": "公开目录研究；授权导出待确认",
+        "url": "https://theresanaiforthat.com/"
+      },
+      {
+        "id": "producthunt",
+        "name": "Product Hunt",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "API默认非商业；投票非活跃或收入；速率限制",
+        "nextAction": "GraphQL API，需 token 及商业许可；人工研究",
+        "url": "https://www.producthunt.com/products/veryfi"
+      },
+      {
+        "id": "aicpb",
+        "name": "AICPB",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "访问量估算；与其他流量源不能直接拼接；注明榜单范围",
+        "nextAction": "公开月榜人工采样；授权导出待确认",
+        "url": "https://www.aicpb.com/ai-rankings/products/global-ai-rankings/websites"
+      },
+      {
+        "id": "g2",
+        "name": "G2",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "评论样本偏差；商用及再分发权限待确认",
+        "nextAction": "官方 API 或授权导出，人工阅读公开页面",
+        "url": "https://vendor.g2.com/vendors/intuit/quickbooks-online"
+      },
+      {
+        "id": "reddit",
+        "name": "Reddit",
+        "manualStatus": "sample",
+        "evidenceCount": 8,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "API须批准，商业使用须书面许可；不自动抓取、不保存个人资料",
+        "nextAction": "仅合规人工研究或经批准的 API/授权数据",
+        "url": "https://www.reddit.com/r/smallbusiness/comments/1rwx1y8/how_do_you_currently_manage_invoices_that_come/"
+      },
+      {
+        "id": "trends",
+        "name": "Google Trends",
+        "manualStatus": "partial",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "相对指数非绝对搜索量；同一查询窗口、地域、尺度比较",
+        "nextAction": "公开界面导出；API alpha 申请",
+        "url": "https://trends.google.com/trending?hl=en-US"
+      },
+      {
+        "id": "googleplay",
+        "name": "Google Play",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://play.google.com/store/apps/details?gl=us&id=com.easyexpense"
+      },
+      {
+        "id": "futurepedia",
+        "name": "Futurepedia",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://www.futurepedia.io/tool/parseur"
+      },
+      {
+        "id": "uniquebase",
+        "name": "UniqueBase",
+        "manualStatus": "partial",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://uniquebase.ai/products"
+      },
+      {
+        "id": "betalist",
+        "name": "BetaList",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://betalist.com/browse/finance/billing"
+      },
+      {
+        "id": "indiehackers",
+        "name": "Indie Hackers",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://www.indiehackers.com/post/i-just-shipped-local-invoicing-in-my-open-source-shop-operations-app-4ipvPuguxuGNPWCXjqQs"
+      },
+      {
+        "id": "hn",
+        "name": "Hacker News",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "ok",
+        "liveCount": 10,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "继续同期追踪与质量审查",
+        "url": "https://news.ycombinator.com/item?id=46414858"
+      },
+      {
+        "id": "capterra",
+        "name": "Capterra",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://www.capterra.com/p/189398/QuickBooks-Online/reviews/"
+      },
+      {
+        "id": "alternativeto",
+        "name": "AlternativeTo",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://alternativeto.net/software/quickbooks/"
+      },
+      {
+        "id": "appsumo",
+        "name": "AppSumo",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://appsumo.com/products/getinvoice/"
+      },
+      {
+        "id": "github",
+        "name": "GitHub · Star Growth",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "ok",
+        "liveCount": 15,
+        "limitation": "Star非用户或收入；榜单新增与净变化不同；不查询个人星标者；注意刷星及项目迁移",
+        "nextAction": "继续同期追踪与质量审查",
+        "url": "https://github.com/trending"
+      },
+      {
+        "id": "huggingface",
+        "name": "Hugging Face",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "ok",
+        "liveCount": 10,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "继续同期追踪与质量审查",
+        "url": "https://huggingface.co/collections/davanstrien/ocr-documents"
+      },
+      {
+        "id": "openrouter",
+        "name": "OpenRouter Apps & Agents",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "Token非人数/收入，不同Tokenizer不直接比较；自选覆盖",
+        "nextAction": "公开榜单；授权app-rankings API",
+        "url": "https://openrouter.ai/apps"
+      },
+      {
+        "id": "mcp",
+        "name": "MCP Registry",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "ok",
+        "liveCount": 20,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "继续同期追踪与质量审查",
+        "url": "https://prod.registry.modelcontextprotocol.io/"
+      },
+      {
+        "id": "npm",
+        "name": "npm",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "ok",
+        "liveCount": 5,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "继续同期追踪与质量审查",
+        "url": "https://www.npmjs.com/package/%40types/pdf-parse?activeTab=code"
+      },
+      {
+        "id": "chrome",
+        "name": "Chrome Web Store",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://chromewebstore.google.com/detail/receipt-export-pro/hneafaapadbemchhbmepclbcheemdiae"
+      },
+      {
+        "id": "shopify",
+        "name": "Shopify App Store",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://apps.shopify.com/reviews/1958276"
+      },
+      {
+        "id": "atlassian",
+        "name": "Atlassian Marketplace",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://marketplace.atlassian.com/apps/5274/time-tracking-and-billing-reporting?tab=overview"
+      },
+      {
+        "id": "wordpress",
+        "name": "WordPress Plugins",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "ok",
+        "liveCount": 15,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "继续同期追踪与质量审查",
+        "url": "https://wordpress.org/plugins/tags/invoices/"
+      },
+      {
+        "id": "steam",
+        "name": "Steam Charts",
+        "manualStatus": "partial",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://steamcharts.com/"
+      },
+      {
+        "id": "quora",
+        "name": "Quora",
+        "manualStatus": "partial",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://www.quora.com/What-is-the-best-running-app-time-tracking-free-open-source-software"
+      },
+      {
+        "id": "kickstarter",
+        "name": "Kickstarter",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://www.kickstarter.com/projects/orangeredlife/betterbook-30-paper-redesigned-for-the-digital-desk"
+      },
+      {
+        "id": "indiegogo",
+        "name": "Indiegogo",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "先核实口径、使用许可、速率与商业权利；信号非收入",
+        "nextAction": "人工研究；API/导出许可待核验",
+        "url": "https://www.indiegogo.com/en/?trk=public_profile_project-title"
+      },
+      {
+        "id": "trustmrr",
+        "name": "TrustMRR",
+        "manualStatus": "sample",
+        "evidenceCount": 3,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "参与者自选样本；累计收入非ARR、利润；不推断全市场",
+        "nextAction": "公开统计；API/商用许可待核",
+        "url": "https://trustmrr.com/startup/invoiceai"
+      },
+      {
+        "id": "acquire",
+        "name": "Acquire.com",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "挂牌不等于成交；卖家自报须区分；样本偏差",
+        "nextAction": "公开报告；授权交易数据",
+        "url": "https://blog.acquire.com/acquire-com-biannual-acquisition-multiples-report-jan-2026/"
+      },
+      {
+        "id": "upwork",
+        "name": "Upwork",
+        "manualStatus": "sample",
+        "evidenceCount": 5,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "预算非成交；按客户/任务去重；不采个人身份",
+        "nextAction": "公开研究报告；授权职位样本",
+        "url": "https://www.upwork.com/freelance-jobs/apply/Junior-Python-Developer-for-Invoice-Processing_~022132121825173792587/"
+      },
+      {
+        "id": "tiktok",
+        "name": "TikTok Creative Center",
+        "manualStatus": "partial",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "入选广告偏差；观看非购买；不推断ROAS",
+        "nextAction": "Top Ads公开界面或授权导出",
+        "url": "https://ads.tiktok.com/business/library/NA_Creative_Center_Top_Ads_One_Pager.pdf#page=1"
+      },
+      {
+        "id": "metaads",
+        "name": "Meta Ad Library",
+        "manualStatus": "partial",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "商业广告通常无真实花费/利润；连续投放需持续采样",
+        "nextAction": "公开搜索；按许可使用API",
+        "url": "https://business.facebook.com/ads/library"
+      },
+      {
+        "id": "etsy",
+        "name": "Etsy Marketplace Insights",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "Etsy搜索非全市场；商品数不等于有效竞品；不推断成交",
+        "nextAction": "卖家界面手动采样",
+        "url": "https://www.etsy.com/listing/4595710489/small-business-bookkeeping-spreadsheet"
+      },
+      {
+        "id": "appfigures",
+        "name": "Appfigures",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "估算非实收；不覆盖所有站外付费和广告收入",
+        "nextAction": "授权 Estimates API 或报告",
+        "url": "https://appfigures.com/resources/insights"
+      },
+      {
+        "id": "keywordplanner",
+        "name": "Google Keyword Planner",
+        "manualStatus": "partial",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "广告竞争非产品供给；CPC非CAC；搜索词归并偏差",
+        "nextAction": "Google Ads账户界面/授权API",
+        "url": "https://support.google.com/google-ads/answer/7337243/use-keyword-planner"
+      },
+      {
+        "id": "similarweb",
+        "name": "Similarweb",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "估算流量非活跃/收入；小站误差",
+        "nextAction": "授权报告或API",
+        "url": "https://www.similarweb.com/blog/research/market-research/most-visited-websites//"
+      },
+      {
+        "id": "revenuecat",
+        "name": "RevenueCat",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "样本为服务商参与应用；不推断单App营收",
+        "nextAction": "公开年度报告",
+        "url": "https://www.revenuecat.com/state-of-subscription-apps?from=tech"
+      },
+      {
+        "id": "explodingtopics",
+        "name": "Exploding Topics",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "预测/聚合与底层搜索源重叠；不是付费证据",
+        "nextAction": "公开趋势及授权数据",
+        "url": "https://explodingtopics.com/exploding-topics"
+      },
+      {
+        "id": "amazonpoe",
+        "name": "Amazon Opportunity Explorer",
+        "manualStatus": "partial",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "实物电商样本；数字产品机会仅假设",
+        "nextAction": "专业卖家账户",
+        "url": "https://sellercentral.amazon.com/gp/help/external/G7G4RNVTPQ9CWV39"
+      },
+      {
+        "id": "pinterest",
+        "name": "Pinterest Trends",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "相对指数受地区、季节性与平台人群影响",
+        "nextAction": "公开界面/许可导出",
+        "url": "https://trends.pinterest.com/"
+      },
+      {
+        "id": "vscode",
+        "name": "VS Code Marketplace",
+        "manualStatus": "sample",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "安装非活跃/付费；微软默认插件偏差",
+        "nextAction": "公开榜单/授权接口",
+        "url": "https://marketplace.visualstudio.com/items?itemName=mathematic.vscode-pdf"
+      },
+      {
+        "id": "starhistory",
+        "name": "Star History",
+        "manualStatus": "sample",
+        "evidenceCount": 1,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "底层来自GitHub；不是独立证据；不得采星标者身份",
+        "nextAction": "授权GitHub聚合历史API / CSV",
+        "url": "https://www.star-history.com/?lng=en"
+      },
+      {
+        "id": "gharchive",
+        "name": "GH Archive",
+        "manualStatus": "partial",
+        "evidenceCount": 0,
+        "apiStatus": "not-connected",
+        "liveCount": 0,
+        "limitation": "事件流非净Star数；缺失/删除/重复事件；非独立需求来源",
+        "nextAction": "公开归档/BigQuery授权查询",
+        "url": "https://www.gharchive.org/"
+      }
+    ],
+    "observations": [
+      {
+        "id": "github|1177402105|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "heygen-com/hyperframes",
+        "metric": "stars",
+        "value": 108112,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/heygen-com/hyperframes",
+        "candidateIds": [
+          "video"
+        ],
+        "disposition": "context",
+        "reason": "视频编辑相邻供给/关注"
+      },
+      {
+        "id": "github|1024554267|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "NousResearch/hermes-agent",
+        "metric": "stars",
+        "value": 273447,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "candidateIds": [
+          "qa"
+        ],
+        "disposition": "context",
+        "reason": "Agent 或测试工具生态；非目标付费证明"
+      },
+      {
+        "id": "github|846698999|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "aaif-goose/goose",
+        "metric": "stars",
+        "value": 57748,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/aaif-goose/goose",
+        "candidateIds": [
+          "qa"
+        ],
+        "disposition": "context",
+        "reason": "Agent 或测试工具生态；非目标付费证明"
+      },
+      {
+        "id": "github|826168160|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "docling-project/docling",
+        "metric": "stars",
+        "value": 72048,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/docling-project/docling",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "github|262296122|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "PaddlePaddle/PaddleOCR",
+        "metric": "stars",
+        "value": 94554,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/PaddlePaddle/PaddleOCR",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "github|1481116531|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "wrong-nebula/sculta",
+        "metric": "stars",
+        "value": 29595,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/wrong-nebula/sculta",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "github|1459971684|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "erkamyaman/rust-anything",
+        "metric": "stars",
+        "value": 17047,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/erkamyaman/rust-anything",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "github|1497050842|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "walidboulanouar/freefall",
+        "metric": "stars",
+        "value": 15696,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/walidboulanouar/freefall",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "github|1489890511|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "tiann/iDroid",
+        "metric": "stars",
+        "value": 14579,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/tiann/iDroid",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "github|1461163610|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "microsoft/FreeHand",
+        "metric": "stars",
+        "value": 12520,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/microsoft/FreeHand",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "github|1486230957|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "skuza-oss/vodka",
+        "metric": "stars",
+        "value": 12131,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/skuza-oss/vodka",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "github|1471593203|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "rokartur/rscode",
+        "metric": "stars",
+        "value": 11532,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/rokartur/rscode",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "github|1473500322|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "gary23w/f-ck_data_brokers",
+        "metric": "stars",
+        "value": 9907,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/gary23w/f-ck_data_brokers",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "github|1474889702|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "nvdriver/nvdriver",
+        "metric": "stars",
+        "value": 9030,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/nvdriver/nvdriver",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "github|1471422729|stars|stars|public repository cumulative|2026-12-16",
+        "source": "github",
+        "title": "alesha-pro/llm.asm",
+        "metric": "stars",
+        "value": 8686,
+        "unit": "stars",
+        "period": "2026-12-16",
+        "scope": "public repository cumulative",
+        "url": "https://github.com/alesha-pro/llm.asm",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "npm|pdf-parse|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+        "source": "npm",
+        "title": "pdf-parse",
+        "metric": "downloads",
+        "value": 13416933,
+        "unit": "downloads",
+        "period": "2026-12-09/2026-12-15",
+        "scope": "rolling last-week 7-day window",
+        "url": "https://api.npmjs.org/downloads/point/last-week/pdf-parse",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "npm|@types/pdf-parse|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+        "source": "npm",
+        "title": "@types/pdf-parse",
+        "metric": "downloads",
+        "value": 3837026,
+        "unit": "downloads",
+        "period": "2026-12-09/2026-12-15",
+        "scope": "rolling last-week 7-day window",
+        "url": "https://api.npmjs.org/downloads/point/last-week/@types/pdf-parse",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "npm|playwright|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+        "source": "npm",
+        "title": "playwright",
+        "metric": "downloads",
+        "value": 201467181,
+        "unit": "downloads",
+        "period": "2026-12-09/2026-12-15",
+        "scope": "rolling last-week 7-day window",
+        "url": "https://api.npmjs.org/downloads/point/last-week/playwright",
+        "candidateIds": [
+          "qa"
+        ],
+        "disposition": "context",
+        "reason": "Agent 或测试工具生态；非目标付费证明"
+      },
+      {
+        "id": "npm|zod|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+        "source": "npm",
+        "title": "zod",
+        "metric": "downloads",
+        "value": 504975027,
+        "unit": "downloads",
+        "period": "2026-12-09/2026-12-15",
+        "scope": "rolling last-week 7-day window",
+        "url": "https://api.npmjs.org/downloads/point/last-week/zod",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "npm|n8n|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+        "source": "npm",
+        "title": "n8n",
+        "metric": "downloads",
+        "value": 155169,
+        "unit": "downloads",
+        "period": "2026-12-09/2026-12-15",
+        "scope": "rolling last-week 7-day window",
+        "url": "https://api.npmjs.org/downloads/point/last-week/n8n",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "hn|50920167|score|points|HN top 10 story score|2026-12-16",
+        "source": "hn",
+        "title": "Micron and Apple expand partnership with American-made memory",
+        "metric": "score",
+        "value": 117,
+        "unit": "points",
+        "period": "2026-12-16",
+        "scope": "HN top 10 story score",
+        "url": "https://news.ycombinator.com/item?id=50920167",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "hn|50920909|score|points|HN top 10 story score|2026-12-16",
+        "source": "hn",
+        "title": "Opensky – The best open-source alternative to OpenAI Skydive",
+        "metric": "score",
+        "value": 62,
+        "unit": "points",
+        "period": "2026-12-16",
+        "scope": "HN top 10 story score",
+        "url": "https://news.ycombinator.com/item?id=50920909",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "hn|50919789|score|points|HN top 10 story score|2026-12-16",
+        "source": "hn",
+        "title": "Decoupling the Unix Dynamic Linker from the C Library",
+        "metric": "score",
+        "value": 98,
+        "unit": "points",
+        "period": "2026-12-16",
+        "scope": "HN top 10 story score",
+        "url": "https://news.ycombinator.com/item?id=50919789",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "hn|50921547|score|points|HN top 10 story score|2026-12-16",
+        "source": "hn",
+        "title": "Gemini Titanium",
+        "metric": "score",
+        "value": 18,
+        "unit": "points",
+        "period": "2026-12-16",
+        "scope": "HN top 10 story score",
+        "url": "https://news.ycombinator.com/item?id=50921547",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "hn|50918356|score|points|HN top 10 story score|2026-12-16",
+        "source": "hn",
+        "title": "Ubiquiti Introduces UniFi Remote and Hardware KVM",
+        "metric": "score",
+        "value": 152,
+        "unit": "points",
+        "period": "2026-12-16",
+        "scope": "HN top 10 story score",
+        "url": "https://news.ycombinator.com/item?id=50918356",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "hn|50917360|score|points|HN top 10 story score|2026-12-16",
+        "source": "hn",
+        "title": "Volumetric clouds in WebGL 2, rendered in real time in the browser",
+        "metric": "score",
+        "value": 325,
+        "unit": "points",
+        "period": "2026-12-16",
+        "scope": "HN top 10 story score",
+        "url": "https://news.ycombinator.com/item?id=50917360",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "hn|50912948|score|points|HN top 10 story score|2026-12-16",
+        "source": "hn",
+        "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+        "metric": "score",
+        "value": 906,
+        "unit": "points",
+        "period": "2026-12-16",
+        "scope": "HN top 10 story score",
+        "url": "https://news.ycombinator.com/item?id=50912948",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "hn|50906571|score|points|HN top 10 story score|2026-12-16",
+        "source": "hn",
+        "title": "Researcher releases iOS zero-day after no response from Apple",
+        "metric": "score",
+        "value": 2410,
+        "unit": "points",
+        "period": "2026-12-16",
+        "scope": "HN top 10 story score",
+        "url": "https://news.ycombinator.com/item?id=50906571",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "hn|50914441|score|points|HN top 10 story score|2026-12-16",
+        "source": "hn",
+        "title": "AI attack tools are making margin calls on tech debt",
+        "metric": "score",
+        "value": 388,
+        "unit": "points",
+        "period": "2026-12-16",
+        "scope": "HN top 10 story score",
+        "url": "https://news.ycombinator.com/item?id=50914441",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "hn|50919046|score|points|HN top 10 story score|2026-12-16",
+        "source": "hn",
+        "title": "OpenAI: Dynamic Weird Machine Programming",
+        "metric": "score",
+        "value": 19,
+        "unit": "points",
+        "period": "2026-12-16",
+        "scope": "HN top 10 story score",
+        "url": "https://news.ycombinator.com/item?id=50919046",
+        "candidateIds": [],
+        "disposition": "review",
+        "reason": "尚未人工建立场景映射；保留到研究队列，不自动推断需求"
+      },
+      {
+        "id": "huggingface|baidu/Unlimited-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+        "source": "huggingface",
+        "title": "baidu/Unlimited-OCR",
+        "metric": "downloads",
+        "value": 3783686,
+        "unit": "downloads",
+        "period": "2026-12-16",
+        "scope": "Hub reported model downloads; search OCR",
+        "url": "https://huggingface.co/baidu/Unlimited-OCR",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "huggingface|zai-org/GLM-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+        "source": "huggingface",
+        "title": "zai-org/GLM-OCR",
+        "metric": "downloads",
+        "value": 2313055,
+        "unit": "downloads",
+        "period": "2026-12-16",
+        "scope": "Hub reported model downloads; search OCR",
+        "url": "https://huggingface.co/zai-org/GLM-OCR",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "huggingface|deepseek-ai/DeepSeek-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+        "source": "huggingface",
+        "title": "deepseek-ai/DeepSeek-OCR",
+        "metric": "downloads",
+        "value": 2121923,
+        "unit": "downloads",
+        "period": "2026-12-16",
+        "scope": "Hub reported model downloads; search OCR",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "huggingface|datalab-to/chandra-ocr-2|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+        "source": "huggingface",
+        "title": "datalab-to/chandra-ocr-2",
+        "metric": "downloads",
+        "value": 936724,
+        "unit": "downloads",
+        "period": "2026-12-16",
+        "scope": "Hub reported model downloads; search OCR",
+        "url": "https://huggingface.co/datalab-to/chandra-ocr-2",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "huggingface|PaddlePaddle/PP-OCRv5_server_det|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+        "source": "huggingface",
+        "title": "PaddlePaddle/PP-OCRv5_server_det",
+        "metric": "downloads",
+        "value": 557766,
+        "unit": "downloads",
+        "period": "2026-12-16",
+        "scope": "Hub reported model downloads; search OCR",
+        "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_server_det",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "huggingface|datalab-to/surya-ocr-2.5|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+        "source": "huggingface",
+        "title": "datalab-to/surya-ocr-2.5",
+        "metric": "downloads",
+        "value": 527534,
+        "unit": "downloads",
+        "period": "2026-12-16",
+        "scope": "Hub reported model downloads; search OCR",
+        "url": "https://huggingface.co/datalab-to/surya-ocr-2.5",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "huggingface|baidu/Unlimited-OCR-2|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+        "source": "huggingface",
+        "title": "baidu/Unlimited-OCR-2",
+        "metric": "downloads",
+        "value": 524051,
+        "unit": "downloads",
+        "period": "2026-12-16",
+        "scope": "Hub reported model downloads; search OCR",
+        "url": "https://huggingface.co/baidu/Unlimited-OCR-2",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "huggingface|openbmb/MiniCPM-OCR-1.0|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+        "source": "huggingface",
+        "title": "openbmb/MiniCPM-OCR-1.0",
+        "metric": "downloads",
+        "value": 500506,
+        "unit": "downloads",
+        "period": "2026-12-16",
+        "scope": "Hub reported model downloads; search OCR",
+        "url": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "huggingface|datalab-to/surya-ocr-2-gguf|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+        "source": "huggingface",
+        "title": "datalab-to/surya-ocr-2-gguf",
+        "metric": "downloads",
+        "value": 324750,
+        "unit": "downloads",
+        "period": "2026-12-16",
+        "scope": "Hub reported model downloads; search OCR",
+        "url": "https://huggingface.co/datalab-to/surya-ocr-2-gguf",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "huggingface|PaddlePaddle/en_PP-OCRv5_mobile_rec|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+        "source": "huggingface",
+        "title": "PaddlePaddle/en_PP-OCRv5_mobile_rec",
+        "metric": "downloads",
+        "value": 302949,
+        "unit": "downloads",
+        "period": "2026-12-16",
+        "scope": "Hub reported model downloads; search OCR",
+        "url": "https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec",
+        "candidateIds": [
+          "construction",
+          "generic",
+          "archive"
+        ],
+        "disposition": "context",
+        "reason": "文档技术/供给线索，未测试质量"
+      },
+      {
+        "id": "mcp|ai.ohmyfin/invoice|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "ai.ohmyfin/invoice",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|ai.plainvoice/mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "ai.plainvoice/mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|ai.subpay/invoice-reader|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "ai.subpay/invoice-reader",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.apick/etax-invoice|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.apick/etax-invoice",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.apick/tax-invoice-third-party-check|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.apick/tax-invoice-third-party-check",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.electronic-invoice/mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.electronic-invoice/mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.euinvoice/euinvoice|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.euinvoice/euinvoice",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.invoicetable/invoice-table|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.invoicetable/invoice-table",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.lovable.peppol-invoice-compass/invoiceverify|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.lovable.peppol-invoice-compass/invoiceverify",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.spotproof/invoice-check|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.spotproof/invoice-check",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.wishpool/argentina-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.wishpool/argentina-invoice-mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.wishpool/belgium-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.wishpool/belgium-invoice-mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.wishpool/brazil-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.wishpool/brazil-invoice-mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.wishpool/chile-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.wishpool/chile-invoice-mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.wishpool/colombia-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.wishpool/colombia-invoice-mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.wishpool/costa-rica-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.wishpool/costa-rica-invoice-mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.wishpool/denmark-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.wishpool/denmark-invoice-mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.wishpool/dominican-republic-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.wishpool/dominican-republic-invoice-mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.wishpool/ecuador-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.wishpool/ecuador-invoice-mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "mcp|app.wishpool/finland-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+        "source": "mcp",
+        "title": "app.wishpool/finland-invoice-mcp",
+        "metric": "listing",
+        "value": 1,
+        "unit": "listing",
+        "period": "2026-12-16",
+        "scope": "MCP Registry search invoice; latest version; first page",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=20&search=invoice&version=latest",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票生态供给检索；同一插件的国家版本不得推断独立竞品数"
+      },
+      {
+        "id": "wordpress|woocommerce-pdf-invoices-packing-slips|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "PDF Invoices &amp; Packing Slips for WooCommerce",
+        "metric": "activeInstalls",
+        "value": 300000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/woocommerce-pdf-invoices-packing-slips/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|woocommerce-delivery-notes|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "Print Invoice &amp; Delivery Notes for WooCommerce",
+        "metric": "activeInstalls",
+        "value": 30000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/woocommerce-delivery-notes/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|pepro-ultimate-invoice|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "PeproDev Ultimate Invoice",
+        "metric": "activeInstalls",
+        "value": 5000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/pepro-ultimate-invoice/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|invoice-gateway-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "Invoice Gateway for WooCommerce &#8211; Invoice Payment Gateway",
+        "metric": "activeInstalls",
+        "value": 2000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/invoice-gateway-for-woocommerce/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|webappick-pdf-invoice-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "PDF Invoices &amp; Packing Slips for WooCommerce – Challan Invoice Plugin",
+        "metric": "activeInstalls",
+        "value": 5000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/webappick-pdf-invoice-for-woocommerce/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|print-invoices-packing-slip-labels-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "WebToffee WooCommerce PDF Invoices, Packing Slips, Delivery Notes &amp; Shipping Labels",
+        "metric": "activeInstalls",
+        "value": 50000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/print-invoices-packing-slip-labels-for-woocommerce/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|sliced-invoices|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "Sliced Invoices &#8211; WordPress Invoice Plugin",
+        "metric": "activeInstalls",
+        "value": 4000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/sliced-invoices/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|easy-invoice|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "Easy Invoice – Invoice Generator, PDF Quotes &amp; Payments",
+        "metric": "activeInstalls",
+        "value": 600,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/easy-invoice/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|wc-invoice-gateway|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "Invoice Payment Gateway for WooCommerce",
+        "metric": "activeInstalls",
+        "value": 2000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/wc-invoice-gateway/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|zero-bs-crm|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "Jetpack CRM &#8211; Clients, Leads, Invoices, Billing, Email Marketing, &amp; Automation",
+        "metric": "activeInstalls",
+        "value": 30000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/zero-bs-crm/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|jetpack|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "Jetpack &#8211; AI Agents &amp; MCP, Security, Backup &amp; Analytics",
+        "metric": "activeInstalls",
+        "value": 3000000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/jetpack/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|flexible-invoices|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "Flexible PDF Invoices for WooCommerce &amp; WordPress",
+        "metric": "activeInstalls",
+        "value": 6000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/flexible-invoices/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|woocommerce-jetpack|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "Booster for WooCommerce – PDF Invoices, Abandoned Cart, Variation Swatches &amp; 100+ Tools",
+        "metric": "activeInstalls",
+        "value": 30000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/woocommerce-jetpack/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|erp-pdf-invoice|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "PDF invoice for WP ERP",
+        "metric": "activeInstalls",
+        "value": 1000,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/erp-pdf-invoice/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      },
+      {
+        "id": "wordpress|pdf-invoice-japan-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+        "source": "wordpress",
+        "title": "PDF Invoice Japan for WooCommerce",
+        "metric": "activeInstalls",
+        "value": 300,
+        "unit": "active installs",
+        "period": "2026-12-16",
+        "scope": "WordPress plugin search invoice; first page; platform rounded count",
+        "url": "https://wordpress.org/plugins/pdf-invoice-japan-for-woocommerce/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "context",
+        "reason": "发票插件搜索样本；安装量不是客户收入"
+      }
+    ],
+    "researchEvidence": [
+      {
+        "id": "R1",
+        "source": "reddit",
+        "kind": "pain",
+        "subject": "邮件发票录入",
+        "period": "2026-03-18",
+        "observed": "2026-12-16",
+        "summary": "小企业经营者每周手工读 PDF、转发收据、截图，将日期和金额录入表格。",
+        "value": null,
+        "unit": null,
+        "url": "https://www.reddit.com/r/smallbusiness/comments/1rwx1y8/how_do_you_currently_manage_invoices_that_come/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "R2",
+        "source": "reddit",
+        "kind": "pain",
+        "subject": "发票与银行付款匹配",
+        "period": "2026-01-12",
+        "observed": "2026-12-16",
+        "summary": "经营者描述每月约 40–50 张发票；一次人工匹配 47 张耗费四小时。",
+        "value": 4,
+        "unit": "hours per reported episode",
+        "url": "https://www.reddit.com/r/smallbusiness/comments/1qat837/spent_my_saturday_manually_matching_47_invoices/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "R3",
+        "source": "reddit",
+        "kind": "counter",
+        "subject": "发票录入",
+        "period": "2023-04-18",
+        "observed": "2026-12-16",
+        "summary": "记账人员反驳：POS、集成及初级员工已可处理这项操作；不能视为普遍痛点。",
+        "value": null,
+        "unit": null,
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/12qt8js",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "R4",
+        "source": "reddit",
+        "kind": "pain",
+        "subject": "本地档案搜索",
+        "period": "2024-03-07",
+        "observed": "2026-12-16",
+        "summary": "自建文档系统用户报告约一万份 OCR 文档，部分关键词无法定位，需按时间手找。",
+        "value": 10000,
+        "unit": "documents self-reported",
+        "url": "https://www.reddit.com/r/selfhosted/comments/1b8mjqq/paperlessngx_search_engine_improvement/",
+        "candidateIds": [
+          "archive"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "R5",
+        "source": "reddit",
+        "kind": "pain",
+        "subject": "技术口播视频",
+        "period": "2026-08-10",
+        "observed": "2026-12-16",
+        "summary": "新手难以把讲解中的工具、UI 截图、动画和 B-roll 精确同步；普通剪辑建议不足。",
+        "value": null,
+        "unit": null,
+        "url": "https://www.reddit.com/r/VideoEditors/comments/1vkrezb/how_do_i_edit_videos_like_this_im_new_to_editing/",
+        "candidateIds": [
+          "video"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "R6",
+        "source": "reddit",
+        "kind": "counter",
+        "subject": "视频创作",
+        "period": "2026-08-20",
+        "observed": "2026-12-16",
+        "summary": "另一编辑者认为视频首要问题是叙事结构、不是视觉效果。",
+        "value": null,
+        "unit": null,
+        "url": "https://www.reddit.com/r/VideoEditingTips/comments/1vt59yz/most_videos_dont_need_more_editing/",
+        "candidateIds": [
+          "video"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "R7",
+        "source": "reddit",
+        "kind": "supplier",
+        "subject": "AI 编程 QA",
+        "period": "2026-09-08",
+        "observed": "2026-12-16",
+        "summary": "作者称自己做了浏览器侧栏捕捉 UI、网络和截图；可能为产品推广，不作独立需求证据。",
+        "value": null,
+        "unit": null,
+        "url": "https://www.reddit.com/r/VibeCodeDevs/comments/1waqagf/vibe_coding_is_fast_but_explaining_a_ui_bug_or/",
+        "candidateIds": [
+          "qa"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "R8",
+        "source": "reddit",
+        "kind": "pain",
+        "subject": "AI 生成界面 QA",
+        "period": "2026-11-29",
+        "observed": "2026-12-16",
+        "summary": "用户分享截图和逐条解释布局抖动、闪烁等问题很费事，后来用录像口述。",
+        "value": null,
+        "unit": null,
+        "url": "https://www.reddit.com/r/ChatGPT/comments/1y8lqk9/the_qa_method_i_use_to_unslop_my_vibecoded_apps/",
+        "candidateIds": [
+          "qa"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "U1",
+        "source": "upwork",
+        "kind": "budget",
+        "subject": "建筑商发票到工程 draw",
+        "period": "2026-11-16",
+        "observed": "2026-12-16",
+        "summary": "客户管理10个工程、每月150–200张发票，手动录入 Sheets、整理附件与月度 draw；发布固定预算。",
+        "value": 1000,
+        "unit": "USD posted budget",
+        "url": "https://www.upwork.com/freelance-jobs/apply/Make-com-Automation-Expert_~022122358753516870302/",
+        "candidateIds": [
+          "construction"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "U2",
+        "source": "upwork",
+        "kind": "budget",
+        "subject": "现场票据到 QuickBooks",
+        "period": "2026-11-19",
+        "observed": "2026-12-16",
+        "summary": "油服承包商纸票据重复录入、发票延迟和丢单；客户提出先做 OCR pilot 的完整项目。",
+        "value": 20000,
+        "unit": "USD posted budget",
+        "url": "https://www.upwork.com/freelance-jobs/apply/Full-Stack-Developer-Field-Ticket-Invoice-Web-App-with-OCR-QuickBooks-Online_~022123492234178591842/",
+        "candidateIds": [
+          "construction"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "U3",
+        "source": "upwork",
+        "kind": "counter",
+        "subject": "通用发票处理",
+        "period": "2026-12-13",
+        "observed": "2026-12-16",
+        "summary": "通用发票 OCR 原型仅 $30 预算，50+ 投标；需求存在但同质竞争和价格压力明显。",
+        "value": 30,
+        "unit": "USD posted budget",
+        "url": "https://www.upwork.com/freelance-jobs/apply/Junior-Python-Developer-for-Invoice-Processing_~022132121825173792587/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "U4",
+        "source": "upwork",
+        "kind": "budget",
+        "subject": "批量口播剪辑",
+        "period": "2026-12-13",
+        "observed": "2026-12-16",
+        "summary": "明确约90条、每条$5的重复编辑任务，需要按参考样式剪辑、插入图像、交付两个版本。",
+        "value": 450,
+        "unit": "USD posted budget",
+        "url": "https://www.upwork.com/freelance-jobs/apply/Short-Form-Video-Editor-for-Simple-Talking-Head-Videos-About-Videos-Per-Video_~022132137566921750161/",
+        "candidateIds": [
+          "video"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "U5",
+        "source": "upwork",
+        "kind": "budget",
+        "subject": "Salesforce AI 代码 QA",
+        "period": "2026-12-07",
+        "observed": "2026-12-16",
+        "summary": "招聘测试 AI 从需求生成代码，使用真实 Salesforce repo 和 issue tracker，检查并记录问题；相邻非精确场景。",
+        "value": 150,
+        "unit": "USD posted budget",
+        "url": "https://www.upwork.com/freelance-jobs/apply/Salesforce-Developer-Test-Assistant-That-Turns-Requirements-into-Code_~022129963777156453228/",
+        "candidateIds": [
+          "qa"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "T1",
+        "source": "trustmrr",
+        "kind": "counter",
+        "subject": "InvoiceAI",
+        "period": "2026-11-17",
+        "observed": "2026-12-16",
+        "summary": "支付接口验证：通用发票 PDF 抽取产品累计 $6，近30日 $0，无活跃订阅。",
+        "value": 6,
+        "unit": "USD lifetime revenue",
+        "url": "https://trustmrr.com/startup/invoiceai",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "T2",
+        "source": "trustmrr",
+        "kind": "revenue",
+        "subject": "Scan Receipt",
+        "period": "2026-12-14",
+        "observed": "2026-12-16",
+        "summary": "平台称 RevenueCat 验证，近30日 $93，MRR $91，13 个活跃订阅。",
+        "value": 93,
+        "unit": "USD trailing 30d revenue",
+        "url": "https://trustmrr.com/startup/scan-receipt",
+        "candidateIds": [
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "T3",
+        "source": "trustmrr",
+        "kind": "revenue",
+        "subject": "Convert Bank Statement",
+        "period": "2026-12-15",
+        "observed": "2026-12-16",
+        "summary": "Stripe 验证的近30日收入 $31、累计 $784、3 活跃订阅；收入不等于利润。",
+        "value": 31,
+        "unit": "USD trailing 30d revenue",
+        "url": "https://trustmrr.com/startup/convert-bank-statement",
+        "candidateIds": [
+          "generic",
+          "cfo"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "C1",
+        "source": "appsumo",
+        "kind": "counter",
+        "subject": "Tailride",
+        "period": "索引 2026-09",
+        "observed": "2026-12-16",
+        "summary": "邮件和网页门户收据收集、解析与转发已有成熟供给。",
+        "value": null,
+        "unit": null,
+        "url": "https://appsumo.com/products/getinvoice/",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "C2",
+        "source": "producthunt",
+        "kind": "counter",
+        "subject": "Veryfi Thinking Mode",
+        "period": "索引 2026-11",
+        "observed": "2026-12-16",
+        "summary": "发布代理复核抽取，能自动识别并修正部分错误；仅发布信号。",
+        "value": null,
+        "unit": null,
+        "url": "https://www.producthunt.com/products/veryfi",
+        "candidateIds": [
+          "construction",
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "C3",
+        "source": "alternativeto",
+        "kind": "counter",
+        "subject": "QuickBooks alternatives",
+        "period": "索引 2026-10",
+        "observed": "2026-12-16",
+        "summary": "目录涵盖100+替代项（非全为直接竞争者）。",
+        "value": null,
+        "unit": null,
+        "url": "https://alternativeto.net/software/quickbooks/",
+        "candidateIds": [
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "C4",
+        "source": "g2",
+        "kind": "review",
+        "subject": "QuickBooks",
+        "period": "索引 2026-12",
+        "observed": "2026-12-16",
+        "summary": "3,897 条评价；负面主题有成本、功能不足、客服和学习曲线。",
+        "value": 3897,
+        "unit": "reviews",
+        "url": "https://vendor.g2.com/vendors/intuit/quickbooks-online",
+        "candidateIds": [
+          "construction",
+          "cfo"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "C5",
+        "source": "chrome",
+        "kind": "counter",
+        "subject": "Receipt Export Pro",
+        "period": "索引 2026-12",
+        "observed": "2026-12-16",
+        "summary": "四个用户的收据到 Sheets 扩展已有类似功能。",
+        "value": 4,
+        "unit": "users",
+        "url": "https://chromewebstore.google.com/detail/receipt-export-pro/hneafaapadbemchhbmepclbcheemdiae",
+        "candidateIds": [
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G1",
+        "source": "toolify",
+        "kind": "growth",
+        "subject": "Jupitrr",
+        "period": "2026-11",
+        "observed": "2026-12-16",
+        "summary": "AI 口播 B-roll，月访问估算 126.8K，环比 +139.45%。",
+        "value": 139.45,
+        "unit": "MoM % visits",
+        "url": "https://www.toolify.ai/Best-trending-ai-tools",
+        "candidateIds": [
+          "video"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G2",
+        "source": "toolify",
+        "kind": "growth",
+        "subject": "Exemplary AI",
+        "period": "2026-11",
+        "observed": "2026-12-16",
+        "summary": "内容复用，月访问估算185.1K，环比 +63.15%。",
+        "value": 63.15,
+        "unit": "MoM % visits",
+        "url": "https://www.toolify.ai/Best-trending-ai-tools",
+        "candidateIds": [
+          "video"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G3",
+        "source": "github",
+        "kind": "growth",
+        "subject": "heygen-com/hyperframes",
+        "period": "2026-12-16 榜单",
+        "observed": "2026-12-16",
+        "summary": "开源 AI 视频编辑工具；累计107,765 stars；榜单报告今日新增2,126。",
+        "value": 2126,
+        "unit": "reported stars today",
+        "url": "https://github.com/trending",
+        "candidateIds": [
+          "video"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G4",
+        "source": "starhistory",
+        "kind": "growth",
+        "subject": "hyperframes",
+        "period": "2026-12-08–14",
+        "observed": "2026-12-16",
+        "summary": "周榜报告 +8.1k stars；同 GitHub 证据家族，不能双算独立来源。",
+        "value": 8100,
+        "unit": "reported stars per week",
+        "url": "https://www.star-history.com/?lng=en",
+        "candidateIds": [
+          "video"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G5",
+        "source": "openrouter",
+        "kind": "growth",
+        "subject": "goose",
+        "period": "2026-12-16 当周",
+        "observed": "2026-12-16",
+        "summary": "Opt-in agent 748B tokens、榜单周增长 +350%；非全市场采用。",
+        "value": 350,
+        "unit": "reported weekly token %",
+        "url": "https://openrouter.ai/apps",
+        "candidateIds": [
+          "qa"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G6",
+        "source": "similarweb",
+        "kind": "growth",
+        "subject": "chatgpt.com",
+        "period": "2026-11",
+        "observed": "2026-12-16",
+        "summary": "估算 5.9B visits、环比 -2.57%；反证：规模不代表高速增长。",
+        "value": -2.57,
+        "unit": "MoM % visits",
+        "url": "https://www.similarweb.com/blog/research/market-research/most-visited-websites//",
+        "candidateIds": [],
+        "disposition": "market-context",
+        "reason": "总体流量降幅是规模不等于增长的反证，不能据此立项"
+      },
+      {
+        "id": "G7",
+        "source": "explodingtopics",
+        "kind": "growth",
+        "subject": "Fractional CFO",
+        "period": "2025-01–2026-12",
+        "observed": "2026-12-16",
+        "summary": "估计每月搜索14,800，较起始期增长614%；长期关注信号，非付费。",
+        "value": 614,
+        "unit": "period % search volume",
+        "url": "https://explodingtopics.com/exploding-topics",
+        "candidateIds": [
+          "cfo"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G8",
+        "source": "googleplay",
+        "kind": "adoption",
+        "subject": "Easy Expense",
+        "period": "索引 2026-12",
+        "observed": "2026-12-16",
+        "summary": "1M+ 累计下载档位、4.8 星、20.2K 评价；非增长或收入。",
+        "value": 1000000,
+        "unit": "minimum cumulative downloads",
+        "url": "https://play.google.com/store/apps/details?gl=us&id=com.easyexpense",
+        "candidateIds": [
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G9",
+        "source": "wordpress",
+        "kind": "adoption",
+        "subject": "PDF Invoices & Packing Slips",
+        "period": "索引 2026-12",
+        "observed": "2026-12-16",
+        "summary": "WooCommerce 发票插件显示30万+活跃安装，成熟生态供给。",
+        "value": 300000,
+        "unit": "minimum active installs",
+        "url": "https://wordpress.org/plugins/tags/invoices/",
+        "candidateIds": [
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G10",
+        "source": "etsy",
+        "kind": "price",
+        "subject": "记账电子表格",
+        "period": "索引 2026-10",
+        "observed": "2026-12-16",
+        "summary": "小企业收入费用及损益模板促销标价 $10.50，未取得销量。",
+        "value": 10.5,
+        "unit": "USD listed price",
+        "url": "https://www.etsy.com/listing/4595710489/small-business-bookkeeping-spreadsheet",
+        "candidateIds": [
+          "generic",
+          "cfo"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G11",
+        "source": "mcp",
+        "kind": "counter",
+        "subject": "ac.snag/snag",
+        "period": "2026-09-09",
+        "observed": "2026-12-16",
+        "summary": "MCP 注册表中的 coding agent bug evidence 捕捉服务器；直接竞争证据。",
+        "value": null,
+        "unit": null,
+        "url": "https://prod.registry.modelcontextprotocol.io/",
+        "candidateIds": [
+          "qa"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G12",
+        "source": "huggingface",
+        "kind": "tech",
+        "subject": "OCR Documents",
+        "period": "2026-09 collection, retrieved 2026-12-16",
+        "observed": "2026-12-16",
+        "summary": "多个 OCR/文档抽取模型可供评估；未测试实际准确率。",
+        "value": null,
+        "unit": null,
+        "url": "https://huggingface.co/collections/davanstrien/ocr-documents",
+        "candidateIds": [
+          "generic",
+          "archive"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      },
+      {
+        "id": "G13",
+        "source": "revenuecat",
+        "kind": "counter",
+        "subject": "Subscription Apps 2026",
+        "period": "2026 report",
+        "observed": "2026-12-16",
+        "summary": "115k+ 应用样本，$16B+ 收入，供给快速增加；行业层面，非此产品付费。",
+        "value": null,
+        "unit": null,
+        "url": "https://www.revenuecat.com/state-of-subscription-apps?from=tech",
+        "candidateIds": [
+          "generic"
+        ],
+        "disposition": "reviewed",
+        "reason": "已进入明确机会判断"
+      }
+    ],
+    "candidates": [
+      {
+        "id": "construction",
+        "title": "工程款申请与供应商发票自动化",
+        "buyer": "10–50 个活跃项目的住宅建筑商 / 总包办公室",
+        "pain": "邮箱附件和表格之间重复搬运；draw 申请容易重复计入或漏单。",
+        "ids": [
+          "U1",
+          "U2",
+          "R1",
+          "R2",
+          "R3",
+          "C1",
+          "C2",
+          "C4",
+          "U3",
+          "T1"
+        ],
+        "support": [
+          "U1",
+          "U2",
+          "R1",
+          "R2"
+        ],
+        "counter": [
+          "R3",
+          "C1",
+          "C2",
+          "U3",
+          "T1"
+        ],
+        "action": "先对 5 家施工企业做 20 分钟访谈，拿匿名历史发票和现有 draw 表；用 50 张凭证做人工复核原型。",
+        "stop": "至少 2 家愿意为试点付费；50 张关键金额与项目映射准确率目标 ≥98%，且人审后无重复计入。不达标则收窄或停止。",
+        "wedge": "Gmail 附件 → 带来源的项目归属/重复检测 → 现有 Sheets draw 模板；保留人工批准，不替代会计。",
+        "assessment": "最优先验证。两个真实招聘预算与反复录入场景相互补强，业务结果比 OCR 本身重要；$20k 是油服相邻场景预算，不是本产品收入。",
+        "priority": 1,
+        "verdict": "VALIDATE",
+        "gates": {
+          "长期痛点": "有初步自述",
+          "付费证明": "未验证目标付款（预算/相邻营收仅线索）",
+          "低饱和度": "未知；需直接竞争与替代品比较",
+          "现有方案不足": "假设；需实际工作流与差评验证",
+          "AI 数量级改善": "未实测",
+          "低平台替代风险": "未知；需平台替代压力测试"
+        },
+        "sourceFamilies": [
+          "reddit",
+          "upwork"
+        ],
+        "evidence": [
+          {
+            "id": "U1",
+            "source": "upwork",
+            "kind": "budget",
+            "subject": "建筑商发票到工程 draw",
+            "period": "2026-11-16",
+            "observed": "2026-12-16",
+            "summary": "客户管理10个工程、每月150–200张发票，手动录入 Sheets、整理附件与月度 draw；发布固定预算。",
+            "value": 1000,
+            "unit": "USD posted budget",
+            "url": "https://www.upwork.com/freelance-jobs/apply/Make-com-Automation-Expert_~022122358753516870302/"
+          },
+          {
+            "id": "U2",
+            "source": "upwork",
+            "kind": "budget",
+            "subject": "现场票据到 QuickBooks",
+            "period": "2026-11-19",
+            "observed": "2026-12-16",
+            "summary": "油服承包商纸票据重复录入、发票延迟和丢单；客户提出先做 OCR pilot 的完整项目。",
+            "value": 20000,
+            "unit": "USD posted budget",
+            "url": "https://www.upwork.com/freelance-jobs/apply/Full-Stack-Developer-Field-Ticket-Invoice-Web-App-with-OCR-QuickBooks-Online_~022123492234178591842/"
+          },
+          {
+            "id": "R1",
+            "source": "reddit",
+            "kind": "pain",
+            "subject": "邮件发票录入",
+            "period": "2026-03-18",
+            "observed": "2026-12-16",
+            "summary": "小企业经营者每周手工读 PDF、转发收据、截图，将日期和金额录入表格。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.reddit.com/r/smallbusiness/comments/1rwx1y8/how_do_you_currently_manage_invoices_that_come/"
+          },
+          {
+            "id": "R2",
+            "source": "reddit",
+            "kind": "pain",
+            "subject": "发票与银行付款匹配",
+            "period": "2026-01-12",
+            "observed": "2026-12-16",
+            "summary": "经营者描述每月约 40–50 张发票；一次人工匹配 47 张耗费四小时。",
+            "value": 4,
+            "unit": "hours per reported episode",
+            "url": "https://www.reddit.com/r/smallbusiness/comments/1qat837/spent_my_saturday_manually_matching_47_invoices/"
+          },
+          {
+            "id": "R3",
+            "source": "reddit",
+            "kind": "counter",
+            "subject": "发票录入",
+            "period": "2023-04-18",
+            "observed": "2026-12-16",
+            "summary": "记账人员反驳：POS、集成及初级员工已可处理这项操作；不能视为普遍痛点。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.reddit.com/r/Bookkeeping/comments/12qt8js"
+          },
+          {
+            "id": "C1",
+            "source": "appsumo",
+            "kind": "counter",
+            "subject": "Tailride",
+            "period": "索引 2026-09",
+            "observed": "2026-12-16",
+            "summary": "邮件和网页门户收据收集、解析与转发已有成熟供给。",
+            "value": null,
+            "unit": null,
+            "url": "https://appsumo.com/products/getinvoice/"
+          },
+          {
+            "id": "C2",
+            "source": "producthunt",
+            "kind": "counter",
+            "subject": "Veryfi Thinking Mode",
+            "period": "索引 2026-11",
+            "observed": "2026-12-16",
+            "summary": "发布代理复核抽取，能自动识别并修正部分错误；仅发布信号。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.producthunt.com/products/veryfi"
+          },
+          {
+            "id": "C4",
+            "source": "g2",
+            "kind": "review",
+            "subject": "QuickBooks",
+            "period": "索引 2026-12",
+            "observed": "2026-12-16",
+            "summary": "3,897 条评价；负面主题有成本、功能不足、客服和学习曲线。",
+            "value": 3897,
+            "unit": "reviews",
+            "url": "https://vendor.g2.com/vendors/intuit/quickbooks-online"
+          },
+          {
+            "id": "U3",
+            "source": "upwork",
+            "kind": "counter",
+            "subject": "通用发票处理",
+            "period": "2026-12-13",
+            "observed": "2026-12-16",
+            "summary": "通用发票 OCR 原型仅 $30 预算，50+ 投标；需求存在但同质竞争和价格压力明显。",
+            "value": 30,
+            "unit": "USD posted budget",
+            "url": "https://www.upwork.com/freelance-jobs/apply/Junior-Python-Developer-for-Invoice-Processing_~022132121825173792587/"
+          },
+          {
+            "id": "T1",
+            "source": "trustmrr",
+            "kind": "counter",
+            "subject": "InvoiceAI",
+            "period": "2026-11-17",
+            "observed": "2026-12-16",
+            "summary": "支付接口验证：通用发票 PDF 抽取产品累计 $6，近30日 $0，无活跃订阅。",
+            "value": 6,
+            "unit": "USD lifetime revenue",
+            "url": "https://trustmrr.com/startup/invoiceai"
+          }
+        ],
+        "liveContextIds": [
+          "github|826168160|stars|stars|public repository cumulative|2026-12-16",
+          "github|262296122|stars|stars|public repository cumulative|2026-12-16",
+          "npm|pdf-parse|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+          "npm|@types/pdf-parse|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+          "huggingface|baidu/Unlimited-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|zai-org/GLM-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|deepseek-ai/DeepSeek-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|datalab-to/chandra-ocr-2|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|PaddlePaddle/PP-OCRv5_server_det|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|datalab-to/surya-ocr-2.5|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|baidu/Unlimited-OCR-2|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|openbmb/MiniCPM-OCR-1.0|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|datalab-to/surya-ocr-2-gguf|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|PaddlePaddle/en_PP-OCRv5_mobile_rec|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "mcp|ai.ohmyfin/invoice|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|ai.plainvoice/mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|ai.subpay/invoice-reader|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.apick/etax-invoice|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.apick/tax-invoice-third-party-check|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.electronic-invoice/mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.euinvoice/euinvoice|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.invoicetable/invoice-table|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.lovable.peppol-invoice-compass/invoiceverify|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.spotproof/invoice-check|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/argentina-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/belgium-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/brazil-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/chile-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/colombia-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/costa-rica-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/denmark-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/dominican-republic-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/ecuador-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/finland-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "wordpress|woocommerce-pdf-invoices-packing-slips|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|woocommerce-delivery-notes|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|pepro-ultimate-invoice|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|invoice-gateway-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|webappick-pdf-invoice-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|print-invoices-packing-slip-labels-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|sliced-invoices|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|easy-invoice|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|wc-invoice-gateway|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|zero-bs-crm|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|jetpack|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|flexible-invoices|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|woocommerce-jetpack|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|erp-pdf-invoice|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|pdf-invoice-japan-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16"
+        ]
+      },
+      {
+        "id": "video",
+        "title": "技术教程口播：自动匹配 UI 演示素材",
+        "buyer": "每周批量生产 SaaS 教程、产品 demo 的小型内容团队",
+        "pain": "口播内容与 UI 截图、B-roll、字幕对齐需要大量手工剪辑。",
+        "ids": [
+          "R5",
+          "R6",
+          "U4",
+          "G1",
+          "G2",
+          "G3",
+          "G4"
+        ],
+        "support": [
+          "R5",
+          "U4",
+          "G1",
+          "G2",
+          "G3"
+        ],
+        "counter": [
+          "R6",
+          "G3"
+        ],
+        "action": "选 5 个有现成屏幕录制的教程，制作带可编辑时间轴的草稿；向 3 个内容团队展示前后用时和成片。",
+        "stop": "目标每条剪辑用时减少 ≥50%，至少 2 个团队愿意付费重复使用；若只能与 $5 人工服务拼价，停止。",
+        "wedge": "把字幕与指定录屏的时间戳匹配，并生成可编辑 cut list；不生成泛化视频、避免素材版权问题。",
+        "assessment": "流量与开源关注同时增长，但已出现强竞争。收入、留存未知；应验证极窄的 tech tutorial 工作流，而不是做通用视频编辑器。",
+        "priority": 2,
+        "verdict": "VALIDATE",
+        "gates": {
+          "长期痛点": "有初步自述",
+          "付费证明": "未验证目标付款（预算/相邻营收仅线索）",
+          "低饱和度": "未知；需直接竞争与替代品比较",
+          "现有方案不足": "假设；需实际工作流与差评验证",
+          "AI 数量级改善": "未实测",
+          "低平台替代风险": "未知；需平台替代压力测试"
+        },
+        "sourceFamilies": [
+          "github",
+          "reddit",
+          "toolify",
+          "upwork"
+        ],
+        "evidence": [
+          {
+            "id": "R5",
+            "source": "reddit",
+            "kind": "pain",
+            "subject": "技术口播视频",
+            "period": "2026-08-10",
+            "observed": "2026-12-16",
+            "summary": "新手难以把讲解中的工具、UI 截图、动画和 B-roll 精确同步；普通剪辑建议不足。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.reddit.com/r/VideoEditors/comments/1vkrezb/how_do_i_edit_videos_like_this_im_new_to_editing/"
+          },
+          {
+            "id": "R6",
+            "source": "reddit",
+            "kind": "counter",
+            "subject": "视频创作",
+            "period": "2026-08-20",
+            "observed": "2026-12-16",
+            "summary": "另一编辑者认为视频首要问题是叙事结构、不是视觉效果。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.reddit.com/r/VideoEditingTips/comments/1vt59yz/most_videos_dont_need_more_editing/"
+          },
+          {
+            "id": "U4",
+            "source": "upwork",
+            "kind": "budget",
+            "subject": "批量口播剪辑",
+            "period": "2026-12-13",
+            "observed": "2026-12-16",
+            "summary": "明确约90条、每条$5的重复编辑任务，需要按参考样式剪辑、插入图像、交付两个版本。",
+            "value": 450,
+            "unit": "USD posted budget",
+            "url": "https://www.upwork.com/freelance-jobs/apply/Short-Form-Video-Editor-for-Simple-Talking-Head-Videos-About-Videos-Per-Video_~022132137566921750161/"
+          },
+          {
+            "id": "G1",
+            "source": "toolify",
+            "kind": "growth",
+            "subject": "Jupitrr",
+            "period": "2026-11",
+            "observed": "2026-12-16",
+            "summary": "AI 口播 B-roll，月访问估算 126.8K，环比 +139.45%。",
+            "value": 139.45,
+            "unit": "MoM % visits",
+            "url": "https://www.toolify.ai/Best-trending-ai-tools"
+          },
+          {
+            "id": "G2",
+            "source": "toolify",
+            "kind": "growth",
+            "subject": "Exemplary AI",
+            "period": "2026-11",
+            "observed": "2026-12-16",
+            "summary": "内容复用，月访问估算185.1K，环比 +63.15%。",
+            "value": 63.15,
+            "unit": "MoM % visits",
+            "url": "https://www.toolify.ai/Best-trending-ai-tools"
+          },
+          {
+            "id": "G3",
+            "source": "github",
+            "kind": "growth",
+            "subject": "heygen-com/hyperframes",
+            "period": "2026-12-16 榜单",
+            "observed": "2026-12-16",
+            "summary": "开源 AI 视频编辑工具；累计107,765 stars；榜单报告今日新增2,126。",
+            "value": 2126,
+            "unit": "reported stars today",
+            "url": "https://github.com/trending"
+          },
+          {
+            "id": "G4",
+            "source": "starhistory",
+            "kind": "growth",
+            "subject": "hyperframes",
+            "period": "2026-12-08–14",
+            "observed": "2026-12-16",
+            "summary": "周榜报告 +8.1k stars；同 GitHub 证据家族，不能双算独立来源。",
+            "value": 8100,
+            "unit": "reported stars per week",
+            "url": "https://www.star-history.com/?lng=en"
+          }
+        ],
+        "liveContextIds": [
+          "github|1177402105|stars|stars|public repository cumulative|2026-12-16"
+        ]
+      },
+      {
+        "id": "qa",
+        "title": "AI 代码产出后的可复现 UI 缺陷报告",
+        "buyer": "使用 coding agents 的 PM、设计师和小型开发团队",
+        "pain": "人能看到闪烁和错位，却需要截图、整理日志、逐条说明才能让 agent 复现。",
+        "ids": [
+          "R8",
+          "R7",
+          "U5",
+          "G5",
+          "G11"
+        ],
+        "support": [
+          "R8",
+          "U5",
+          "G5"
+        ],
+        "counter": [
+          "R7",
+          "G11"
+        ],
+        "action": "用一个真实 Web 项目捕捉 10 个 UI bug，输出截图/重现步骤/console 证据及 Jira-ready Markdown。",
+        "stop": "5 名目标用户中至少 3 名重复使用，并有 2 名愿为试点付费；同现有 agent/MCP 功能比较，若无明显节省时间则暂停。",
+        "wedge": "PM 点选页面问题并确认数据脱敏后，生成带可重放步骤及证据的报告，不做通用 QA 平台。",
+        "assessment": "coding agent 使用增长是间接顺风，$150 Salesforce 测试需求是相邻市场；已有直接竞品，尚不能证明专门的 UI QA 付费需求。",
+        "priority": 3,
+        "verdict": "VALIDATE",
+        "gates": {
+          "长期痛点": "有初步自述",
+          "付费证明": "未验证目标付款（预算/相邻营收仅线索）",
+          "低饱和度": "未知；需直接竞争与替代品比较",
+          "现有方案不足": "假设；需实际工作流与差评验证",
+          "AI 数量级改善": "未实测",
+          "低平台替代风险": "未知；需平台替代压力测试"
+        },
+        "sourceFamilies": [
+          "openrouter",
+          "reddit",
+          "upwork"
+        ],
+        "evidence": [
+          {
+            "id": "R8",
+            "source": "reddit",
+            "kind": "pain",
+            "subject": "AI 生成界面 QA",
+            "period": "2026-11-29",
+            "observed": "2026-12-16",
+            "summary": "用户分享截图和逐条解释布局抖动、闪烁等问题很费事，后来用录像口述。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.reddit.com/r/ChatGPT/comments/1y8lqk9/the_qa_method_i_use_to_unslop_my_vibecoded_apps/"
+          },
+          {
+            "id": "R7",
+            "source": "reddit",
+            "kind": "supplier",
+            "subject": "AI 编程 QA",
+            "period": "2026-09-08",
+            "observed": "2026-12-16",
+            "summary": "作者称自己做了浏览器侧栏捕捉 UI、网络和截图；可能为产品推广，不作独立需求证据。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.reddit.com/r/VibeCodeDevs/comments/1waqagf/vibe_coding_is_fast_but_explaining_a_ui_bug_or/"
+          },
+          {
+            "id": "U5",
+            "source": "upwork",
+            "kind": "budget",
+            "subject": "Salesforce AI 代码 QA",
+            "period": "2026-12-07",
+            "observed": "2026-12-16",
+            "summary": "招聘测试 AI 从需求生成代码，使用真实 Salesforce repo 和 issue tracker，检查并记录问题；相邻非精确场景。",
+            "value": 150,
+            "unit": "USD posted budget",
+            "url": "https://www.upwork.com/freelance-jobs/apply/Salesforce-Developer-Test-Assistant-That-Turns-Requirements-into-Code_~022129963777156453228/"
+          },
+          {
+            "id": "G5",
+            "source": "openrouter",
+            "kind": "growth",
+            "subject": "goose",
+            "period": "2026-12-16 当周",
+            "observed": "2026-12-16",
+            "summary": "Opt-in agent 748B tokens、榜单周增长 +350%；非全市场采用。",
+            "value": 350,
+            "unit": "reported weekly token %",
+            "url": "https://openrouter.ai/apps"
+          },
+          {
+            "id": "G11",
+            "source": "mcp",
+            "kind": "counter",
+            "subject": "ac.snag/snag",
+            "period": "2026-09-09",
+            "observed": "2026-12-16",
+            "summary": "MCP 注册表中的 coding agent bug evidence 捕捉服务器；直接竞争证据。",
+            "value": null,
+            "unit": null,
+            "url": "https://prod.registry.modelcontextprotocol.io/"
+          }
+        ],
+        "liveContextIds": [
+          "github|1024554267|stars|stars|public repository cumulative|2026-12-16",
+          "github|846698999|stars|stars|public repository cumulative|2026-12-16",
+          "npm|playwright|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15"
+        ]
+      },
+      {
+        "id": "generic",
+        "title": "通用收据扫描 / PDF 解析",
+        "buyer": "普通小企业或个人",
+        "pain": "手工抄录收据金额和日期。",
+        "ids": [
+          "R1",
+          "R2",
+          "R3",
+          "U3",
+          "T1",
+          "T2",
+          "T3",
+          "C1",
+          "C2",
+          "C3",
+          "C5",
+          "G8",
+          "G9",
+          "G10",
+          "G12",
+          "G13"
+        ],
+        "support": [
+          "R1",
+          "R2",
+          "T2",
+          "T3",
+          "G8"
+        ],
+        "counter": [
+          "R3",
+          "U3",
+          "T1",
+          "C1",
+          "C2",
+          "C3",
+          "C5",
+          "G13"
+        ],
+        "action": "不投入开发通用扫描器；将技术当作垂直工作流组件。",
+        "stop": "只有找到可重复、可付费、具体的专业工作流才恢复评估。",
+        "wedge": "无独立切入点；优先复用 OCR 与结构化能力。",
+        "assessment": "现有移动和开源供给强且小产品收入微薄；痛点真实不表示通用工具有好的商业模式。",
+        "priority": 4,
+        "verdict": "HOLD",
+        "gates": {
+          "长期痛点": "有初步自述",
+          "付费证明": "未验证目标付款（预算/相邻营收仅线索）",
+          "低饱和度": "反证：成熟供给与低收入",
+          "现有方案不足": "反证：现有产品已覆盖部分工作流",
+          "AI 数量级改善": "未实测",
+          "低平台替代风险": "未知；需平台替代压力测试"
+        },
+        "sourceFamilies": [
+          "googleplay",
+          "reddit",
+          "trustmrr"
+        ],
+        "evidence": [
+          {
+            "id": "R1",
+            "source": "reddit",
+            "kind": "pain",
+            "subject": "邮件发票录入",
+            "period": "2026-03-18",
+            "observed": "2026-12-16",
+            "summary": "小企业经营者每周手工读 PDF、转发收据、截图，将日期和金额录入表格。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.reddit.com/r/smallbusiness/comments/1rwx1y8/how_do_you_currently_manage_invoices_that_come/"
+          },
+          {
+            "id": "R2",
+            "source": "reddit",
+            "kind": "pain",
+            "subject": "发票与银行付款匹配",
+            "period": "2026-01-12",
+            "observed": "2026-12-16",
+            "summary": "经营者描述每月约 40–50 张发票；一次人工匹配 47 张耗费四小时。",
+            "value": 4,
+            "unit": "hours per reported episode",
+            "url": "https://www.reddit.com/r/smallbusiness/comments/1qat837/spent_my_saturday_manually_matching_47_invoices/"
+          },
+          {
+            "id": "R3",
+            "source": "reddit",
+            "kind": "counter",
+            "subject": "发票录入",
+            "period": "2023-04-18",
+            "observed": "2026-12-16",
+            "summary": "记账人员反驳：POS、集成及初级员工已可处理这项操作；不能视为普遍痛点。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.reddit.com/r/Bookkeeping/comments/12qt8js"
+          },
+          {
+            "id": "U3",
+            "source": "upwork",
+            "kind": "counter",
+            "subject": "通用发票处理",
+            "period": "2026-12-13",
+            "observed": "2026-12-16",
+            "summary": "通用发票 OCR 原型仅 $30 预算，50+ 投标；需求存在但同质竞争和价格压力明显。",
+            "value": 30,
+            "unit": "USD posted budget",
+            "url": "https://www.upwork.com/freelance-jobs/apply/Junior-Python-Developer-for-Invoice-Processing_~022132121825173792587/"
+          },
+          {
+            "id": "T1",
+            "source": "trustmrr",
+            "kind": "counter",
+            "subject": "InvoiceAI",
+            "period": "2026-11-17",
+            "observed": "2026-12-16",
+            "summary": "支付接口验证：通用发票 PDF 抽取产品累计 $6，近30日 $0，无活跃订阅。",
+            "value": 6,
+            "unit": "USD lifetime revenue",
+            "url": "https://trustmrr.com/startup/invoiceai"
+          },
+          {
+            "id": "T2",
+            "source": "trustmrr",
+            "kind": "revenue",
+            "subject": "Scan Receipt",
+            "period": "2026-12-14",
+            "observed": "2026-12-16",
+            "summary": "平台称 RevenueCat 验证，近30日 $93，MRR $91，13 个活跃订阅。",
+            "value": 93,
+            "unit": "USD trailing 30d revenue",
+            "url": "https://trustmrr.com/startup/scan-receipt"
+          },
+          {
+            "id": "T3",
+            "source": "trustmrr",
+            "kind": "revenue",
+            "subject": "Convert Bank Statement",
+            "period": "2026-12-15",
+            "observed": "2026-12-16",
+            "summary": "Stripe 验证的近30日收入 $31、累计 $784、3 活跃订阅；收入不等于利润。",
+            "value": 31,
+            "unit": "USD trailing 30d revenue",
+            "url": "https://trustmrr.com/startup/convert-bank-statement"
+          },
+          {
+            "id": "C1",
+            "source": "appsumo",
+            "kind": "counter",
+            "subject": "Tailride",
+            "period": "索引 2026-09",
+            "observed": "2026-12-16",
+            "summary": "邮件和网页门户收据收集、解析与转发已有成熟供给。",
+            "value": null,
+            "unit": null,
+            "url": "https://appsumo.com/products/getinvoice/"
+          },
+          {
+            "id": "C2",
+            "source": "producthunt",
+            "kind": "counter",
+            "subject": "Veryfi Thinking Mode",
+            "period": "索引 2026-11",
+            "observed": "2026-12-16",
+            "summary": "发布代理复核抽取，能自动识别并修正部分错误；仅发布信号。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.producthunt.com/products/veryfi"
+          },
+          {
+            "id": "C3",
+            "source": "alternativeto",
+            "kind": "counter",
+            "subject": "QuickBooks alternatives",
+            "period": "索引 2026-10",
+            "observed": "2026-12-16",
+            "summary": "目录涵盖100+替代项（非全为直接竞争者）。",
+            "value": null,
+            "unit": null,
+            "url": "https://alternativeto.net/software/quickbooks/"
+          },
+          {
+            "id": "C5",
+            "source": "chrome",
+            "kind": "counter",
+            "subject": "Receipt Export Pro",
+            "period": "索引 2026-12",
+            "observed": "2026-12-16",
+            "summary": "四个用户的收据到 Sheets 扩展已有类似功能。",
+            "value": 4,
+            "unit": "users",
+            "url": "https://chromewebstore.google.com/detail/receipt-export-pro/hneafaapadbemchhbmepclbcheemdiae"
+          },
+          {
+            "id": "G8",
+            "source": "googleplay",
+            "kind": "adoption",
+            "subject": "Easy Expense",
+            "period": "索引 2026-12",
+            "observed": "2026-12-16",
+            "summary": "1M+ 累计下载档位、4.8 星、20.2K 评价；非增长或收入。",
+            "value": 1000000,
+            "unit": "minimum cumulative downloads",
+            "url": "https://play.google.com/store/apps/details?gl=us&id=com.easyexpense"
+          },
+          {
+            "id": "G9",
+            "source": "wordpress",
+            "kind": "adoption",
+            "subject": "PDF Invoices & Packing Slips",
+            "period": "索引 2026-12",
+            "observed": "2026-12-16",
+            "summary": "WooCommerce 发票插件显示30万+活跃安装，成熟生态供给。",
+            "value": 300000,
+            "unit": "minimum active installs",
+            "url": "https://wordpress.org/plugins/tags/invoices/"
+          },
+          {
+            "id": "G10",
+            "source": "etsy",
+            "kind": "price",
+            "subject": "记账电子表格",
+            "period": "索引 2026-10",
+            "observed": "2026-12-16",
+            "summary": "小企业收入费用及损益模板促销标价 $10.50，未取得销量。",
+            "value": 10.5,
+            "unit": "USD listed price",
+            "url": "https://www.etsy.com/listing/4595710489/small-business-bookkeeping-spreadsheet"
+          },
+          {
+            "id": "G12",
+            "source": "huggingface",
+            "kind": "tech",
+            "subject": "OCR Documents",
+            "period": "2026-09 collection, retrieved 2026-12-16",
+            "observed": "2026-12-16",
+            "summary": "多个 OCR/文档抽取模型可供评估；未测试实际准确率。",
+            "value": null,
+            "unit": null,
+            "url": "https://huggingface.co/collections/davanstrien/ocr-documents"
+          },
+          {
+            "id": "G13",
+            "source": "revenuecat",
+            "kind": "counter",
+            "subject": "Subscription Apps 2026",
+            "period": "2026 report",
+            "observed": "2026-12-16",
+            "summary": "115k+ 应用样本，$16B+ 收入，供给快速增加；行业层面，非此产品付费。",
+            "value": null,
+            "unit": null,
+            "url": "https://www.revenuecat.com/state-of-subscription-apps?from=tech"
+          }
+        ],
+        "liveContextIds": [
+          "github|826168160|stars|stars|public repository cumulative|2026-12-16",
+          "github|262296122|stars|stars|public repository cumulative|2026-12-16",
+          "npm|pdf-parse|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+          "npm|@types/pdf-parse|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+          "huggingface|baidu/Unlimited-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|zai-org/GLM-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|deepseek-ai/DeepSeek-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|datalab-to/chandra-ocr-2|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|PaddlePaddle/PP-OCRv5_server_det|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|datalab-to/surya-ocr-2.5|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|baidu/Unlimited-OCR-2|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|openbmb/MiniCPM-OCR-1.0|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|datalab-to/surya-ocr-2-gguf|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|PaddlePaddle/en_PP-OCRv5_mobile_rec|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "mcp|ai.ohmyfin/invoice|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|ai.plainvoice/mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|ai.subpay/invoice-reader|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.apick/etax-invoice|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.apick/tax-invoice-third-party-check|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.electronic-invoice/mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.euinvoice/euinvoice|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.invoicetable/invoice-table|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.lovable.peppol-invoice-compass/invoiceverify|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.spotproof/invoice-check|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/argentina-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/belgium-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/brazil-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/chile-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/colombia-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/costa-rica-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/denmark-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/dominican-republic-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/ecuador-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "mcp|app.wishpool/finland-invoice-mcp|listing|listing|MCP Registry search invoice; latest version; first page|2026-12-16",
+          "wordpress|woocommerce-pdf-invoices-packing-slips|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|woocommerce-delivery-notes|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|pepro-ultimate-invoice|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|invoice-gateway-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|webappick-pdf-invoice-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|print-invoices-packing-slip-labels-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|sliced-invoices|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|easy-invoice|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|wc-invoice-gateway|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|zero-bs-crm|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|jetpack|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|flexible-invoices|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|woocommerce-jetpack|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|erp-pdf-invoice|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16",
+          "wordpress|pdf-invoice-japan-for-woocommerce|activeInstalls|active installs|WordPress plugin search invoice; first page; platform rounded count|2026-12-16"
+        ]
+      },
+      {
+        "id": "archive",
+        "title": "本地文档档案的漏检诊断与修复",
+        "buyer": "数千份 OCR 档案的自建档案系统用户、小型专业办公室",
+        "pain": "搜索漏检后必须按日期人工查找；无法区分 OCR 错误、索引漏项和搜索语义问题。",
+        "ids": [
+          "R4",
+          "G12"
+        ],
+        "support": [
+          "R4"
+        ],
+        "counter": [
+          "G12"
+        ],
+        "action": "访谈 5 名档案管理员，征集 20 个匿名漏检查询；本地离线验证查找成功率。",
+        "stop": "至少 3 人反复遇到且 2 人愿付试点费；漏检恢复率目标 80%，如现有搜索扩展足够或不能安全访问文件则停止。",
+        "wedge": "只做漏检诊断、可解释恢复及引用定位，不做新的全能文档管理平台。",
+        "assessment": "单个真实自述；技术供给充足但付费、普遍性和现有插件差异均未知。RESEARCH，不是蓝海。",
+        "priority": 5,
+        "verdict": "RESEARCH",
+        "gates": {
+          "长期痛点": "有初步自述",
+          "付费证明": "未验证目标付款（预算/相邻营收仅线索）",
+          "低饱和度": "未知；需直接竞争与替代品比较",
+          "现有方案不足": "假设；需实际工作流与差评验证",
+          "AI 数量级改善": "未实测",
+          "低平台替代风险": "未知；需平台替代压力测试"
+        },
+        "sourceFamilies": [
+          "reddit"
+        ],
+        "evidence": [
+          {
+            "id": "R4",
+            "source": "reddit",
+            "kind": "pain",
+            "subject": "本地档案搜索",
+            "period": "2024-03-07",
+            "observed": "2026-12-16",
+            "summary": "自建文档系统用户报告约一万份 OCR 文档，部分关键词无法定位，需按时间手找。",
+            "value": 10000,
+            "unit": "documents self-reported",
+            "url": "https://www.reddit.com/r/selfhosted/comments/1b8mjqq/paperlessngx_search_engine_improvement/"
+          },
+          {
+            "id": "G12",
+            "source": "huggingface",
+            "kind": "tech",
+            "subject": "OCR Documents",
+            "period": "2026-09 collection, retrieved 2026-12-16",
+            "observed": "2026-12-16",
+            "summary": "多个 OCR/文档抽取模型可供评估；未测试实际准确率。",
+            "value": null,
+            "unit": null,
+            "url": "https://huggingface.co/collections/davanstrien/ocr-documents"
+          }
+        ],
+        "liveContextIds": [
+          "github|826168160|stars|stars|public repository cumulative|2026-12-16",
+          "github|262296122|stars|stars|public repository cumulative|2026-12-16",
+          "npm|pdf-parse|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+          "npm|@types/pdf-parse|downloads|downloads|rolling last-week 7-day window|2026-12-09/2026-12-15",
+          "huggingface|baidu/Unlimited-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|zai-org/GLM-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|deepseek-ai/DeepSeek-OCR|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|datalab-to/chandra-ocr-2|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|PaddlePaddle/PP-OCRv5_server_det|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|datalab-to/surya-ocr-2.5|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|baidu/Unlimited-OCR-2|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|openbmb/MiniCPM-OCR-1.0|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|datalab-to/surya-ocr-2-gguf|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16",
+          "huggingface|PaddlePaddle/en_PP-OCRv5_mobile_rec|downloads|downloads|Hub reported model downloads; search OCR|2026-12-16"
+        ]
+      },
+      {
+        "id": "cfo",
+        "title": "小企业月度财务数据准备与管理报表",
+        "buyer": "独立 fractional CFO 服务商及小型财务团队",
+        "pain": "假设每月需要从银行、账单与表格整理客户数据；具体重复痛点尚未证实。",
+        "ids": [
+          "G7",
+          "T3",
+          "C4",
+          "G10"
+        ],
+        "support": [
+          "G7",
+          "T3"
+        ],
+        "counter": [
+          "C4",
+          "G10"
+        ],
+        "action": "访谈 5 名 fractional CFO，观察月度结账流程和真实采购，测试单一可审计报表产出。",
+        "stop": "若没有重复痛点、现有 QuickBooks/模板足够或无法获得授权数据，停止；仅在 2 个付费试点后考虑 MVP。",
+        "wedge": "对已有报表流程做准备与校对，不提供投资、税务或会计结论。",
+        "assessment": "搜索增长是服务关注线索，不代表软件需求；相邻产品收入很小，标价非销量。RESEARCH。",
+        "priority": 6,
+        "verdict": "RESEARCH",
+        "gates": {
+          "长期痛点": "缺直接痛点",
+          "付费证明": "未验证目标付款（预算/相邻营收仅线索）",
+          "低饱和度": "未知；需直接竞争与替代品比较",
+          "现有方案不足": "假设；需实际工作流与差评验证",
+          "AI 数量级改善": "未实测",
+          "低平台替代风险": "未知；需平台替代压力测试"
+        },
+        "sourceFamilies": [
+          "explodingtopics",
+          "trustmrr"
+        ],
+        "evidence": [
+          {
+            "id": "G7",
+            "source": "explodingtopics",
+            "kind": "growth",
+            "subject": "Fractional CFO",
+            "period": "2025-01–2026-12",
+            "observed": "2026-12-16",
+            "summary": "估计每月搜索14,800，较起始期增长614%；长期关注信号，非付费。",
+            "value": 614,
+            "unit": "period % search volume",
+            "url": "https://explodingtopics.com/exploding-topics"
+          },
+          {
+            "id": "T3",
+            "source": "trustmrr",
+            "kind": "revenue",
+            "subject": "Convert Bank Statement",
+            "period": "2026-12-15",
+            "observed": "2026-12-16",
+            "summary": "Stripe 验证的近30日收入 $31、累计 $784、3 活跃订阅；收入不等于利润。",
+            "value": 31,
+            "unit": "USD trailing 30d revenue",
+            "url": "https://trustmrr.com/startup/convert-bank-statement"
+          },
+          {
+            "id": "C4",
+            "source": "g2",
+            "kind": "review",
+            "subject": "QuickBooks",
+            "period": "索引 2026-12",
+            "observed": "2026-12-16",
+            "summary": "3,897 条评价；负面主题有成本、功能不足、客服和学习曲线。",
+            "value": 3897,
+            "unit": "reviews",
+            "url": "https://vendor.g2.com/vendors/intuit/quickbooks-online"
+          },
+          {
+            "id": "G10",
+            "source": "etsy",
+            "kind": "price",
+            "subject": "记账电子表格",
+            "period": "索引 2026-10",
+            "observed": "2026-12-16",
+            "summary": "小企业收入费用及损益模板促销标价 $10.50，未取得销量。",
+            "value": 10.5,
+            "unit": "USD listed price",
+            "url": "https://www.etsy.com/listing/4595710489/small-business-bookkeeping-spreadsheet"
+          }
+        ],
+        "liveContextIds": []
+      }
+    ],
+    "githubTrends": [
+      {
+        "id": "github|1177402105|stars|stars|public repository cumulative|2026-12-16",
+        "title": "heygen-com/hyperframes",
+        "url": "https://github.com/heygen-com/hyperframes",
+        "period": "2026-12-16",
+        "total": 108112,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1024554267|stars|stars|public repository cumulative|2026-12-16",
+        "title": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "period": "2026-12-16",
+        "total": 273447,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|846698999|stars|stars|public repository cumulative|2026-12-16",
+        "title": "aaif-goose/goose",
+        "url": "https://github.com/aaif-goose/goose",
+        "period": "2026-12-16",
+        "total": 57748,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|826168160|stars|stars|public repository cumulative|2026-12-16",
+        "title": "docling-project/docling",
+        "url": "https://github.com/docling-project/docling",
+        "period": "2026-12-16",
+        "total": 72048,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|262296122|stars|stars|public repository cumulative|2026-12-16",
+        "title": "PaddlePaddle/PaddleOCR",
+        "url": "https://github.com/PaddlePaddle/PaddleOCR",
+        "period": "2026-12-16",
+        "total": 94554,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1481116531|stars|stars|public repository cumulative|2026-12-16",
+        "title": "wrong-nebula/sculta",
+        "url": "https://github.com/wrong-nebula/sculta",
+        "period": "2026-12-16",
+        "total": 29595,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1459971684|stars|stars|public repository cumulative|2026-12-16",
+        "title": "erkamyaman/rust-anything",
+        "url": "https://github.com/erkamyaman/rust-anything",
+        "period": "2026-12-16",
+        "total": 17047,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1497050842|stars|stars|public repository cumulative|2026-12-16",
+        "title": "walidboulanouar/freefall",
+        "url": "https://github.com/walidboulanouar/freefall",
+        "period": "2026-12-16",
+        "total": 15696,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1489890511|stars|stars|public repository cumulative|2026-12-16",
+        "title": "tiann/iDroid",
+        "url": "https://github.com/tiann/iDroid",
+        "period": "2026-12-16",
+        "total": 14579,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1461163610|stars|stars|public repository cumulative|2026-12-16",
+        "title": "microsoft/FreeHand",
+        "url": "https://github.com/microsoft/FreeHand",
+        "period": "2026-12-16",
+        "total": 12520,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1486230957|stars|stars|public repository cumulative|2026-12-16",
+        "title": "skuza-oss/vodka",
+        "url": "https://github.com/skuza-oss/vodka",
+        "period": "2026-12-16",
+        "total": 12131,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1471593203|stars|stars|public repository cumulative|2026-12-16",
+        "title": "rokartur/rscode",
+        "url": "https://github.com/rokartur/rscode",
+        "period": "2026-12-16",
+        "total": 11532,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1473500322|stars|stars|public repository cumulative|2026-12-16",
+        "title": "gary23w/f-ck_data_brokers",
+        "url": "https://github.com/gary23w/f-ck_data_brokers",
+        "period": "2026-12-16",
+        "total": 9907,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1474889702|stars|stars|public repository cumulative|2026-12-16",
+        "title": "nvdriver/nvdriver",
+        "url": "https://github.com/nvdriver/nvdriver",
+        "period": "2026-12-16",
+        "total": 9030,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      },
+      {
+        "id": "github|1471422729|stars|stars|public repository cumulative|2026-12-16",
+        "title": "alesha-pro/llm.asm",
+        "url": "https://github.com/alesha-pro/llm.asm",
+        "period": "2026-12-16",
+        "total": 8686,
+        "deltas": {
+          "1": null,
+          "7": null,
+          "30": null,
+          "90": null
+        },
+        "acceleration7": null,
+        "days": 1
+      }
+    ],
+    "counts": {
+      "registered": 46,
+      "apiOk": 6,
+      "evidence": 34,
+      "evidenceDisposition": 34,
+      "observation": 75,
+      "context": 53,
+      "review": 22,
+      "go": 0
+    }
+  }
 }
