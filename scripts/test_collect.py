@@ -4,6 +4,7 @@ from collect import collect,compare,ADAPTERS, WATCH_REPOS, PACKAGES
 from urllib.parse import urlsplit,unquote
 CLOCK=datetime(2026,12,16,15,tzinfo=timezone.utc)
 def fixture(u):
+    if "api.wordpress.org" in u:return {"plugins":[{"slug":"fixture","name":"Fixture","active_installs":100}]}
     if "apple.com" in u:
         return {"feed":{"results":[{"id":str(i),"name":f"Example {i}","url":f"https://apps.apple.com/us/app/id{i}"} for i in range(20)]}}
     if "/search/repositories" in u:
@@ -20,8 +21,8 @@ def fixture(u):
 class CollectorTests(unittest.TestCase):
     def test_all_adapters_and_source_identity(self):
         d=collect(fixture,clock=CLOCK)
-        self.assertEqual(sum(a["status"]=="ok" for a in d["audits"]),6)
-        self.assertEqual(len(d["observations"]),43)
+        self.assertEqual(sum(a["status"]=="ok" for a in d["audits"]),7)
+        self.assertEqual(len(d["observations"]),44)
         self.assertTrue(all(o["delta"] is None for o in d["observations"]))
         self.assertTrue(all(x["verdict"]=="RESEARCH" for x in d["signals"]))
     def test_partial_failure_no_fake_zero(self):
@@ -46,6 +47,7 @@ class CollectorTests(unittest.TestCase):
         self.assertTrue(all(x["delta"] is None for x in now["observations"] if x["source"]=="npm"))
     def test_counter_example_bad_shape(self):
         def bad(u):
+            if "api.wordpress.org" in u:return {"plugins":[{"slug":"fixture","name":"Fixture","active_installs":100}]}
             if "apple.com" in u:return {"feed":{"results":[]}}
             return fixture(u)
         d=collect(bad,clock=CLOCK)
@@ -60,4 +62,30 @@ class CollectorTests(unittest.TestCase):
         called=[]
         def record(u):called.append(u);return fixture(u)
         collect(record,clock=CLOCK);self.assertFalse(any("reddit" in u for u in called))
+class AnalysisTests(unittest.TestCase):
+    def test_evidence_coverage_and_gate(self):
+        from analyze import build
+        d=collect(fixture,clock=CLOCK);a=build(d)
+        self.assertEqual(a["counts"]["registered"],46)
+        self.assertEqual(a["counts"]["evidenceDisposition"],34)
+        self.assertEqual(a["counts"]["review"]+a["counts"]["context"],len(d["observations"]))
+        self.assertEqual(a["counts"]["go"],0)
+        self.assertEqual(len(a["candidates"]),6)
+        self.assertTrue(all(len(x["gates"])==6 for x in a["candidates"]))
+        self.assertTrue(all(x["deltas"]["7"] is None for x in a["githubTrends"]))
+    def test_exact_history_and_acceleration(self):
+        from analyze import build
+        d=collect(fixture,clock=CLOCK)
+        old=collect(fixture,clock=CLOCK-timedelta(days=7))
+        older=collect(fixture,clock=CLOCK-timedelta(days=14))
+        for o in old["observations"]:
+            if o["source"]=="github" and o["key"]=="1":o["value"]=80
+        for o in older["observations"]:
+            if o["source"]=="github" and o["key"]=="1":o["value"]=70
+        a=build(d,[old,older]);x=next(x for x in a["githubTrends"] if x["title"]==WATCH_REPOS[0])
+        self.assertEqual(x["deltas"]["7"],20);self.assertEqual(x["acceleration7"],10);self.assertIsNone(x["deltas"]["1"])
+    def test_reject_duplicate_live(self):
+        from analyze import build
+        d=collect(fixture,clock=CLOCK);d["observations"].append(d["observations"][0])
+        with self.assertRaises(ValueError):build(d)
 if __name__=="__main__":unittest.main()

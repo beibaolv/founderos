@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """FounderOS read-only public metrics. No Reddit ingestion, no raw user IDs."""
 import json, os, sys, time, urllib.request, urllib.parse, urllib.error
+from analyze import build as analyze
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -11,6 +12,7 @@ SOURCES = {
     "npm": ("npm Downloads API", "https://github.com/npm/registry/blob/main/docs/download-counts.md"),
     "hn": ("Hacker News API", "https://github.com/HackerNews/API"),
     "huggingface": ("Hugging Face Hub API", "https://huggingface.co/docs/hub/en/api"),
+    "wordpress": ("WordPress.org Plugins API", "https://developer.wordpress.org/reference/functions/plugins_api/"),
     "mcp": ("Official MCP Registry", "https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/api/generic-registry-api.md"),
 }
 WATCH_REPOS = ["heygen-com/hyperframes", "NousResearch/hermes-agent", "block/goose", "docling-project/docling", "PaddlePaddle/PaddleOCR"]
@@ -113,7 +115,14 @@ def mcp(fetch):
         out.append(obs("mcp",name,name,"listing",1,"listing",NOW.date().isoformat(),"MCP Registry search invoice; latest version; first page",u))
     return out
 
-ADAPTERS={"appstore":apple,"github":github,"npm":npm,"hn":hn,"huggingface":hf,"mcp":mcp}
+def wordpress(fetch):
+    q=urllib.parse.urlencode({"action":"query_plugins","request[search]":"invoice","request[per_page]":15,"request[fields][active_installs]":"true"})
+    data=fetch("https://api.wordpress.org/plugins/info/1.2/?"+q)
+    plugins=data["plugins"]
+    if not isinstance(plugins,list) or not plugins:raise ValueError("no WordPress plugins")
+    return [obs("wordpress",x["slug"],x["name"],"activeInstalls",x["active_installs"],"active installs",NOW.date().isoformat(),"WordPress plugin search invoice; first page; platform rounded count","https://wordpress.org/plugins/"+x["slug"]+"/") for x in plugins]
+
+ADAPTERS={"appstore":apple,"github":github,"npm":npm,"hn":hn,"huggingface":hf,"mcp":mcp,"wordpress":wordpress}
 
 def key(o):return (o["source"],o["key"],o["metric"],o["unit"],o["scope"])
 
@@ -161,6 +170,7 @@ def collect(fetch=get_json, old=None, clock=None):
         ("hn","score","社区关注：人工核查是否为真实用户需求"),
         ("huggingface","downloads","模型供给/使用线索：不代表产品付费"),
         ("mcp","listing","生态供给：需验证真实使用与竞争"),
+        ("wordpress","activeInstalls","插件采用量代理：舍入统计，非付费或实际活跃客户"),
     ]
     for src,metric,note in rules:
         rs=[x for x in observations if x["source"]==src and x["metric"]==metric]
@@ -186,6 +196,8 @@ def main():
     if good==0:
         print("FAIL: zero successful adapters. Prior latest preserved.",file=sys.stderr)
         return 2
+    history=[json.loads(p.read_text()) for p in sorted((dest/"history").glob("*.json")) if p.is_file()]
+    data["intelligence"]=analyze(data,history)
     stamp=datetime.fromisoformat(data["asOf"]).strftime("%Y%m%dT%H%M%SZ")
     serialized=json.dumps(data,ensure_ascii=False,indent=2)+"\n"
     hist=dest/"history";hist.mkdir(exist_ok=True)
