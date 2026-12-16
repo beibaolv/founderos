@@ -1,0 +1,36 @@
+name: FounderOS public source collector
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 13 * * *'
+  push:
+    paths:
+      - 'scripts/collect.py'
+      - 'scripts/test_collect.py'
+      - '.github/workflows/founderos-collect.yml'
+permissions:
+  contents: write
+concurrency:
+  group: founderos-public-collect-main
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate adapters with fixtures
+        run: python3 -m unittest discover -s scripts -p 'test_collect.py' -v
+      - name: Fetch public API metrics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/collect.py live
+      - name: Persist validated snapshot and append-only history
+        run: |
+          git config user.name "founderos-collector[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live/latest.json live/history/
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "chore: refresh FounderOS public metrics"
+          git push origin HEAD:main
