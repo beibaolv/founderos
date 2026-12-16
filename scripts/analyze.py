@@ -41,7 +41,7 @@ def trends(data,history):
 def build(data,history=(),root=ROOT):
     round_=json.loads((root/'research/round.json').read_text()); candidates=json.loads((root/'research/candidates.json').read_text())
     ev={x['id']:x for x in round_['evidence']}
-    assert len(ev)==len(round_['evidence']) and len(round_['audits'])==46
+    assert len(ev)==len(round_['evidence']) and len(round_['audits'])==47
     audit={a['source']:a for a in data['audits']}; ids={x['id'] for x in candidates}
     assert len(ids)==len(candidates)
     for c in candidates:
@@ -61,7 +61,7 @@ def build(data,history=(),root=ROOT):
                '未验证目标付款（预算/相邻营收仅线索）','未知；需直接竞争与替代品比较',
                '假设；需实际工作流与差评验证','未实测','未知；需平台替代压力测试']
         if c['id']=='generic':gates[2]='反证：成熟供给与低收入';gates[3]='反证：现有产品已覆盖部分工作流'
-        assessed.append({**c,'verdict':'HOLD' if c['id']=='generic' else 'RESEARCH' if c['id'] in ('archive','cfo') else 'VALIDATE',
+        assessed.append({**c,'verdict':'HOLD' if c['id']=='generic' else 'RESEARCH' if c['id'] in ('archive','cfo','homewarranty') else 'VALIDATE',
             'gates':dict(zip(GATES,gates)),'sourceFamilies':family,'evidence':[ev[i] for i in c['ids']],
             'liveContextIds':[x['id'] for x in obs if c['id'] in x['candidateIds']]})
     referenced={i for c in candidates for i in c['ids']}
@@ -70,6 +70,8 @@ def build(data,history=(),root=ROOT):
     for a in round_['audits']:
         auto=audit.get(a['id']); count=sum(e['source']==a['id'] for e in ev.values())
         source_rows.append(dict(id=a['id'],name=a['name'],manualStatus=a['status'],evidenceCount=count,apiStatus=auto['status'] if auto else 'not-connected',liveCount=auto['count'] if auto else 0,limitation=a['limitation'],nextAction='核查失败；保留历史' if auto and auto['status']=='failed' else '继续同期追踪与质量审查' if auto else a['required'],url=a['url']))
+    extra=audit.get('stackexchange')
+    source_rows.append(dict(id='stackexchange',name='Stack Exchange (公开聚合)',manualStatus='new',evidenceCount=0,apiStatus=extra['status'] if extra else 'not-collected',liveCount=extra['count'] if extra else 0,limitation='限定社区关键词提问数，非市场需求规模或付费；不存储个人身份/正文',nextAction='验证真实场景和独立付费' if extra and extra['status']=='ok' else '核查失败；保留历史',url='https://api.stackexchange.com/docs/advanced-search'))
     return dict(schemaVersion=1,asOf=data['asOf'],researchAsOf=round_['asOf'],sourceCoverage=source_rows,observations=obs,researchEvidence=research,candidates=assessed,githubTrends=trends(data,history),counts=dict(registered=len(source_rows),apiOk=sum(x['apiStatus']=='ok' for x in source_rows),evidence=len(research),evidenceDisposition=sum(x['disposition']!='review' for x in research),observation=len(obs),context=sum(x['disposition']=='context' for x in obs),review=sum(x['disposition']=='review' for x in obs),go=0))
 if __name__=='__main__':
     import sys

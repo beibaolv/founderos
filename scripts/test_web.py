@@ -1,0 +1,58 @@
+"""Browser smoke tests against built static assets, actual historical fallback (no fake metrics)."""
+import sys, threading, os
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_port}/'
+with sync_playwright() as p:
+    browser=p.chromium.launch(args=['--no-sandbox'],**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}))
+    page=browser.new_page(viewport={'width':1440,'height':900})
+    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.route('https://raw.githubusercontent.com/**',lambda r:r.abort())
+    page.route('**/live/latest.json',lambda r:r.abort())
+    page.goto(url)
+    page.get_by_role('heading',name='值得优先验证的方向').wait_for()
+    assert page.locator('.opp').count()==7
+    page.get_by_label('机会状态').select_option('RESEARCH')
+    assert page.locator('.opp').count()==3
+    page.get_by_label('机会状态').select_option('all')
+    page.get_by_role('button',name='深入分析 →').first.click()
+    page.get_by_role('dialog').wait_for()
+    assert page.get_by_role('heading',name='六项机会门槛').is_visible()
+    page.get_by_role('button',name='☆ 加入关注').click()
+    page.get_by_label('个人验证阶段').select_option('研究中')
+    page.get_by_role('button',name='生成并复制 Brainstorm Prompt').click()
+    page.wait_for_timeout(200)
+    assert page.get_by_role('button',name='已复制 Prompt ✓').count() or page.get_by_label('手动复制 Prompt').count()
+    page.get_by_label('关闭详情').click()
+    page.get_by_role('button',name='我的关注').click()
+    assert page.locator('.opp').count()==1
+    page.reload();page.get_by_role('heading',name='关注与验证进度').wait_for()
+    assert page.locator('.opp').count()==1
+    page.get_by_role('button',name='深入分析 →').click()
+    assert page.get_by_label('个人验证阶段').input_value()=='研究中'
+    page.get_by_label('关闭详情').click()
+    page.get_by_role('button',name='市场需求',exact=False).first.click()
+    assert page.locator('.domainGrid .domain').count()==10
+    page.get_by_role('button',name='增长赢家',exact=False).first.click()
+    assert page.get_by_role('heading',name='GitHub 净 Star 增长').is_visible()
+    page.get_by_role('button',name='新线索',exact=False).first.click()
+    assert page.get_by_role('heading',name='未映射市场信号').is_visible()
+    page.get_by_role('button',name='数据与研究底库',exact=False).first.click()
+    assert page.get_by_role('link',name='完整 V2.2 历史报告 ↗').is_visible()
+    page.get_by_role('button',name='机会雷达',exact=False).first.click()
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert not errors,errors
+    page.screenshot(path='/tmp/founderos-v23-mobile.png')
+    page.set_viewport_size({'width':1440,'height':900})
+    page.screenshot(path='/tmp/founderos-v23-desktop.png')
+    print('PASS: candidate count / filter / detail / gates / watch / stage / reload / prompt / demand / winners / new leads / source / mobile / console')
+    browser.close()
+server.shutdown()

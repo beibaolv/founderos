@@ -692,6 +692,21 @@
       "limitation": "事件流非净Star数；缺失/删除/重复事件；非独立需求来源",
       "required": "公开归档/BigQuery授权查询",
       "cadence": "每日/按需回填"
+    },
+    {
+      "id": "vendor",
+      "name": "厂商官方产品与定价",
+      "tier": "research",
+      "family": "vendor",
+      "status": "sample",
+      "summary": "Cascade 官方产品与报价；供应商信息，不是成交证明。",
+      "url": "https://cascadegroup.app/",
+      "query": "homebuilder warranty punch list pricing",
+      "observed": "2026-12-16",
+      "method": "人工阅读公开厂商页面",
+      "limitation": "标价与实际营收不同；供应商营销陈述未独立验证",
+      "required": "逐项确认功能、试用及用户反馈",
+      "cadence": "按机会研究"
     }
   ],
   "evidence": [
@@ -1102,6 +1117,66 @@
       "value": null,
       "unit": null,
       "url": "https://www.revenuecat.com/state-of-subscription-apps?from=tech"
+    },
+    {
+      "id": "H1",
+      "source": "reddit",
+      "kind": "pain",
+      "subject": "新房保修资料与沟通留痕",
+      "period": "2025-05-05",
+      "observed": "2026-12-16",
+      "summary": "住户称提交维修请求后被拒，索要保修及维修报告未果，保险方需相关资料。单个公开自述，未独立核实。",
+      "url": "https://www.reddit.com/r/homeowners/comments/1kfkj64",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "H2",
+      "source": "reddit",
+      "kind": "pain",
+      "subject": "新房保修截止日期及未完成维修",
+      "period": "2025-03-06",
+      "observed": "2026-12-16",
+      "summary": "另一住户称按期提交验房报告，接到维修时间承诺后未收到进一步回复。单个公开自述。",
+      "url": "https://www.reddit.com/r/homeowners/comments/1j56o9c",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "H3",
+      "source": "appstore",
+      "kind": "counter",
+      "subject": "Warranty Walk: New Home",
+      "period": "2026-12-16",
+      "observed": "2026-12-16",
+      "summary": "直接竞品，iPhone 免费下载及内购；覆盖逐房间缺陷记录、照片、维修跟踪和到期提醒。未获收入与下载。",
+      "url": "https://apps.apple.com/us/app/warranty-walk-new-home/id6841615470",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "H4",
+      "source": "vendor",
+      "kind": "price",
+      "subject": "Cascade BlueTag",
+      "period": "2026-12-16",
+      "observed": "2026-12-16",
+      "summary": "面向现场主管的 punch list 工具，官方报价起价 $99/月；不是销售或收入数据。",
+      "url": "https://cascadegroup.app/",
+      "value": 99,
+      "unit": "USD/month advertised starting price"
+    },
+    {
+      "id": "H5",
+      "source": "vendor",
+      "kind": "counter",
+      "subject": "Domot",
+      "period": "2026-12-16",
+      "observed": "2026-12-16",
+      "summary": "厂商称同时覆盖检查、交接及后续索赔状态；与通用保修管理重叠。未核实采用率。",
+      "url": "https://domot.ai/faq",
+      "value": null,
+      "unit": null
     }
   ]
 }

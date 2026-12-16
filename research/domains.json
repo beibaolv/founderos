@@ -1,0 +1,72 @@
+[
+  {
+    "id": "work",
+    "name": "工作与事业",
+    "site": "stackoverflow",
+    "query": "automate",
+    "manual": "重复工作、团队协作、软件采购和开发者任务"
+  },
+  {
+    "id": "health",
+    "name": "健康与身体",
+    "site": "fitness",
+    "query": "tracking",
+    "manual": "健康管理、运动习惯、可访问性；避免未经验证的医疗建议"
+  },
+  {
+    "id": "wealth",
+    "name": "财富与财务",
+    "site": "money",
+    "query": "budget",
+    "manual": "预算、账单、记账和财务工作流"
+  },
+  {
+    "id": "family",
+    "name": "家庭与育儿",
+    "site": "parenting",
+    "query": "schedule",
+    "manual": "家庭协调、育儿安排、活动和学校手续"
+  },
+  {
+    "id": "learning",
+    "name": "学习与成长",
+    "site": "academia",
+    "query": "study",
+    "manual": "学习诊断、反馈、技能进阶与教育工作流"
+  },
+  {
+    "id": "home",
+    "name": "居住与生活",
+    "site": "diy",
+    "query": "repair",
+    "manual": "维修、房屋维护、物品管理与服务选择"
+  },
+  {
+    "id": "shopping",
+    "name": "购物与消费",
+    "site": "superuser",
+    "query": "recommend",
+    "manual": "购买比较、退换、售后；技术论坛代理样本不代表消费市场"
+  },
+  {
+    "id": "self",
+    "name": "自我管理与情绪",
+    "site": "workplace",
+    "query": "time management",
+    "manual": "时间、习惯和自我管理；职场论坛仅代理样本"
+  },
+  {
+    "id": "social",
+    "name": "社交与关系",
+    "site": "interpersonal",
+    "query": "communication",
+    "manual": "沟通、关系、协调与社交计划"
+  },
+  {
+    "id": "fun",
+    "name": "娱乐与休闲",
+    "site": "gaming",
+    "query": "find",
+    "manual": "娱乐发现、组织活动、游戏与兴趣"
+  }
+]

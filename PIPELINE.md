@@ -18,3 +18,14 @@
 
 ## Product readiness
 Not yet ready to assert comprehensive research or verified market fit. 46 sources registered, not all connected; 100 examined subcategories in 5/10 original domains; actual proof of paid demand for our narrowed candidates is absent. Release V2.2 as research/validation tooling, not a GO decision or complete opportunity inventory. Next: validate two paid pilots, expand the demand evidence across all ten domains, progressively obtain legal data access, collect at least 14 distinct days for acceleration, migrate the legacy UI via modular components rather than a rewrite.
+
+## V2.3 · Product application & discovery
+
+- The main URL hosts a React / TypeScript / Vite application. The original V2.2 dashboard and Human Decision Map are preserved verbatim at `legacy.html`; old JSON snapshots remain available. Local browser favorites and validation stages are intentionally not cloud-synced. The app is a static frontend and public Python batch backend, not a hosted database service.
+- Build: `cd web && npm ci && npm run build`; copy generated `dist/index.html` and `dist/assets/*` to root / assets. The web verification workflow checks that built artifacts match and runs browser integration tests; no change to collector schedule.
+- V2.3 new source: Stack Exchange title-query totals, one narrowly scoped query per domain, 30 completed UTC days, no user profiles or question bodies. A failure is not a zero; community proxies cannot prove comprehensive demand. API docs: https://api.stackexchange.com/docs/advanced-search and https://api.stackexchange.com/docs/filters.
+- Hacker News official latest Ask HN feed, max 20, adds explicit-language title discovery (alternatives, requests, costs, manual work, problems); rule-based NOT semantic AI, no personal profile data, no automatic GO or paid proof. HN stories/pain claims need review. API docs: https://github.com/HackerNews/API.
+- Stable source IDs, historical sightings and exact canonical URL groups, no speculative cross-platform merges. Incomplete opportunity score dimensions are null; no fabricated aggregate scores. Research evidence contains new hypothesis around homeowner warranty evidence; direct competitors noted, no direct payment proof.
+- Bounded retries (timeouts/connection and 5xx only; never 403/429), existing per-source exception isolation. Apple prior failure is not replaced by old numbers. Explicit status and source timestamp visible.
+- New data schema: `discovery` within live/latest.json, with leads, domainCoverage, registry and weights; `live/v23-baseline.json` is the actual prior live snapshot processed offline with V2.3 analysis, clearly identified as fallback. No extra scheduled tasks.
+- Tests: `python -m unittest discover -s scripts -p test_collect.py -v`; `python scripts/test_web.py` after installing Playwright Chromium.

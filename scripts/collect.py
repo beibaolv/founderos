@@ -2,11 +2,13 @@
 """FounderOS read-only public metrics. No Reddit ingestion, no raw user IDs."""
 import json, os, sys, time, urllib.request, urllib.parse, urllib.error
 from analyze import build as analyze
+from discover import build as discover, ROOT
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 SOURCES = {
+    "stackexchange": ("Stack Exchange API", "https://api.stackexchange.com/docs/advanced-search"),
     "appstore": ("Apple RSS", "https://rss.marketingtools.apple.com/"),
     "github": ("GitHub REST", "https://docs.github.com/en/rest/repos/repos"),
     "npm": ("npm Downloads API", "https://github.com/npm/registry/blob/main/docs/download-counts.md"),
@@ -22,19 +24,24 @@ NOW = None
 TZ = ZoneInfo("America/New_York")
 
 def get_json(url):
-    headers = {"User-Agent": "FounderOS-Public-Metrics/2.1", "Accept": "application/json"}
+    headers = {"User-Agent": "FounderOS-Public-Metrics/2.3", "Accept": "application/json"}
     # Only send GITHUB_TOKEN to api.github.com, never elsewhere.
     if urllib.parse.urlparse(url).hostname == "api.github.com" and os.getenv("GITHUB_TOKEN"):
         headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
         headers["X-GitHub-Api-Version"] = "2022-11-28"
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=18) as r:
-        if r.status != 200:
-            raise ValueError("HTTP " + str(r.status))
-        raw = r.read(3_000_001)
-        if len(raw) > 3_000_000:
-            raise ValueError("response over 3MB")
-        return json.loads(raw)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=18) as r:
+                if r.status != 200: raise ValueError("HTTP " + str(r.status))
+                raw = r.read(3_000_001)
+                if len(raw) > 3_000_000: raise ValueError("response over 3MB")
+                return json.loads(raw)
+        except urllib.error.HTTPError as ex:
+            if ex.code not in (500,502,503,504) or attempt==2: raise
+        except (TimeoutError, urllib.error.URLError):
+            if attempt==2: raise
+        time.sleep(2**attempt)
 
 def require_number(v):
     if isinstance(v,bool) or not isinstance(v,int) or v<0: raise ValueError("expected nonnegative integer")
@@ -87,13 +94,24 @@ def npm(fetch):
     return out
 
 def hn(fetch):
-    ids=fetch("https://hacker-news.firebaseio.com/v0/topstories.json")[:10]
-    if not isinstance(ids,list) or not ids: raise ValueError("HN no story IDs")
     out=[]
-    for i in ids:
-        item=fetch(f"https://hacker-news.firebaseio.com/v0/item/{i}.json")
-        if item.get("type")!="story" or item.get("deleted") or item.get("dead"): continue
-        out.append(obs("hn",i,item["title"],"score",item["score"],"points",NOW.date().isoformat(),"HN top 10 story score",f"https://news.ycombinator.com/item?id={i}"))
+    for feed,limit,scope in [('topstories',10,'HN top 10 story score'),('askstories',20,'HN latest 20 Ask HN story score')]:
+        ids=fetch(f"https://hacker-news.firebaseio.com/v0/{feed}.json")[:limit]
+        if not isinstance(ids,list) or not ids: raise ValueError("HN no story IDs: "+feed)
+        for i in ids:
+            item=fetch(f"https://hacker-news.firebaseio.com/v0/item/{i}.json")
+            if not item or item.get("type")!="story" or item.get("deleted") or item.get("dead"): continue
+            out.append(obs("hn",i,item["title"],"score",item["score"],"points",NOW.date().isoformat(),scope,f"https://news.ycombinator.com/item?id={i}"))
+    return out
+
+def stackexchange(fetch):
+    domains=json.loads((ROOT/'research/domains.json').read_text()); out=[]
+    end=NOW.date();start=end-timedelta(days=30)
+    for d in domains:
+        params={'site':d['site'],'title':d['query'],'fromdate':int(datetime.combine(start,datetime.min.time(),tzinfo=timezone.utc).timestamp()),'todate':int(datetime.combine(end,datetime.min.time(),tzinfo=timezone.utc).timestamp())-1,'filter':'total','pagesize':0}
+        u="https://api.stackexchange.com/2.3/search/advanced?"+urllib.parse.urlencode(params)
+        data=fetch(u)
+        out.append(obs('stackexchange',d['id'],d['name']+' · '+d['query'],'questions',data['total'],'questions',f'{start}/{end-timedelta(days=1)}',f"Stack Exchange {d['site']} title query; 30 complete UTC days",u))
     return out
 
 def hf(fetch):
@@ -122,7 +140,7 @@ def wordpress(fetch):
     if not isinstance(plugins,list) or not plugins:raise ValueError("no WordPress plugins")
     return [obs("wordpress",x["slug"],x["name"],"activeInstalls",x["active_installs"],"active installs",NOW.date().isoformat(),"WordPress plugin search invoice; first page; platform rounded count","https://wordpress.org/plugins/"+x["slug"]+"/") for x in plugins]
 
-ADAPTERS={"appstore":apple,"github":github,"npm":npm,"hn":hn,"huggingface":hf,"mcp":mcp,"wordpress":wordpress}
+ADAPTERS={"appstore":apple,"github":github,"npm":npm,"hn":hn,"huggingface":hf,"mcp":mcp,"wordpress":wordpress,"stackexchange":stackexchange}
 
 def key(o):return (o["source"],o["key"],o["metric"],o["unit"],o["scope"])
 
@@ -198,6 +216,7 @@ def main():
         return 2
     history=[json.loads(p.read_text()) for p in sorted((dest/"history").glob("*.json")) if p.is_file()]
     data["intelligence"]=analyze(data,history)
+    data["discovery"]=discover(data,history)
     stamp=datetime.fromisoformat(data["asOf"]).strftime("%Y%m%dT%H%M%SZ")
     serialized=json.dumps(data,ensure_ascii=False,indent=2)+"\n"
     hist=dest/"history";hist.mkdir(exist_ok=True)

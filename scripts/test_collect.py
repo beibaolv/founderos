@@ -4,6 +4,7 @@ from collect import collect,compare,ADAPTERS, WATCH_REPOS, PACKAGES
 from urllib.parse import urlsplit,unquote
 CLOCK=datetime(2026,12,16,15,tzinfo=timezone.utc)
 def fixture(u):
+    if "api.stackexchange.com" in u:return {"total":3}
     if "api.wordpress.org" in u:return {"plugins":[{"slug":"fixture","name":"Fixture","active_installs":100}]}
     if "apple.com" in u:
         return {"feed":{"results":[{"id":str(i),"name":f"Example {i}","url":f"https://apps.apple.com/us/app/id{i}"} for i in range(20)]}}
@@ -14,15 +15,16 @@ def fixture(u):
     if "npmjs.org" in u:
         name=unquote(u.split("last-week/")[1]);return {"package":name,"start":"2026-12-08","end":"2026-12-14","downloads":200}
     if "topstories" in u: return list(range(10))
-    if "/item/" in u: return {"type":"story","title":"Fixture story","score":5}
+    if "askstories" in u: return list(range(10,30))
+    if "/item/" in u: return {"type":"story","title":"Ask HN: Looking for an alternative" if int(u.split("/item/")[1].split(".")[0])>=10 else "Fixture story","score":5}
     if "huggingface.co" in u: return [{"id":"sample/ocr","downloads":123}]
     if "modelcontextprotocol.io" in u: return {"servers":[{"server":{"name":"org.test/invoice","version":"1"}}]}
     raise AssertionError(u)
 class CollectorTests(unittest.TestCase):
     def test_all_adapters_and_source_identity(self):
         d=collect(fixture,clock=CLOCK)
-        self.assertEqual(sum(a["status"]=="ok" for a in d["audits"]),7)
-        self.assertEqual(len(d["observations"]),44)
+        self.assertEqual(sum(a["status"]=="ok" for a in d["audits"]),8)
+        self.assertEqual(len(d["observations"]),74)
         self.assertTrue(all(o["delta"] is None for o in d["observations"]))
         self.assertTrue(all(x["verdict"]=="RESEARCH" for x in d["signals"]))
     def test_partial_failure_no_fake_zero(self):
@@ -66,11 +68,11 @@ class AnalysisTests(unittest.TestCase):
     def test_evidence_coverage_and_gate(self):
         from analyze import build
         d=collect(fixture,clock=CLOCK);a=build(d)
-        self.assertEqual(a["counts"]["registered"],46)
-        self.assertEqual(a["counts"]["evidenceDisposition"],34)
+        self.assertEqual(a["counts"]["registered"],48)
+        self.assertEqual(a["counts"]["evidenceDisposition"],39)
         self.assertEqual(a["counts"]["review"]+a["counts"]["context"],len(d["observations"]))
         self.assertEqual(a["counts"]["go"],0)
-        self.assertEqual(len(a["candidates"]),6)
+        self.assertEqual(len(a["candidates"]),7)
         self.assertTrue(all(len(x["gates"])==6 for x in a["candidates"]))
         self.assertTrue(all(x["deltas"]["7"] is None for x in a["githubTrends"]))
     def test_exact_history_and_acceleration(self):
@@ -88,4 +90,23 @@ class AnalysisTests(unittest.TestCase):
         from analyze import build
         d=collect(fixture,clock=CLOCK);d["observations"].append(d["observations"][0])
         with self.assertRaises(ValueError):build(d)
+class DiscoveryTests(unittest.TestCase):
+    def test_dynamic_leads_and_domain_counts(self):
+        from discover import build
+        d=collect(fixture,clock=CLOCK); a=build(d)
+        self.assertEqual(len(a['domainCoverage']),10)
+        self.assertTrue(all(x['count']==3 for x in a['domainCoverage']))
+        self.assertEqual(len(a['leads']),20)
+        self.assertTrue(all(x['verdict']=='RESEARCH' and x['opportunityScore'] is None for x in a['leads']))
+        self.assertEqual(len(build(d,[d])['leads']),20)
+        self.assertFalse(any(x['source']=='hn' for x in a['registry']['entities']))
+    def test_unknown_if_source_failed(self):
+        from discover import build
+        d=collect(fixture,clock=CLOCK);d['observations']=[o for o in d['observations'] if o['source']!='stackexchange']
+        self.assertTrue(all(x['count'] is None for x in build(d)['domainCoverage']))
+    def test_source_identity(self):
+        from discover import build
+        d=collect(fixture,clock=CLOCK); a=build(d,[d])
+        ids=[x['id'] for x in a['registry']['entities']];self.assertEqual(len(ids),len(set(ids)))
+        self.assertTrue(all(x['periods']==1 for x in a['registry']['entities']))
 if __name__=="__main__":unittest.main()
