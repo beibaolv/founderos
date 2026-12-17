@@ -14,6 +14,8 @@ class Quiet(SimpleHTTPRequestHandler):
             from product_watch import build
             data=json.loads((ROOT/'live/latest.json').read_text())
             data['productWatch']=build()
+            from semantic_review import build as semantic_build
+            data['discovery']['semanticReview']=semantic_build(data)
             body=json.dumps(data,ensure_ascii=False).encode()
             self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
             return
@@ -83,6 +85,24 @@ with sync_playwright() as p:
     assert page.get_by_role('heading',name='GitHub 净 Star 增长').is_visible()
     assert page.get_by_role('heading',name='App Store / npm 历史变化').is_visible()
     page.get_by_role('button',name='新线索',exact=False).first.click()
+    section=page.get_by_role('region',name='场景复核队列')
+    assert section.is_visible()
+    if latest:
+        assert section.locator('.semantic-domains button').count()==10
+        section.get_by_label('场景领域').select_option('learning')
+        assert section.get_by_role('heading',name='课堂噪声管理 · HOLD').is_visible()
+        section.get_by_label('场景证据角色').select_option('counter')
+        assert section.get_by_role('link',name='Bouncy Balls：免费课堂噪声计 ↗').is_visible()
+        section.get_by_label('场景领域').select_option('all')
+        section.get_by_label('场景证据角色').select_option('all')
+        section.get_by_label('场景路由').select_option('unclassified')
+        assert section.locator('.semantic-row').count()>0
+        assert section.get_by_role('link',name='Bouncy Balls：免费课堂噪声计 ↗').count()==0
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.set_viewport_size({'width':1440,'height':900})
+    else:
+        assert section.get_by_text('历史快照没有场景路由结果',exact=False).is_visible()
     assert page.get_by_role('heading',name='未映射市场信号').is_visible()
     assert page.get_by_role('heading',name='新产品发布 · Show HN').is_visible()
     page.get_by_role('button',name='数据与研究底库',exact=False).first.click()

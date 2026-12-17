@@ -3,6 +3,7 @@ import hashlib, json, re
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
+from semantic_review import build as semantic_review
 ROOT=Path(__file__).resolve().parents[1]
 WEIGHTS={'真实需求':20,'市场增长':15,'付费意愿':15,'竞争空白':15,'MVP可行性':10,'小团队适配度':10,'获客可行性':10,'低运营成本':5}
 # Match explicit user-language intent, not generic technology names. No LLM inference.
@@ -68,4 +69,4 @@ def build(data,history=(),root=ROOT):
     coverage=[]
     for d in domains:
         o=last.get(d['id']);coverage.append({**d,'status':'sample' if o else 'not-sampled','count':o['value'] if o else None,'period':o['period'] if o else None,'url':o['url'] if o else None,'limitation':'单一社区、单一关键词、最近30日提问数；非痛点或全市场需求规模，不可跨社区排名。'})
-    return {'schemaVersion':1,'asOf':data['asOf'],'leads':sorted(leads.values(),key=lambda x:(x['lastSeen'],x['id']),reverse=True),'launches':sorted(launches.values(),key=lambda x:(x['inCurrentSample'],x['lastSeen'],x['score'],x['id']),reverse=True),'domainCoverage':coverage,'registry':source_entities(data,history),'scoreWeights':WEIGHTS,'scorePolicy':'缺证维度保持 null；覆盖不全不合成总分，门槛独立。'}
+    return {'schemaVersion':1,'asOf':data['asOf'],'semanticReview':semantic_review(data,history,root),'leads':sorted(leads.values(),key=lambda x:(x['lastSeen'],x['id']),reverse=True),'launches':sorted(launches.values(),key=lambda x:(x['inCurrentSample'],x['lastSeen'],x['score'],x['id']),reverse=True),'domainCoverage':coverage,'registry':source_entities(data,history),'scoreWeights':WEIGHTS,'scorePolicy':'缺证维度保持 null；覆盖不全不合成总分，门槛独立。'}

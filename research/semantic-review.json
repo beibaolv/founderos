@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-17",
+  "rows": [
+    {
+      "id": "classroom-noise-practice",
+      "domain": "learning",
+      "topic": "classroom-noise",
+      "role": "practice-context",
+      "sourceFamily": "ccee",
+      "title": "课堂噪声管理：教育实践资源",
+      "url": "https://microlearning.ccee-ca.org/managing-classroom-noise-levels/",
+      "period": "reviewed 2026-12-17",
+      "summary": "教育资源分享教师使用声音等级提示、手势、铃声来管理课堂噪声。独立于噪声计厂商；没有软件成交或长期使用频率证据。"
+    },
+    {
+      "id": "classroom-noise-bouncyballs",
+      "domain": "learning",
+      "topic": "classroom-noise",
+      "role": "counter",
+      "sourceFamily": "bouncyballs",
+      "title": "Bouncy Balls：免费课堂噪声计",
+      "url": "https://bouncyballs.org/",
+      "period": "reviewed 2026-12-17",
+      "summary": "官方提供免费浏览器课堂噪声计，图形随麦克风声音变化。现有免费替代，不能从新产品发布推断商业空白。"
+    },
+    {
+      "id": "classroom-noise-classroomscreen",
+      "domain": "learning",
+      "topic": "classroom-noise",
+      "role": "counter",
+      "sourceFamily": "classroomscreen",
+      "title": "Classroomscreen：声音等级组件",
+      "url": "https://classroomscreen.com/widgets/sound-level",
+      "period": "reviewed 2026-12-17",
+      "summary": "官方已有课堂声音监测组件；另有计时、活动管理等教学工具。未实测差异及目标买家付款。"
+    }
+  ],
+  "topicDecision": {
+    "classroom-noise": {
+      "decision": "HOLD",
+      "reason": "教育实践需求与发布供给可追溯，但免费替代与成熟教学工具均已存在，目标付款、留存和优势未知。",
+      "next": "只有独立教师确认现有工具不能满足高频工作流、并取得可核验付款证据，才恢复验证。",
+      "label": "课堂噪声管理"
+    }
+  }
+}

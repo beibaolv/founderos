@@ -189,6 +189,34 @@ class AnalysisTests(unittest.TestCase):
         d=collect(fixture,clock=CLOCK);d["observations"].append(d["observations"][0])
         with self.assertRaises(ValueError):build(d)
 class DiscoveryTests(unittest.TestCase):
+    def test_semantic_all_ten_rules_and_ambiguity(self):
+        from semantic_review import tag
+        cases={'work':'debugging a GitHub repo','health':'fitness tracker','wealth':'personal finance','family':'school schedule','learning':'classroom noise meter','home':'moving boxes','shopping':'price comparison','self':'habit tracker','social':'group chat','fun':'video games'}
+        for domain,title in cases.items():self.assertEqual([t['domain'] for t in tag(title)],[domain])
+        self.assertEqual({t['domain'] for t in tag('home inventory and price comparison')},{'home','shopping'})
+        self.assertEqual(tag('AI app tracking Python classes'),[])
+        self.assertEqual(tag('health check API'),[])
+    def test_semantic_roles_and_source_identity(self):
+        from semantic_review import build
+        d=collect(fixture,clock=CLOCK)
+        ask=next(o for o in d['observations'] if o['source']=='hn' and 'Ask HN' in o['scope'])
+        show=next(o for o in d['observations'] if o['source']=='hnshow')
+        ask['title']='Ask HN: home inventory and price comparison'
+        show['title']='Show HN: A browser-based noise meter for classrooms'
+        # same HN ID in two feeds cannot inflate source count; keep original role from prefix
+        dup=dict(ask,source='hnshow');d['observations'].append(dup)
+        r=build(d,[d]);rows=r['rows'];a=next(x for x in rows if x['id']=='hn:'+str(ask['key']))
+        self.assertEqual(a['routing'],'ambiguous');self.assertEqual(a['role'],'ask-title')
+        self.assertEqual(a['sourceFamily'],'hackernews');self.assertTrue(a['current'])
+        self.assertEqual(len(rows),len({x['id'] for x in rows}))
+        classroom=[x for x in rows if x['topic']=='classroom-noise']
+        self.assertEqual({x['role'] for x in classroom},{'supply-title','practice-context','counter'})
+        self.assertEqual(r['topicDecisions']['classroom-noise']['decision'],'HOLD')
+        self.assertEqual(len(r['domains']),10)
+        self.assertEqual(r['counts']['total'],sum(r['counts'][k] for k in ('single','ambiguous','unclassified')))
+        # failed/current-absent HN feed leaves historical title marked historical, not current.
+        new=dict(d,observations=[x for x in d['observations'] if x['source'] not in ('hn','hnshow')])
+        self.assertFalse(next(x for x in build(new,[d])['rows'] if x['id']==a['id'])['current'])
     def test_dynamic_leads_and_domain_counts(self):
         from discover import build
         d=collect(fixture,clock=CLOCK); a=build(d)
