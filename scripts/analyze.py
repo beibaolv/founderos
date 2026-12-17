@@ -39,6 +39,33 @@ def trends(data,history):
         accel=None if val(7) is None or val(14) is None else o['value']-2*val(7)+val(14)
         result.append(dict(id=observation_id(o),title=o['title'],url=o['url'],period=o['period'],total=o['value'],deltas=ds,acceleration7=accel,days=len(dates)))
     return result
+def adoption_trends(data,history):
+    # Never compare a different product, chart, unit or metric. Rolling weeks must not overlap.
+    by=defaultdict(dict)
+    def endpoint(o):
+        if o['source']=='appstore' and o['metric']=='rank' and o['unit']=='rank': return day(o['period'])
+        if o['source']=='npm' and o['metric']=='downloads' and o['unit']=='downloads':
+            parts=o['period'].split('/')
+            if len(parts)==2 and day(parts[0]) and day(parts[1]) and (day(parts[1])-day(parts[0])).days==6:return day(parts[1])
+        return None
+    for snap in [*history,data]:
+        for o in snap.get('observations',[]):
+            ep=endpoint(o)
+            if ep is None:continue
+            k=series_key(o);old=by[k].get(ep)
+            if old is None or o['observedAt']>old['observedAt']:by[k][ep]=o
+    rows=[]
+    for o in data['observations']:
+        ep=endpoint(o)
+        if ep is None:continue
+        dates=by[series_key(o)]
+        ds={}
+        for n in (1,7,30,90):
+            prev=dates.get(ep-timedelta(days=n))
+            ds[str(n)]=None if prev is None or (o['source']=='npm' and n<7) else (prev['value']-o['value'] if o['source']=='appstore' else o['value']-prev['value'])
+        rows.append(dict(id=observation_id(o),source=o['source'],title=o['title'],url=o['url'],period=o['period'],total=o['value'],unit=o['unit'],deltas=ds,days=len(dates),interpretation='rank movement; positive=up' if o['source']=='appstore' else 'non-overlapping 7-day download windows'))
+    return rows
+
 # V2.4a: only manually reviewed, payment-platform-attributed adjacent products.
 # A metric is not a payment by the candidate ICP. No derived ARR, profit or growth.
 COMMERCIAL_FIELDS=('mrrUSD','arrUSD','lifetimeRevenueUSD','revenue30dUSD','activeSubscriptions','revenue30dGrowthPct')
@@ -97,9 +124,9 @@ def build(data,history=(),root=ROOT):
         gates=['有初步自述' if any(e['kind']=='pain' for e in support) else '缺直接痛点',
                '未验证目标付款（预算/相邻营收仅线索）','未知；需直接竞争与替代品比较',
                '假设；需实际工作流与差评验证','未实测','未知；需平台替代压力测试']
-        if c['id']=='construction':gates[2]='竞争反证：GCPay / Siteline 已服务相邻流程，住宅细分饱和度未知';gates[3]='未知：现有自动化已解决相邻步骤，目标缺口需对照测试'
+        if c['id']=='construction':gates[2]='竞争反证：GCPay / Siteline 已服务相邻流程，Buildertrend 已覆盖住宅建筑商账单/PO；细分饱和度未知';gates[3]='未知：Buildertrend 已覆盖账单到审批/支付和 QuickBooks 同步；目标缺口需对照测试'
         if c['id']=='generic':gates[2]='反证：成熟供给与低收入';gates[3]='反证：现有产品已覆盖部分工作流'
-        assessed.append({**c,'verdict':'HOLD' if c['id']=='generic' else 'RESEARCH' if c['id'] in ('archive','cfo','homewarranty') else 'VALIDATE',
+        assessed.append({**c,'verdict':'HOLD' if c['id']=='generic' else 'RESEARCH' if c['id'] in ('archive','cfo','homewarranty','familyinbox') else 'VALIDATE',
             'commercialContextIds':[i for i in c['ids'] if i in commercial_ids], 'gates':dict(zip(GATES,gates)),'sourceFamilies':family,'evidence':[ev[i] for i in c['ids']],
             'liveContextIds':[x['id'] for x in obs if c['id'] in x['candidateIds']]})
     referenced={i for c in candidates for i in c['ids']}
@@ -110,7 +137,9 @@ def build(data,history=(),root=ROOT):
         source_rows.append(dict(id=a['id'],name=a['name'],manualStatus=a['status'],evidenceCount=count,apiStatus=auto['status'] if auto else 'not-connected',liveCount=auto['count'] if auto else 0,limitation=a['limitation'],nextAction='核查失败；保留历史' if auto and auto['status']=='failed' else '继续同期追踪与质量审查' if auto else a['required'],url=a['url']))
     extra=audit.get('stackexchange')
     source_rows.append(dict(id='stackexchange',name='Stack Exchange (公开聚合)',manualStatus='new',evidenceCount=0,apiStatus=extra['status'] if extra else 'not-collected',liveCount=extra['count'] if extra else 0,limitation='限定社区关键词提问数，非市场需求规模或付费；不存储个人身份/正文',nextAction='验证真实场景和独立付费' if extra and extra['status']=='ok' else '核查失败；保留历史',url='https://api.stackexchange.com/docs/advanced-search'))
-    return dict(schemaVersion=1,asOf=data['asOf'],researchAsOf=round_['asOf'],sourceCoverage=source_rows,observations=obs,researchEvidence=research,commercialEvidence=commercial,commercialPolicy='相邻产品平台报告；不视为目标客户付费。未知 ARR/增长为 null；不推算利润。',candidates=assessed,githubTrends=trends(data,history),counts=dict(registered=len(source_rows),apiOk=sum(x['apiStatus']=='ok' for x in source_rows),evidence=len(research),evidenceDisposition=sum(x['disposition']!='review' for x in research),observation=len(obs),context=sum(x['disposition']=='context' for x in obs),review=sum(x['disposition']=='review' for x in obs),go=0))
+    show=audit.get('hnshow')
+    source_rows.append(dict(id='hnshow',name='Show HN (与 Ask HN 同一 API 家族)',manualStatus='new',evidenceCount=0,apiStatus=show['status'] if show else 'not-collected',liveCount=show['count'] if show else 0,limitation='最新最多20条产品发布自述；不是独立需求、首次上线或收入证明',nextAction='独立核查官网及付款、用户痛点' if show and show['status']=='ok' else '核查失败；保留历史',url='https://github.com/HackerNews/API'))
+    return dict(schemaVersion=1,asOf=data['asOf'],researchAsOf=round_['asOf'],sourceCoverage=source_rows,observations=obs,researchEvidence=research,commercialEvidence=commercial,commercialPolicy='相邻产品平台报告；不视为目标客户付费。未知 ARR/增长为 null；不推算利润。',candidates=assessed,githubTrends=trends(data,history),adoptionTrends=adoption_trends(data,history),counts=dict(registered=len(source_rows),apiOk=sum(x['apiStatus']=='ok' for x in source_rows),evidence=len(research),evidenceDisposition=sum(x['disposition']!='review' for x in research),observation=len(obs),context=sum(x['disposition']=='context' for x in obs),review=sum(x['disposition']=='review' for x in obs),go=0))
 if __name__=='__main__':
     import sys
     d=Path(sys.argv[1]); latest=json.loads(d.read_text()); history=[json.loads(p.read_text()) for p in sorted(d.parent.glob('history/*.json'))]

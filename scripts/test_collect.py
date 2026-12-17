@@ -16,15 +16,18 @@ def fixture(u):
         name=unquote(u.split("last-week/")[1]);return {"package":name,"start":"2026-12-08","end":"2026-12-14","downloads":200}
     if "topstories" in u: return list(range(10))
     if "askstories" in u: return list(range(10,30))
-    if "/item/" in u: return {"type":"story","title":"Ask HN: Looking for an alternative" if int(u.split("/item/")[1].split(".")[0])>=10 else "Fixture story","score":5}
+    if "showstories" in u: return list(range(30,50))
+    if "/item/" in u:
+        i=int(u.split("/item/")[1].split(".")[0])
+        return {"type":"story","title":"Show HN: Fixture launch" if i>=30 else "Ask HN: Looking for an alternative" if i>=10 else "Fixture story","score":5,"time":int(CLOCK.timestamp())}
     if "huggingface.co" in u: return [{"id":"sample/ocr","downloads":123}]
     if "modelcontextprotocol.io" in u: return {"servers":[{"server":{"name":"org.test/invoice","version":"1"}}]}
     raise AssertionError(u)
 class CollectorTests(unittest.TestCase):
     def test_all_adapters_and_source_identity(self):
         d=collect(fixture,clock=CLOCK)
-        self.assertEqual(sum(a["status"]=="ok" for a in d["audits"]),8)
-        self.assertEqual(len(d["observations"]),74)
+        self.assertEqual(sum(a["status"]=="ok" for a in d["audits"]),9)
+        self.assertEqual(len(d["observations"]),94)
         self.assertTrue(all(o["delta"] is None for o in d["observations"]))
         self.assertTrue(all(x["verdict"]=="RESEARCH" for x in d["signals"]))
     def test_partial_failure_no_fake_zero(self):
@@ -68,11 +71,11 @@ class AnalysisTests(unittest.TestCase):
     def test_evidence_coverage_and_gate(self):
         from analyze import build
         d=collect(fixture,clock=CLOCK);a=build(d)
-        self.assertEqual(a["counts"]["registered"],48)
-        self.assertEqual(a["counts"]["evidenceDisposition"],44)
+        self.assertEqual(a["counts"]["registered"],49)
+        self.assertEqual(a["counts"]["evidenceDisposition"],56)
         self.assertEqual(a["counts"]["review"]+a["counts"]["context"],len(d["observations"]))
         self.assertEqual(a["counts"]["go"],0)
-        self.assertEqual(len(a["candidates"]),7)
+        self.assertEqual(len(a["candidates"]),8)
         self.assertTrue(all(len(x["gates"])==6 for x in a["candidates"]))
         self.assertTrue(all(x["deltas"]["7"] is None for x in a["githubTrends"]))
     def test_commercial_context_and_unknown_gates(self):
@@ -113,6 +116,14 @@ class AnalysisTests(unittest.TestCase):
             if o["source"]=="github" and o["key"]=="1":o["value"]=70
         a=build(d,[old,older]);x=next(x for x in a["githubTrends"] if x["title"]==WATCH_REPOS[0])
         self.assertEqual(x["deltas"]["7"],20);self.assertEqual(x["acceleration7"],10);self.assertIsNone(x["deltas"]["1"])
+    def test_adoption_trends_exact_dates_and_nonoverlap(self):
+        from analyze import adoption_trends
+        d=collect(fixture,clock=CLOCK)
+        app=next(o for o in d['observations'] if o['source']=='appstore')
+        npm=next(o for o in d['observations'] if o['source']=='npm')
+        past={'observations':[dict(app,period='2026-12-09',value=6),dict(npm,period='2026-12-01/2026-12-07',value=100),dict(npm,period='2026-12-07/2026-12-13',value=150)]}
+        rows=adoption_trends(d,[past]);a=next(x for x in rows if x['title']==app['title']);n=next(x for x in rows if x['title']==npm['title'])
+        self.assertEqual(a['deltas']['7'],5);self.assertEqual(n['deltas']['7'],100);self.assertIsNone(n['deltas']['1']);self.assertIsNone(a['deltas']['30'])
     def test_reject_duplicate_live(self):
         from analyze import build
         d=collect(fixture,clock=CLOCK);d["observations"].append(d["observations"][0])
@@ -127,6 +138,20 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(all(x['verdict']=='RESEARCH' and x['opportunityScore'] is None for x in a['leads']))
         self.assertEqual(len(build(d,[d])['leads']),20)
         self.assertFalse(any(x['source']=='hn' for x in a['registry']['entities']))
+    def test_launches_dedup_staleness_and_isolation(self):
+        from discover import build
+        d=collect(fixture,clock=CLOCK)
+        a=build(d,[d]);self.assertEqual(len(a['launches']),20)
+        self.assertTrue(all(x['inCurrentSample'] and x['publishedAt'] and x['opportunityScore'] is None for x in a['launches']))
+        self.assertFalse(any(x['source']=='hnshow' for x in a['registry']['entities']))
+        def fail(u):
+            if "showstories" in u:raise ValueError("failed")
+            return fixture(u)
+        new=collect(fail,clock=CLOCK+timedelta(days=1))
+        a=build(new,[d]);self.assertEqual(len(a['leads']),20);self.assertEqual(len(a['launches']),20)
+        self.assertTrue(all(not x['inCurrentSample'] for x in a['launches']))
+        self.assertEqual(next(x['status'] for x in new['audits'] if x['source']=='hnshow'),'failed')
+        self.assertEqual(next(x['status'] for x in new['audits'] if x['source']=='hn'),'ok')
     def test_unknown_if_source_failed(self):
         from discover import build
         d=collect(fixture,clock=CLOCK);d['observations']=[o for o in d['observations'] if o['source']!='stackexchange']

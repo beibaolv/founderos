@@ -15,12 +15,13 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={'width':1440,'height':900})
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.route('https://raw.githubusercontent.com/**',lambda r:r.abort())
-    page.route('**/live/latest.json',lambda r:r.abort())
+    latest=os.getenv('FOUNDEROS_TEST_LATEST')=='1'
+    if not latest:page.route('**/live/latest.json',lambda r:r.abort())
     page.goto(url)
     page.get_by_role('heading',name='值得优先验证的方向').wait_for()
-    assert page.locator('.opp').count()==7
+    assert page.locator('.opp').count()==(8 if latest else 7)
     page.get_by_label('机会状态').select_option('RESEARCH')
-    assert page.locator('.opp').count()==3
+    assert page.locator('.opp').count()==(4 if latest else 3)
     page.get_by_label('机会状态').select_option('all')
     page.get_by_role('button',name='深入分析 →').first.click()
     page.get_by_role('dialog').wait_for()
@@ -42,8 +43,10 @@ with sync_playwright() as p:
     assert page.locator('.domainGrid .domain').count()==10
     page.get_by_role('button',name='增长赢家',exact=False).first.click()
     assert page.get_by_role('heading',name='GitHub 净 Star 增长').is_visible()
+    assert page.get_by_role('heading',name='App Store / npm 历史变化').is_visible()
     page.get_by_role('button',name='新线索',exact=False).first.click()
     assert page.get_by_role('heading',name='未映射市场信号').is_visible()
+    assert page.get_by_role('heading',name='新产品发布 · Show HN').is_visible()
     page.get_by_role('button',name='数据与研究底库',exact=False).first.click()
     assert page.get_by_role('link',name='完整 V2.2 历史报告 ↗').is_visible()
     page.get_by_role('button',name='机会雷达',exact=False).first.click()

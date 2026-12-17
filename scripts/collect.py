@@ -13,6 +13,7 @@ SOURCES = {
     "github": ("GitHub REST", "https://docs.github.com/en/rest/repos/repos"),
     "npm": ("npm Downloads API", "https://github.com/npm/registry/blob/main/docs/download-counts.md"),
     "hn": ("Hacker News API", "https://github.com/HackerNews/API"),
+    "hnshow": ("Hacker News Show HN (same API family)", "https://github.com/HackerNews/API"),
     "huggingface": ("Hugging Face Hub API", "https://huggingface.co/docs/hub/en/api"),
     "wordpress": ("WordPress.org Plugins API", "https://developer.wordpress.org/reference/functions/plugins_api/"),
     "mcp": ("Official MCP Registry", "https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/api/generic-registry-api.md"),
@@ -104,6 +105,24 @@ def hn(fetch):
             out.append(obs("hn",i,item["title"],"score",item["score"],"points",NOW.date().isoformat(),scope,f"https://news.ycombinator.com/item?id={i}"))
     return out
 
+def hnshow(fetch):
+    # A separate feed/adapter so Show HN failure cannot erase Ask HN.
+    # This is founder/self-promoted launch evidence, not demand or revenue.
+    ids=fetch("https://hacker-news.firebaseio.com/v0/showstories.json")
+    if not isinstance(ids,list) or not ids: raise ValueError("HN no Show HN IDs")
+    out=[]
+    for i in ids[:20]:
+        item=fetch(f"https://hacker-news.firebaseio.com/v0/item/{i}.json")
+        if not item or item.get("type")!="story" or item.get("deleted") or item.get("dead"): continue
+        title=item["title"]
+        if not title.lower().startswith("show hn:"): continue
+        row=obs("hnshow",i,title,"score",item["score"],"points",NOW.date().isoformat(),"HN latest 20 Show HN story score",f"https://news.ycombinator.com/item?id={i}")
+        if isinstance(item.get("time"),int) and not isinstance(item["time"],bool):
+            published=datetime.fromtimestamp(item["time"],timezone.utc)
+            if published<=NOW: row["publishedAt"]=published.isoformat()
+        out.append(row)
+    return out
+
 def stackexchange(fetch):
     domains=json.loads((ROOT/'research/domains.json').read_text()); out=[]
     end=NOW.date();start=end-timedelta(days=30)
@@ -140,7 +159,7 @@ def wordpress(fetch):
     if not isinstance(plugins,list) or not plugins:raise ValueError("no WordPress plugins")
     return [obs("wordpress",x["slug"],x["name"],"activeInstalls",x["active_installs"],"active installs",NOW.date().isoformat(),"WordPress plugin search invoice; first page; platform rounded count","https://wordpress.org/plugins/"+x["slug"]+"/") for x in plugins]
 
-ADAPTERS={"appstore":apple,"github":github,"npm":npm,"hn":hn,"huggingface":hf,"mcp":mcp,"wordpress":wordpress,"stackexchange":stackexchange}
+ADAPTERS={"appstore":apple,"github":github,"npm":npm,"hn":hn,"hnshow":hnshow,"huggingface":hf,"mcp":mcp,"wordpress":wordpress,"stackexchange":stackexchange}
 
 def key(o):return (o["source"],o["key"],o["metric"],o["unit"],o["scope"])
 
@@ -186,6 +205,7 @@ def collect(fetch=get_json, old=None, clock=None):
         ("github","stars","项目关注：有净星标变化才可判断增长"),
         ("npm","downloads","开发者采用代理：下载不等于独立用户"),
         ("hn","score","社区关注：人工核查是否为真实用户需求"),
+        ("hnshow","score","产品发布自述：非独立需求或收入证据"),
         ("huggingface","downloads","模型供给/使用线索：不代表产品付费"),
         ("mcp","listing","生态供给：需验证真实使用与竞争"),
         ("wordpress","activeInstalls","插件采用量代理：舍入统计，非付费或实际活跃客户"),

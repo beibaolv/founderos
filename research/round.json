@@ -1270,6 +1270,150 @@
         "activeSubscriptions": 28,
         "revenue30dGrowthPct": 393
       }
+    },
+    {
+      "id": "R9",
+      "source": "reddit",
+      "kind": "pain",
+      "subject": "住宅小型承包商合同和账单录入",
+      "period": "2026-05-07",
+      "observed": "2026-12-16",
+      "summary": "新成立住宅加建承包商自述缺少报价与发票模板，担心在 QuickBooks 中逐项手工输入；不等于工程款申请频率或付费证明。",
+      "url": "https://www.reddit.com/r/Construction/comments/1t5ywnd/new_builder_looking_for_tips/",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "R10",
+      "source": "reddit",
+      "kind": "pain",
+      "subject": "两人建筑公司多项目应收应付",
+      "period": "2024-08-05",
+      "observed": "2026-12-16",
+      "summary": "两人公司的公开自述：多个项目并行后 Excel 和记忆无法可靠追踪应收、分包应付与已付款。回复提出 QuickBooks；住宅细分未确认，无购买记录。",
+      "url": "https://www.reddit.com/r/Construction/comments/1ekc7fs/financial_tracking/",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "C8",
+      "source": "vendor",
+      "kind": "counter",
+      "subject": "Buildertrend 账单与采购单",
+      "period": "2026-12-16 检索",
+      "observed": "2026-12-16",
+      "summary": "官方帮助：移动端可扫描收据、按项目归档票据；已有采购单、审批、付款和成本跟踪。未测试准确率、费用或是否支持客户既有 Sheets draw 模板。",
+      "url": "https://buildertrend.com/help-article/purchase-orders-bills-overview/",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "C9",
+      "source": "vendor",
+      "kind": "counter",
+      "subject": "Buildertrend QuickBooks 同步",
+      "period": "2026-12-16 检索",
+      "observed": "2026-12-16",
+      "summary": "官方帮助：账单可按配置同步 QuickBooks Online，银行交易需匹配对应付款。已覆盖核心账单/记账联动，不能把泛发票自动化当空白。",
+      "url": "https://buildertrend.com/help-article/advanced-quickbooks-online-integration-overview/",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "R11",
+      "source": "reddit",
+      "kind": "pain",
+      "subject": "新房保修处理延期",
+      "period": "2022-03-29",
+      "observed": "2026-12-16",
+      "summary": "业主自述按时提交清单后，维修承诺多次延期，等待约13个月；疫情造成的特殊情况，不代表通常时长。",
+      "url": "https://www.reddit.com/r/Home/comments/tr9u0d",
+      "value": 13,
+      "unit": "reported months waiting"
+    },
+    {
+      "id": "R12",
+      "source": "reddit",
+      "kind": "pain",
+      "subject": "保修期限内提交后承诺争议",
+      "period": "2026-04-22",
+      "observed": "2026-12-16",
+      "summary": "业主自述保修到期前提交并获承诺，数月沟通和排期后被拒修；需要可追踪时间线，非法律结论或支付意愿。",
+      "url": "https://www.reddit.com/r/homeowners/comments/1st0ajr/builder_promised_warranty_repair_before_1year/",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "F1",
+      "source": "reddit",
+      "kind": "pain",
+      "subject": "多渠道学校活动通知",
+      "period": "2024-11-30（索引）",
+      "observed": "2026-12-16",
+      "summary": "家长自述学校、运动、课外活动邮件难以管理；回复推荐手工共享日历/白板，既有低成本替代。",
+      "url": "https://www.reddit.com/r/Parenting/comments/1h3y1pp",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "F2",
+      "source": "reddit",
+      "kind": "pain",
+      "subject": "学校通知和门户消息过载",
+      "period": "2026-01（索引）",
+      "observed": "2026-12-16",
+      "summary": "家长自述经常收到新公告、提醒及门户消息，难以筛出重点；未核实频率或付费。",
+      "url": "https://www.reddit.com/r/Parenting/comments/1q52c6i/does_anyone_else_feel_overwhelmed_my_school/",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "F3",
+      "source": "reddit",
+      "kind": "pain",
+      "subject": "多个学校和变化的活动日程",
+      "period": "2026-12（索引）",
+      "observed": "2026-12-16",
+      "summary": "四孩家庭询问能否把两所学校与频繁变化的训练计划汇总，避免重复录入；单一自述。",
+      "url": "https://www.reddit.com/r/Moms/comments/1yku0pc/four_kids_two_schools_and_practice_schedules/",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "F4",
+      "source": "vendor",
+      "kind": "counter",
+      "subject": "Cleanmail Family Inbox",
+      "period": "2026-12-16 检索",
+      "observed": "2026-12-16",
+      "summary": "官方已有按儿童归类选定 Gmail 发件人邮件、提取日期、共享日历、PDF 到日历；此切入已存在，不推断销量。",
+      "url": "https://cleanmailapp.com/",
+      "value": null,
+      "unit": null
+    },
+    {
+      "id": "F5",
+      "source": "vendor",
+      "kind": "price",
+      "subject": "Cleanmail 家庭订阅",
+      "period": "2026-12-16 检索",
+      "observed": "2026-12-16",
+      "summary": "官方月标价 $6.99，年标价 $68.99，14天试用。价格不是收入或成交量。",
+      "url": "https://cleanmailapp.com/pricing",
+      "value": 6.99,
+      "unit": "USD listed monthly price"
+    },
+    {
+      "id": "F6",
+      "source": "vendor",
+      "kind": "counter",
+      "subject": "Ohai 家庭助理",
+      "period": "2026-12-16 检索",
+      "observed": "2026-12-16",
+      "summary": "官方定价有免费计划（包含有限 AI 邮件任务抽取及日历连接）；是价格与平台替代反证。",
+      "url": "https://www.getohai.com/pricing",
+      "value": null,
+      "unit": null
     }
   ]
 }
