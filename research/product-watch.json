@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-16",
+  "mode": "manual-public-research",
+  "policy": "仅有限的公开产品研究样本。营收平台报告非财务审计；缺失为 null。创始月份、团队和上市时间为平台/厂商自述；实际首次发布、留存及利润未知。不得以收入、价格或热度推出增长/GO。",
+  "products": [
+    {
+      "id": "little-space",
+      "name": "Little Space",
+      "domain": "work",
+      "website": "https://littlespace.pro/",
+      "productReference": "https://macbase.app/apps/sidenotes",
+      "productReferenceType": "developer-listed directory; official site unavailable in search",
+      "foundedMonth": "2026-11",
+      "teamSizeReported": 1,
+      "description": "Mac 屏幕边缘快速打开便签，支持清单并与 Apple Notes/Reminders 联动。",
+      "audience": "Mac 用户和需要随手记录的知识工作者",
+      "payment": {
+        "source": "https://trustmrr.com/startup/little-space",
+        "processor": "Polar",
+        "asOf": "2026-12-08",
+        "status": "expired",
+        "lifetimeRevenueUSD": 355,
+        "mrrUSD": null,
+        "activeSubscriptions": 0,
+        "revenue30dUSD": null,
+        "growthPct": null
+      },
+      "pricing": "平台与目录报告一次性 €14（曾有 €9 启动价），非成交价格",
+      "demand": {
+        "url": "https://www.reddit.com/r/macapps/comments/1ledkln",
+        "summary": "独立提问者需要在不同 macOS Spaces 保持便签位置；并非本产品购买意愿。"
+      },
+      "counter": {
+        "url": "https://support.apple.com/guide/notes/create-a-quick-note-apdf028f7034/mac",
+        "summary": "Apple 已提供快捷键、热角快速记笔记，免费平台替代风险显著。"
+      },
+      "verdict": "WATCH_STALE",
+      "decision": "旧支付数据非当前收入；等待恢复连接和同口径新快照，不做通用便签。",
+      "next": "验证是否存在固定屏幕/工作空间的高频任务及付费，核查有效的新收入日期。"
+    },
+    {
+      "id": "stowria",
+      "name": "Stowria",
+      "domain": "home",
+      "website": "https://stowria.com/",
+      "productReference": "https://play.google.com/store/apps/details?id=com.danussh.stowria",
+      "productReferenceType": "developer storefront",
+      "foundedMonth": "2026-11",
+      "teamSizeReported": 1,
+      "description": "拍摄收纳位置或物品，AI 提取物品信息，可按名称、房间和图像语义检索。",
+      "audience": "频繁找不到低频用品的家庭",
+      "payment": {
+        "source": "https://trustmrr.com/startup/stowria",
+        "processor": "RevenueCat",
+        "asOf": "2026-12-16",
+        "status": "reported-connected",
+        "lifetimeRevenueUSD": 35,
+        "mrrUSD": 4,
+        "activeSubscriptions": 2,
+        "revenue30dUSD": null,
+        "growthPct": null
+      },
+      "pricing": "Google Play 列出5次免费 AI 扫描及付费无限扫描；价格未知。",
+      "demand": {
+        "url": "https://www.reddit.com/r/organization/comments/wqonfv",
+        "summary": "独立用户描述多只相同收纳箱导致查找困难，求库存方案；不是付费证明。"
+      },
+      "counter": {
+        "url": "https://www.sortly.com/solutions/home-inventory-software/",
+        "summary": "Sortly 已提供位置、照片与箱子二维码；其他 AI 同类也存在。"
+      },
+      "verdict": "RESEARCH",
+      "decision": "存在明确问题与极少量相邻商业收入；优先证实搬动/借出后的低维护更新，而非复制照片识物。",
+      "next": "核查3个独立家庭的更新频率、替代工具与实际付款；下一次同日期口径采样。"
+    },
+    {
+      "id": "snappd",
+      "name": "Snappd",
+      "domain": "work",
+      "website": "https://snappd.cc/",
+      "productReference": "https://trustmrr.com/startup/snappd",
+      "productReferenceType": "platform founder profile; official site unavailable in search",
+      "foundedMonth": "2026-11",
+      "teamSizeReported": 1,
+      "description": "Mac 短录屏转共享视频的轻量工具，平台介绍称本地处理。",
+      "audience": "制作演示与分享短录屏的 Mac 用户",
+      "payment": {
+        "source": "https://trustmrr.com/startup/snappd",
+        "processor": "DodoPayment",
+        "asOf": "2026-12-16",
+        "status": "reported-connected",
+        "lifetimeRevenueUSD": 25,
+        "mrrUSD": null,
+        "activeSubscriptions": 0,
+        "revenue30dUSD": null,
+        "growthPct": null
+      },
+      "pricing": "平台自述 $5 一次性启动价，不能当作实际成交单价。",
+      "demand": {
+        "url": "https://www.reddit.com/r/MacOS/comments/1w86vfg/screen_capturingrecording_software_suggestions/",
+        "summary": "独立用户希望内置录屏文件更小；具体需求是压缩，不代表购买 Snappd。"
+      },
+      "counter": {
+        "url": "https://support.apple.com/en-mide/102650",
+        "summary": "macOS 自带屏幕录制快捷操作；通用录屏竞争强。"
+      },
+      "verdict": "HOLD",
+      "decision": "仅小额累计收入，无增长证据，通用录屏先不立项。",
+      "next": "只在有明确重复的特定工作流和付费区别时恢复研究。"
+    }
+  ]
+}

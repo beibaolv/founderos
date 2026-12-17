@@ -24,6 +24,16 @@ def fixture(u):
     if "modelcontextprotocol.io" in u: return {"servers":[{"server":{"name":"org.test/invoice","version":"1"}}]}
     raise AssertionError(u)
 class CollectorTests(unittest.TestCase):
+    def test_product_watch_provenance(self):
+        import json, copy
+        from product_watch import validate, ROOT
+        data=json.loads((ROOT/"research/product-watch.json").read_text())
+        self.assertEqual(validate(data),3)
+        invalid=copy.deepcopy(data); invalid["products"][0]["payment"]["growthPct"]=50
+        with self.assertRaises(AssertionError):validate(invalid)
+        invalid=copy.deepcopy(data); invalid["products"][0]["verdict"]="RESEARCH"
+        with self.assertRaises(AssertionError):validate(invalid)
+
     def test_all_adapters_and_source_identity(self):
         d=collect(fixture,clock=CLOCK)
         self.assertEqual(sum(a["status"]=="ok" for a in d["audits"]),9)
