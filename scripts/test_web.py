@@ -72,14 +72,13 @@ with sync_playwright() as p:
     page.get_by_label('关闭详情').click()
     if latest:
         page.get_by_role('button',name='机会雷达',exact=False).first.click()
-        page.get_by_label('搜索当前视图').fill('本地文档档案的漏检诊断与修复')
-        page.locator('.opp').get_by_role('button',name='深入分析 →').click()
+        archive=page.locator('.opp').filter(has=page.get_by_role('heading',name='本地文档档案的漏检诊断与修复',exact=True))
+        archive.get_by_role('button',name='深入分析 →').click()
         matrix=page.get_by_role('region',name='逐门槛证据矩阵')
         matrix.get_by_text('现有方案不足',exact=True).click()
         assert matrix.get_by_role('link',name='G15 · Paperless-ngx 多词搜索修复 ↗').is_visible()
         assert matrix.get_by_role('link',name='R13 · Paperless-ngx 多词搜索漏检 ↗').is_visible()
         page.get_by_label('关闭详情').click()
-        page.get_by_label('搜索当前视图').fill('')
     page.get_by_role('button',name='市场需求',exact=False).first.click()
     assert page.locator('.domainGrid .domain').count()==10
     if latest:
