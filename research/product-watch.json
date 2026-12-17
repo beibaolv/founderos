@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-16",
+  "reviewedAt": "2026-12-17",
   "mode": "manual-public-research",
   "policy": "仅有限的公开产品研究样本。营收平台报告非财务审计；缺失为 null。创始月份、团队和上市时间为平台/厂商自述；实际首次发布、留存及利润未知。不得以收入、价格或热度推出增长/GO。",
   "products": [
@@ -24,7 +24,8 @@
         "mrrUSD": null,
         "activeSubscriptions": 0,
         "revenue30dUSD": null,
-        "growthPct": null
+        "growthPct": null,
+        "dateNote": "沿用上轮已过期记录；本轮未获得新的有效日期。"
       },
       "pricing": "平台与目录报告一次性 €14（曾有 €9 启动价），非成交价格",
       "demand": {
@@ -37,7 +38,9 @@
       },
       "verdict": "WATCH_STALE",
       "decision": "旧支付数据非当前收入；等待恢复连接和同口径新快照，不做通用便签。",
-      "next": "验证是否存在固定屏幕/工作空间的高频任务及付费，核查有效的新收入日期。"
+      "next": "验证是否存在固定屏幕/工作空间的高频任务及付费，核查有效的新收入日期。",
+      "launchDate": null,
+      "retention": null
     },
     {
       "id": "stowria",
@@ -53,13 +56,14 @@
       "payment": {
         "source": "https://trustmrr.com/startup/stowria",
         "processor": "RevenueCat",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-15",
         "status": "reported-connected",
         "lifetimeRevenueUSD": 35,
         "mrrUSD": 4,
         "activeSubscriptions": 2,
         "revenue30dUSD": null,
-        "growthPct": null
+        "growthPct": null,
+        "dateNote": "平台页面 Last updated 显示 Dec 15；页面检索日不是收入观测日，时区未知。"
       },
       "pricing": "Google Play 列出5次免费 AI 扫描及付费无限扫描；价格未知。",
       "demand": {
@@ -71,8 +75,14 @@
         "summary": "Sortly 已提供位置、照片与箱子二维码；其他 AI 同类也存在。"
       },
       "verdict": "RESEARCH",
-      "decision": "存在明确问题与极少量相邻商业收入；优先证实搬动/借出后的低维护更新，而非复制照片识物。",
-      "next": "核查3个独立家庭的更新频率、替代工具与实际付款；下一次同日期口径采样。"
+      "decision": "相邻产品有少额平台报告收入，但直接 AI 竞品已存在。先验证用户能否持续更新物品位置以及实际付款；不复制通用照片库存。",
+      "next": "核查3个独立家庭的更新频率、替代工具与实际付款；下一次同日期口径采样。",
+      "additionalCounter": {
+        "url": "https://getremio.com/",
+        "summary": "Remio 官方页面称提供可选 AI 照片识别、位置记录、搬家箱管理、离线使用和付费升级。直接功能竞争已存在；标价并非收入。"
+      },
+      "launchDate": null,
+      "retention": null
     },
     {
       "id": "snappd",
@@ -88,13 +98,14 @@
       "payment": {
         "source": "https://trustmrr.com/startup/snappd",
         "processor": "DodoPayment",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-12",
         "status": "reported-connected",
         "lifetimeRevenueUSD": 25,
         "mrrUSD": null,
         "activeSubscriptions": 0,
         "revenue30dUSD": null,
-        "growthPct": null
+        "growthPct": null,
+        "dateNote": "平台页面 Last updated 显示 Dec 12；页面检索日不是收入观测日，时区未知。"
       },
       "pricing": "平台自述 $5 一次性启动价，不能当作实际成交单价。",
       "demand": {
@@ -107,7 +118,9 @@
       },
       "verdict": "HOLD",
       "decision": "仅小额累计收入，无增长证据，通用录屏先不立项。",
-      "next": "只在有明确重复的特定工作流和付费区别时恢复研究。"
+      "next": "只在有明确重复的特定工作流和付费区别时恢复研究。",
+      "launchDate": null,
+      "retention": null
     }
   ]
 }

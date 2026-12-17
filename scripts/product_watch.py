@@ -21,6 +21,24 @@ def validate(data):
         assert p['verdict'] in ('RESEARCH','HOLD','WATCH_STALE')
         if m['status']=='expired':assert p['verdict']=='WATCH_STALE'
         assert p['next'] and p['decision'] and p['productReferenceType']
+        if p.get('additionalCounter'):
+            assert urlsplit(p['additionalCounter']['url']).scheme=='https' and urlsplit(p['additionalCounter']['url']).hostname
+        assert p.get('launchDate') is None or date.fromisoformat(p['launchDate'])<=today
+        assert p.get('retention') is None, 'retention requires a separately reviewed metric and period'
     return len(seen)
 if __name__=='__main__':
     print('PASS: '+str(validate(json.loads((ROOT/'research/product-watch.json').read_text())))+' reviewed product records')
+
+def build(history=(), root=ROOT):
+    """Expose reviewed products and distinct evidence dates; a collector run is not a new payment observation."""
+    data=json.loads((root/'research/product-watch.json').read_text())
+    validate(data)
+    # The immutable collector history retains complete prior public snapshots. Deduplicate
+    # repeated references to the same date; conflicting revisions are never averaged.
+    by_product={}
+    for snapshot in [*(s.get('productWatch',{}) for s in history),data]:
+        for p in snapshot.get('products',[]):
+            m=p['payment']
+            key=(m['source'],m['processor'],m['asOf'])
+            by_product.setdefault(p['id'],set()).add(key)
+    return {**data,'distinctPaymentDates':{p['id']:sum(1 for source,processor,_ in by_product[p['id']] if (source,processor)==(p['payment']['source'],p['payment']['processor'])) for p in data['products']}}

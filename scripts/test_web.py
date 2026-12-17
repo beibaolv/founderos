@@ -1,5 +1,5 @@
 """Browser smoke tests against built static assets, actual historical fallback (no fake metrics)."""
-import sys, threading, os
+import sys, threading, os, json
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -7,6 +7,17 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
+    def do_GET(self):
+        # Offline replay of pinned actual observations + current manual review.
+        # Never persist replay as a fresh live collection.
+        if os.getenv('FOUNDEROS_TEST_LATEST')=='1' and self.path=='/live/latest.json':
+            from product_watch import build
+            data=json.loads((ROOT/'live/latest.json').read_text())
+            data['productWatch']=build()
+            body=json.dumps(data,ensure_ascii=False).encode()
+            self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+            return
+        super().do_GET()
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
@@ -42,6 +53,20 @@ with sync_playwright() as p:
     page.get_by_role('button',name='市场需求',exact=False).first.click()
     assert page.locator('.domainGrid .domain').count()==10
     page.get_by_role('button',name='增长赢家',exact=False).first.click()
+    assert page.get_by_role('heading',name='新产品商业观察').is_visible()
+    if latest:
+        assert page.locator('.productwatch').count()==3
+        assert page.get_by_text('历史过期 · 非当前收入',exact=False).is_visible()
+        assert page.get_by_text('30日可比增长：未知',exact=False).count()==3
+        page.get_by_label('搜索当前视图').fill('Stowria')
+        assert page.locator('.productwatch').count()==1
+        assert page.get_by_role('link',name='补充直接竞品反证 ↗').get_attribute('href')=='https://getremio.com/'
+        page.get_by_label('搜索当前视图').fill('')
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.set_viewport_size({'width':1440,'height':900})
+    else:
+        assert page.get_by_text('此历史或备用快照没有人工产品观察',exact=False).is_visible()
     assert page.get_by_role('heading',name='GitHub 净 Star 增长').is_visible()
     assert page.get_by_role('heading',name='App Store / npm 历史变化').is_visible()
     page.get_by_role('button',name='新线索',exact=False).first.click()

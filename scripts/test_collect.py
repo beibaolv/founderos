@@ -34,6 +34,20 @@ class CollectorTests(unittest.TestCase):
         invalid=copy.deepcopy(data); invalid["products"][0]["verdict"]="RESEARCH"
         with self.assertRaises(AssertionError):validate(invalid)
 
+    def test_product_watch_history_does_not_invent_new_payment_dates(self):
+        from product_watch import build
+        import copy
+        current=build()
+        self.assertEqual(current['distinctPaymentDates'], {p['id']:1 for p in current['products']})
+        replay=build([{'productWatch':current},{'productWatch':current}])
+        self.assertEqual(replay['distinctPaymentDates'],current['distinctPaymentDates'])
+        self.assertTrue(all(p['payment']['growthPct'] is None for p in replay['products']))
+        self.assertTrue(all(p['launchDate'] is None and p['retention'] is None for p in replay['products']))
+        # Only an actually different source date counts; no numerical comparison.
+        prior=copy.deepcopy(current)
+        prior['products'][1]['payment']['asOf']='2026-11-15'
+        self.assertEqual(build([{'productWatch':prior}])['distinctPaymentDates']['stowria'],2)
+
     def test_all_adapters_and_source_identity(self):
         d=collect(fixture,clock=CLOCK)
         self.assertEqual(sum(a["status"]=="ok" for a in d["audits"]),9)
