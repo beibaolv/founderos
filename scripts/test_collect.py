@@ -269,7 +269,7 @@ class AnalysisTests(unittest.TestCase):
         from analyze import build
         d=collect(fixture,clock=CLOCK);a=build(d)
         self.assertEqual(a["counts"]["registered"],49)
-        self.assertEqual(a["counts"]["evidenceDisposition"],59)
+        self.assertEqual(a["counts"]["evidenceDisposition"],60)
         self.assertEqual(a["counts"]["review"]+a["counts"]["context"],len(d["observations"]))
         self.assertEqual(a["counts"]["go"],0)
         self.assertEqual(len(a["candidates"]),8)

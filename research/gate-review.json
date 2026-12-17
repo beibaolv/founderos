@@ -595,9 +595,14 @@
             "evidenceId": "G15",
             "role": "counter",
             "scope": "alternative"
+          },
+          {
+            "evidenceId": "G16",
+            "role": "counter",
+            "scope": "alternative"
           }
         ],
-        "missing": "两处历史自述，当前版本持续频率未知；一项上游已修。",
+        "missing": "两处历史自述；其中多词漏检修复已进入 v3.1.0 正式版，当前版本持续频率未知。",
         "test": "5位管理员用最新稳定版复核20条匿名失败查询。",
         "stop": "若历史问题均被修复或一次性，停止。"
       },
@@ -640,10 +645,15 @@
             "evidenceId": "G15",
             "role": "counter",
             "scope": "alternative"
+          },
+          {
+            "evidenceId": "G16",
+            "role": "counter",
+            "scope": "alternative"
           }
         ],
-        "missing": "多词漏检的历史原因已被上游针对修复；剩余失败未知。",
-        "test": "稳定版确认修复后分类 OCR、索引、查询；测恢复率。",
+        "missing": "多词漏检的历史修复已发布 v3.1.0；当前稳定版的剩余失败未知。",
+        "test": "先用当前稳定版（2026-12-17 为 v3.6.2）复现，再分类 OCR、索引、查询；测恢复率。",
         "stop": "若现有扩展恢复足够或低于80%目标，停止。"
       },
       "AI 数量级改善": {
@@ -674,6 +684,11 @@
             "evidenceId": "G12",
             "role": "context",
             "scope": "market"
+          },
+          {
+            "evidenceId": "G16",
+            "role": "counter",
+            "scope": "alternative"
           }
         ],
         "missing": "上游迭代、本地搜索原生能力替代风险高，未验证独立空间。",

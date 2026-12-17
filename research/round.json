@@ -1450,6 +1450,18 @@
       "value": null,
       "unit": null,
       "url": "https://github.com/paperless-ngx/paperless-ngx/pull/13504"
+    },
+    {
+      "id": "G16",
+      "source": "github",
+      "kind": "counter",
+      "subject": "Paperless-ngx v3.1.0 发布修复",
+      "period": "2026-08-27",
+      "observed": "2026-12-17",
+      "summary": "官方 v3.1.0 正式发布说明明确包含 #13504 非相邻多词搜索修复。历史故障已进入发布版本，不仅是开发分支；仍需在当前稳定版实测残余问题，不证明全部搜索故障已解决。",
+      "value": null,
+      "unit": null,
+      "url": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.1.0"
     }
   ]
 }

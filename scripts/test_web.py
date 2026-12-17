@@ -70,6 +70,44 @@ with sync_playwright() as p:
     page.get_by_role('button',name='深入分析 →').click()
     assert page.get_by_label('个人验证阶段').input_value()=='研究中'
     page.get_by_label('关闭详情').click()
+    queue=page.get_by_role('region',name='个性化研究任务队列')
+    assert queue.locator('.queue-card').count()==(7 if latest else 6)
+    task=queue.locator('.queue-card[data-candidate="construction"]')
+    assert queue.locator('.queue-card').first.get_attribute('data-candidate')=='construction'
+    assert task.get_by_label('工程款申请与供应商发票自动化 研究阶段').input_value()=='研究中'
+    if latest:
+        assert task.get_by_label('工程款申请与供应商发票自动化 验证门槛').input_value()==''
+        task.get_by_label('工程款申请与供应商发票自动化 验证门槛').select_option('付费证明')
+        assert task.get_by_text('付费证明 · UNKNOWN',exact=True).is_visible()
+        task.get_by_text('任务关联证据',exact=False).click()
+        assert task.get_by_role('link',name='U1 · 建筑商发票到工程 draw ↗').is_visible()
+    else:
+        assert task.get_by_text('历史快照无逐项核验',exact=False).is_visible()
+    queue.get_by_label('仅关注方向').check()
+    assert queue.locator('.queue-card').count()==1
+    requests=[]
+    page.on('request',lambda req:requests.append((req.method,req.url)))
+    task.get_by_label('工程款申请与供应商发票自动化 研究阶段').select_option('已暂停')
+    assert queue.locator('.queue-card').count()==0
+    queue.get_by_label('研究队列范围').select_option('inactive')
+    assert queue.locator('.queue-card').count()==1
+    assert task.get_by_text('个人已暂停',exact=True).count()>=1
+    task.get_by_label('工程款申请与供应商发票自动化 研究阶段').select_option('已否决')
+    assert task.get_by_text('个人已否决',exact=True).count()>=1
+    assert requests==[],requests
+    page.reload();page.get_by_role('heading',name='关注与验证进度').wait_for()
+    queue=page.get_by_role('region',name='个性化研究任务队列')
+    queue.get_by_label('研究队列范围').select_option('inactive')
+    task=queue.locator('.queue-card[data-candidate="construction"]')
+    assert task.get_by_label('工程款申请与供应商发票自动化 研究阶段').input_value()=='已否决'
+    task.get_by_label('工程款申请与供应商发票自动化 研究阶段').select_option('验证中')
+    queue.get_by_label('研究队列范围').select_option('active')
+    assert task.get_by_label('工程款申请与供应商发票自动化 研究阶段').input_value()=='验证中'
+    if latest:
+        assert task.get_by_label('工程款申请与供应商发票自动化 验证门槛').input_value()=='付费证明'
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.set_viewport_size({'width':1440,'height':900})
     if latest:
         page.get_by_role('button',name='机会雷达',exact=False).first.click()
         archive=page.locator('.opp').filter(has=page.get_by_role('heading',name='本地文档档案的漏检诊断与修复',exact=True))
@@ -78,6 +116,7 @@ with sync_playwright() as p:
         matrix.get_by_text('现有方案不足',exact=True).click()
         assert matrix.get_by_role('link',name='G15 · Paperless-ngx 多词搜索修复 ↗').is_visible()
         assert matrix.get_by_role('link',name='R13 · Paperless-ngx 多词搜索漏检 ↗').is_visible()
+        assert matrix.get_by_role('link',name='G16 · Paperless-ngx v3.1.0 发布修复 ↗').is_visible()
         page.get_by_label('关闭详情').click()
     page.get_by_role('button',name='市场需求',exact=False).first.click()
     assert page.locator('.domainGrid .domain').count()==10
