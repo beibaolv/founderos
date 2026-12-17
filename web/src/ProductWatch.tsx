@@ -1,9 +1,10 @@
 import type {ProductWatch as Watch,ProductWatchItem} from './types';
 import {fmt} from './data';
+import {ProductEvidence} from './ProductEvidence';
 const dollars=(v:number|null)=>v==null?'未知':'$'+fmt(v);
 const verdict={RESEARCH:'继续研究',HOLD:'暂缓',WATCH_STALE:'过期观察'};
 export function ProductWatch({watch,match}:{watch?:Watch;match:(p:ProductWatchItem)=>boolean}){
- const items=watch?.products.filter(match)??[];
+ const items=watch?.products.filter(p=>match(p)||!!watch.evidenceMap?.byProduct[p.id]&&match({...p,evidenceGroup:watch.evidenceMap.byProduct[p.id]} as ProductWatchItem))??[];
  return <section aria-label="新产品商业观察">
  <h2>新产品商业观察</h2>
  {!watch?<p className="empty">此历史或备用快照没有人工产品观察；不是零收入或零机会。</p>:<>
@@ -24,6 +25,7 @@ export function ProductWatch({watch,match}:{watch?:Watch;match:(p:ProductWatchIt
  <p><a href={p.demand.url} target="_blank" rel="noreferrer">独立需求线索 ↗</a> · {p.demand.summary}</p>
  <p><a href={p.counter.url} target="_blank" rel="noreferrer">直接竞品反证 ↗</a> · {p.counter.summary}</p>
  {p.additionalCounter&&<p><a href={p.additionalCounter.url} target="_blank" rel="noreferrer">补充直接竞品反证 ↗</a> · {p.additionalCounter.summary}</p>}
+ <ProductEvidence group={watch.evidenceMap?.byProduct[p.id]}/>
  <div className="wedge"><b>研判：</b>{p.decision}<p><b>下一步：</b>{p.next}</p></div>
  </article>)}</div>}</>}
  </section>

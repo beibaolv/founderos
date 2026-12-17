@@ -41,4 +41,5 @@ def build(history=(), root=ROOT):
             m=p['payment']
             key=(m['source'],m['processor'],m['asOf'])
             by_product.setdefault(p['id'],set()).add(key)
-    return {**data,'distinctPaymentDates':{p['id']:sum(1 for source,processor,_ in by_product[p['id']] if (source,processor)==(p['payment']['source'],p['payment']['processor'])) for p in data['products']}}
+    from product_evidence import build as evidence_map
+    return {**data,'evidenceMap':evidence_map(data['products'],root),'distinctPaymentDates':{p['id']:sum(1 for source,processor,_ in by_product[p['id']] if (source,processor)==(p['payment']['source'],p['payment']['processor'])) for p in data['products']}}

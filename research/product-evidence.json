@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-17",
+  "rows": [
+    {
+      "id": "home-boxes-review-20240420",
+      "productId": "stowria",
+      "domain": "home",
+      "subject": "Boxes",
+      "url": "https://apps.apple.com/us/app/boxes-storage-made-simple/id1335784284",
+      "period": "2024-04-20",
+      "role": "payment-self-report",
+      "scope": "adjacent-product",
+      "summary": "一条公开用户评价描述搬家和收纳时搜索箱内物品、两人同步记录，并自述试用后购买更多箱子额度。",
+      "limitation": "用户自述，金额和交易凭证未知；一次搬家不证明长期更新频率，非 Stowria 的付款。"
+    },
+    {
+      "id": "home-itemtopia-review-20261009",
+      "productId": "stowria",
+      "domain": "home",
+      "subject": "Itemtopia",
+      "url": "https://play.google.com/store/apps/details?hl=en_US&id=com.itemtopia.app",
+      "period": "2026-10-09",
+      "role": "demand",
+      "scope": "adjacent-workflow",
+      "summary": "独立应用评价反馈 AI 更新后照片方向及性能问题，仍保留应用是因为重建库存很费力。",
+      "limitation": "单条自述；说明录入与迁移负担，并非对所有用户或 Stowria 的结论。"
+    },
+    {
+      "id": "home-itemtopia-review-20220421",
+      "productId": "stowria",
+      "domain": "home",
+      "subject": "Itemtopia",
+      "url": "https://play.google.com/store/apps/details?hl=en_US&id=com.itemtopia.app",
+      "period": "2022-04-21",
+      "role": "demand",
+      "scope": "adjacent-workflow",
+      "summary": "个人收纳用户使用照片快速录入，因未保存需要重新录入约十件物品，希望减少重复操作。",
+      "limitation": "历史自述，不代表当前版本故障；与另一条 Google Play 评价同平台，不作独立来源族重复计数。"
+    },
+    {
+      "id": "home-boxes-capabilities",
+      "productId": "stowria",
+      "domain": "home",
+      "subject": "Boxes",
+      "url": "https://apps.apple.com/us/app/boxes-storage-made-simple/id1335784284",
+      "period": "reviewed 2026-12-17",
+      "role": "counter",
+      "scope": "direct-alternative",
+      "summary": "官方商店说明已支持照片、可搜索箱内物品、扫码查看、多设备共享、离线和移动物品。",
+      "limitation": "厂商功能自述，未实测；与同页用户评论共享 Apple 来源族。"
+    }
+  ]
+}

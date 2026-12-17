@@ -48,6 +48,42 @@ class CollectorTests(unittest.TestCase):
         prior['products'][1]['payment']['asOf']='2026-11-15'
         self.assertEqual(build([{'productWatch':prior}])['distinctPaymentDates']['stowria'],2)
 
+    def test_cross_source_product_evidence(self):
+        from product_watch import build
+        d=build()['evidenceMap']['byProduct']
+        s=d['stowria']
+        self.assertEqual(s['reviewState'],'HOLD')
+        self.assertEqual(s['demandFamilies'],['google-play','reddit'])
+        self.assertEqual(len(s['rows']),9)
+        self.assertEqual(len(s['sourceFamilies']),6)
+        self.assertEqual(s['targetPayment'],'UNKNOWN')
+        self.assertEqual(s['growth'],'UNKNOWN')
+        self.assertEqual(s['ongoingFrequency'],'UNKNOWN')
+        apple=[r for r in s['rows'] if r['sourceFamily']=='apple']
+        self.assertEqual({r['role'] for r in apple},{'payment-self-report','counter'})
+        self.assertEqual(len([r for r in s['rows'] if r['sourceFamily']=='google-play']),3)
+
+    def test_cross_source_rejects_ambiguous_and_misclassified_links(self):
+        import json,copy,tempfile
+        from pathlib import Path
+        from product_evidence import build, ROOT
+        products=json.loads((ROOT/'research/product-watch.json').read_text())['products']
+        doc=json.loads((ROOT/'research/product-evidence.json').read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'research').mkdir()
+            (root/'research/domains.json').write_text((ROOT/'research/domains.json').read_text())
+            def rejected(change):
+                bad=copy.deepcopy(doc);change(bad)
+                (root/'research/product-evidence.json').write_text(json.dumps(bad))
+                with self.assertRaises(ValueError):build(products,root)
+            rejected(lambda d:d['rows'][0].update(productId='unknown'))
+            rejected(lambda d:d['rows'][0].update(domain='work'))
+            rejected(lambda d:d['rows'][0].update(role='payment-platform'))
+            rejected(lambda d:d['rows'][0].update(scope='observed-product'))
+            rejected(lambda d:d['rows'][0].update(period='2027-01-01'))
+            rejected(lambda d:d['rows'].append({**d['rows'][0],'id':'different-id'}))
+            rejected(lambda d:d['rows'][0].update(url='javascript:alert(1)'))
+
     def test_all_adapters_and_source_identity(self):
         d=collect(fixture,clock=CLOCK)
         self.assertEqual(sum(a["status"]=="ok" for a in d["audits"]),9)

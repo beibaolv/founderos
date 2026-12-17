@@ -74,9 +74,9 @@
         "url": "https://www.sortly.com/solutions/home-inventory-software/",
         "summary": "Sortly 已提供位置、照片与箱子二维码；其他 AI 同类也存在。"
       },
-      "verdict": "RESEARCH",
-      "decision": "相邻产品有少额平台报告收入，但直接 AI 竞品已存在。先验证用户能否持续更新物品位置以及实际付款；不复制通用照片库存。",
-      "next": "核查3个独立家庭的更新频率、替代工具与实际付款；下一次同日期口径采样。",
+      "verdict": "HOLD",
+      "decision": "独立评论证实搬家阶段查找及录入负担，并有相邻产品付款自述；但非目标客户经常更新/实际付款证明。已有 Remio、Sortly、Boxes 等直接替代，暂缓通用家庭库存方向。",
+      "next": "仅在至少3个独立目标家庭证实非搬家场景的重复找物/更新问题，并取得可核验的实际付款依据后恢复验证；比较现有工具录入时间和更新准确率。",
       "additionalCounter": {
         "url": "https://getremio.com/",
         "summary": "Remio 官方页面称提供可选 AI 照片识别、位置记录、搬家箱管理、离线使用和付费升级。直接功能竞争已存在；标价并非收入。"

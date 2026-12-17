@@ -10,4 +10,8 @@ export interface Snapshot {productWatch?:ProductWatch;asOf:string;observations:O
 
 export interface ProductReference {url:string;summary:string}
 export interface ProductWatchItem {id:string;name:string;domain:string;website:string;productReference:string;productReferenceType:string;foundedMonth:string;teamSizeReported:number|null;description:string;audience:string;pricing:string;launchDate:string|null;retention:null;payment:{source:string;processor:string;asOf:string;status:'expired'|'reported-connected';lifetimeRevenueUSD:number|null;mrrUSD:number|null;activeSubscriptions:number|null;revenue30dUSD:number|null;growthPct:null;dateNote?:string};demand:ProductReference;counter:ProductReference;additionalCounter?:ProductReference;verdict:'RESEARCH'|'HOLD'|'WATCH_STALE';decision:string;next:string}
-export interface ProductWatch {reviewedAt:string;policy:string;products:ProductWatchItem[];distinctPaymentDates:Record<string,number>}
+export interface ProductWatch {evidenceMap?:ProductEvidenceMap;reviewedAt:string;policy:string;products:ProductWatchItem[];distinctPaymentDates:Record<string,number>}
+
+export interface ProductEvidenceRow {id:string;productId:string;domain:string;subject:string;url:string;period:string;role:'demand'|'payment-self-report'|'payment-platform'|'counter'|'supply';scope:string;summary:string;limitation:string;sourceFamily:string}
+export interface ProductEvidenceGroup {rows:ProductEvidenceRow[];sourceFamilies:string[];demandFamilies:string[];targetPayment:'UNKNOWN';growth:'UNKNOWN';ongoingFrequency:'UNKNOWN';reviewState:string;next:string}
+export interface ProductEvidenceMap {reviewedAt:string;policy:string;byProduct:Record<string,ProductEvidenceGroup>}
