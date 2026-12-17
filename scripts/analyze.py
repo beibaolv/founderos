@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
-GATES=['长期痛点','付费证明','低饱和度','现有方案不足','AI 数量级改善','低平台替代风险']
+from gate_review import build as gate_review, GATES
 # Direct, reviewed links to existing research. Supply/adoption is context, never validation.
 def related(o):
     s,t=o['source'],o['title'].lower()
@@ -117,6 +117,7 @@ def build(data,history=(),root=ROOT):
         seen.add(oid); matches,why=related(o)
         assert set(matches)<=ids
         obs.append(dict(id=oid,source=o['source'],title=o['title'],metric=o['metric'],value=o['value'],unit=o['unit'],period=o['period'],scope=o['scope'],url=o['url'],candidateIds=matches,disposition='context' if matches else 'review',reason=why))
+    gate_reviews=gate_review(candidates,ev,round_['audits'],root)
     assessed=[]
     for c in candidates:
         support=[ev[i] for i in c['support']]
@@ -127,7 +128,7 @@ def build(data,history=(),root=ROOT):
         if c['id']=='construction':gates[2]='竞争反证：GCPay / Siteline 已服务相邻流程，Buildertrend 已覆盖住宅建筑商账单/PO；细分饱和度未知';gates[3]='未知：Buildertrend 已覆盖账单到审批/支付和 QuickBooks 同步；目标缺口需对照测试'
         if c['id']=='generic':gates[2]='反证：成熟供给与低收入';gates[3]='反证：现有产品已覆盖部分工作流'
         assessed.append({**c,'verdict':'HOLD' if c['id']=='generic' else 'RESEARCH' if c['id'] in ('archive','cfo','homewarranty','familyinbox') else 'VALIDATE',
-            'commercialContextIds':[i for i in c['ids'] if i in commercial_ids], 'gates':dict(zip(GATES,gates)),'sourceFamilies':family,'evidence':[ev[i] for i in c['ids']],
+            'commercialContextIds':[i for i in c['ids'] if i in commercial_ids], 'gateReview':gate_reviews[c['id']], 'gates':dict(zip(GATES,gates)),'sourceFamilies':family,'evidence':[ev[i] for i in c['ids']],
             'liveContextIds':[x['id'] for x in obs if c['id'] in x['candidateIds']]})
     referenced={i for c in candidates for i in c['ids']}
     research=[dict(e,candidateIds=[c['id'] for c in candidates if e['id'] in c['ids']],disposition='reviewed' if e['id'] in referenced else 'market-context' if e['id']=='G6' else 'review',reason='总体流量降幅是规模不等于增长的反证，不能据此立项' if e['id']=='G6' else '已进入明确机会判断' if e['id'] in referenced else '需进一步分析') for e in ev.values()]

@@ -13,7 +13,10 @@ class Quiet(SimpleHTTPRequestHandler):
         if os.getenv('FOUNDEROS_TEST_LATEST')=='1' and self.path=='/live/latest.json':
             from product_watch import build
             data=json.loads((ROOT/'live/latest.json').read_text())
-            data['productWatch']=build([json.loads(f.read_text()) for f in sorted((ROOT/'live/history').glob('*.json'))],as_of=data['asOf'][:10])
+            history=[json.loads(f.read_text()) for f in sorted((ROOT/'live/history').glob('*.json'))]
+            from analyze import build as analyze
+            data['intelligence']=analyze(data,history)
+            data['productWatch']=build(history,as_of=data['asOf'][:10])
             from source_health import build as health_build
             data['sourceHealth']=health_build(data,[json.loads(f.read_text()) for f in sorted((ROOT/'live/history').glob('*.json'))])
             from semantic_review import build as semantic_build
@@ -41,6 +44,19 @@ with sync_playwright() as p:
     page.get_by_role('button',name='深入分析 →').first.click()
     page.get_by_role('dialog').wait_for()
     assert page.get_by_role('heading',name='六项机会门槛').is_visible()
+    if latest:
+        matrix=page.get_by_role('region',name='逐门槛证据矩阵')
+        assert matrix.locator('.gate-detail').count()==7
+        assert '已验证通过 0/6' in matrix.inner_text()
+        matrix.get_by_text('付费证明',exact=True).click()
+        payment=matrix.locator('.gate-detail').filter(has=page.get_by_text('付费证明',exact=True))
+        assert '背景/间接线索' in payment.inner_text()
+        assert payment.get_by_role('link',name='U1 · 建筑商发票到工程 draw ↗').is_visible()
+        matrix.get_by_text('八维评分（独立于硬门槛）',exact=True).click()
+        assert matrix.get_by_text('真实需求 · 权重 20%').is_visible()
+        assert matrix.get_by_text('UNKNOWN',exact=True).count()>=8
+    else:
+        assert page.get_by_text('历史快照未包含逐门槛证据核验',exact=False).is_visible()
     page.get_by_role('button',name='☆ 加入关注').click()
     page.get_by_label('个人验证阶段').select_option('研究中')
     page.get_by_role('button',name='生成并复制 Brainstorm Prompt').click()
@@ -54,6 +70,16 @@ with sync_playwright() as p:
     page.get_by_role('button',name='深入分析 →').click()
     assert page.get_by_label('个人验证阶段').input_value()=='研究中'
     page.get_by_label('关闭详情').click()
+    if latest:
+        page.get_by_role('button',name='机会雷达',exact=False).first.click()
+        page.get_by_label('搜索当前视图').fill('本地文档档案的漏检诊断与修复')
+        page.locator('.opp').get_by_role('button',name='深入分析 →').click()
+        matrix=page.get_by_role('region',name='逐门槛证据矩阵')
+        matrix.get_by_text('现有方案不足',exact=True).click()
+        assert matrix.get_by_role('link',name='G15 · Paperless-ngx 多词搜索修复 ↗').is_visible()
+        assert matrix.get_by_role('link',name='R13 · Paperless-ngx 多词搜索漏检 ↗').is_visible()
+        page.get_by_label('关闭详情').click()
+        page.get_by_label('搜索当前视图').fill('')
     page.get_by_role('button',name='市场需求',exact=False).first.click()
     assert page.locator('.domainGrid .domain').count()==10
     if latest:

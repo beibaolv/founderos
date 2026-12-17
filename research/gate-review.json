@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-17",
+  "candidates": {
+    "construction": {
+      "长期痛点": {
+        "links": [
+          {
+            "evidenceId": "U1",
+            "role": "context",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R9",
+            "role": "support",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "R10",
+            "role": "support",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "R1",
+            "role": "support",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "R2",
+            "role": "support",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "R3",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "目标住宅总包每月重复 draw 与错漏成本未独立核实。",
+        "test": "5家目标办公室核对最近两期 draw 及实际耗时、重复错误。",
+        "stop": "若非反复任务或现有流程无痛，停止。"
+      },
+      "付费证明": {
+        "links": [
+          {
+            "evidenceId": "U1",
+            "role": "context",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "U2",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "T5",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "T1",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "招聘预算、相邻产品收入不是住宅总包实际支付。",
+        "test": "获取2家独立客户真实付费试点凭证；未成交为未知。",
+        "stop": "无实际付款不进入 MVP。"
+      },
+      "低饱和度": {
+        "links": [
+          {
+            "evidenceId": "C6",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "C7",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "C8",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "C9",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "U3",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "住宅小型总包实际可用替代、成交及渗透未知。",
+        "test": "对照5家实际采购清单与 Buildertrend/GCPay/Siteline。",
+        "stop": "若目标工作流均已覆盖，不立项。"
+      },
+      "现有方案不足": {
+        "links": [
+          {
+            "evidenceId": "R9",
+            "role": "support",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "R10",
+            "role": "support",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "C8",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "C9",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "C1",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "R3",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "邮箱附件、项目归属、重复检测、Sheets 模板残余未实测。",
+        "test": "用同一匿名50张票据比较现用工具及人工复核。",
+        "stop": "若不存在至少一项重复未覆盖步骤，停止。"
+      },
+      "AI 数量级改善": {
+        "links": [
+          {
+            "evidenceId": "C7",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "C2",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "现有替代已有近数量级改善；新原型无实测。",
+        "test": "同样样本同质量比较耗时、金额与映射准确率。",
+        "stop": "达不到98%关键映射且零人审重复，或无明显差异，停止。"
+      },
+      "低平台替代风险": {
+        "links": [
+          {
+            "evidenceId": "C8",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "C9",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "C2",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "通用模型、会计及垂直平台原生功能的替代余量未知。",
+        "test": "与原生导入、自动化及权限流程逐步对照。",
+        "stop": "若无可持续专业工作流差异，停止。"
+      }
+    },
+    "video": {
+      "长期痛点": {
+        "links": [
+          {
+            "evidenceId": "R5",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R6",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "U4",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "小团队在多期真实教程中的持续对齐成本未知。",
+        "test": "访谈3个目标团队并观察5条带真实录屏教程。",
+        "stop": "若只是一次性剪辑学习困难，停止。"
+      },
+      "付费证明": {
+        "links": [
+          {
+            "evidenceId": "U4",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "T6",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "相邻剪辑预算、媒体工具收入非目标付费。",
+        "test": "2个团队实际付费并重复使用。",
+        "stop": "仅有预算或意向，不扩建。"
+      },
+      "低饱和度": {
+        "links": [
+          {
+            "evidenceId": "G1",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "G2",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "G3",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G4",
+            "role": "context",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "Stars与访问量是供给/关注，不知精确教程工具饱和度。",
+        "test": "比较5个现成剪辑/字幕对齐方案的目标流程。",
+        "stop": "若已有低成本足够方案，停止。"
+      },
+      "现有方案不足": {
+        "links": [
+          {
+            "evidenceId": "R5",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R6",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "G3",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "未验证现有工具不能精确匹配内容与授权演示素材。",
+        "test": "在同5条教程对比时间轴和修改量。",
+        "stop": "无需新增工具即可达到目标，停止。"
+      },
+      "AI 数量级改善": {
+        "links": [
+          {
+            "evidenceId": "G3",
+            "role": "context",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "无质量受控的数量级实测。",
+        "test": "控制素材版权和输出质量，记录人审总耗时。",
+        "stop": "至少减少50%才保留验证；仍不足以通过10倍门槛。"
+      },
+      "低平台替代风险": {
+        "links": [
+          {
+            "evidenceId": "G3",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G1",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "现有生成式视频平台加入精确录屏对齐的风险未知。",
+        "test": "测原生自动剪辑与可编辑 cut list 差异。",
+        "stop": "若通用编辑器已可替代，停止。"
+      }
+    },
+    "qa": {
+      "长期痛点": {
+        "links": [
+          {
+            "evidenceId": "R8",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "U5",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "独立目标 PM/design 团队重复频率与复现损失未知。",
+        "test": "5位目标使用者记录10个真实缺陷及修复反馈。",
+        "stop": "若没有反复提交与复现障碍，停止。"
+      },
+      "付费证明": {
+        "links": [
+          {
+            "evidenceId": "U5",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "Salesforce QA 发布预算不是 UI 证据产品支付。",
+        "test": "2位目标用户实际付费试点且3位重复使用。",
+        "stop": "仅愿意免费使用则不进入 MVP。"
+      },
+      "低饱和度": {
+        "links": [
+          {
+            "evidenceId": "R7",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G11",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G14",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G5",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "直接捕捉工具已存在，目标用户分层与渗透未知。",
+        "test": "比较现有 Playwright MCP、Snag 及浏览器反馈工具。",
+        "stop": "若同类已满足非技术用户，停止。"
+      },
+      "现有方案不足": {
+        "links": [
+          {
+            "evidenceId": "R8",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "G14",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G11",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "可采集不等于非技术用户有效复现；未测现有工具。",
+        "test": "同10个 bug 比较可重放报告成功率及人审负担。",
+        "stop": "若原生工具复现效果相当，停止。"
+      },
+      "AI 数量级改善": {
+        "links": [
+          {
+            "evidenceId": "G14",
+            "role": "context",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "没有实际同质量10倍改善测量。",
+        "test": "记录从发现到 agent 复现所需时间、步骤、脱敏成本。",
+        "stop": "无明显节省或复现准确率降低则暂停。"
+      },
+      "低平台替代风险": {
+        "links": [
+          {
+            "evidenceId": "G14",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G11",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "Agent/MCP 原生截图日志与网络已覆盖采集；独立价值未证实。",
+        "test": "对照 agent 内置流程与 PM 一键脱敏交付。",
+        "stop": "若平台原生能完成交付，不建设独立产品。"
+      }
+    },
+    "generic": {
+      "长期痛点": {
+        "links": [
+          {
+            "evidenceId": "R1",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R2",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R3",
+            "role": "counter",
+            "scope": "target-workflow"
+          }
+        ],
+        "missing": "痛点存在于样本，但普遍重复频率、成本未知。",
+        "test": "只在新垂直 ICP 中复核重复任务。",
+        "stop": "无具体高成本场景，不恢复。"
+      },
+      "付费证明": {
+        "links": [
+          {
+            "evidenceId": "T2",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "T3",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "T4",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "T5",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "T1",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "U3",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "相邻产品小额收入/预算，未验证新通用产品买家付款。",
+        "test": "仅考虑具体专业场景的真实支付。",
+        "stop": "无独立付费的垂直场景维持 HOLD。"
+      },
+      "低饱和度": {
+        "links": [
+          {
+            "evidenceId": "C1",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "C2",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "C3",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "C5",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G13",
+            "role": "context",
+            "scope": "market"
+          },
+          {
+            "evidenceId": "G8",
+            "role": "context",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G9",
+            "role": "context",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "大量既有供给与低价替代，精确有效竞品数未知。",
+        "test": "仅针对明确专业流程验证差异。",
+        "stop": "通用方向保持 HOLD。"
+      },
+      "现有方案不足": {
+        "links": [
+          {
+            "evidenceId": "R1",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R2",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "C1",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "C5",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "R3",
+            "role": "counter",
+            "scope": "target-workflow"
+          }
+        ],
+        "missing": "现成方案已覆盖部分工作，还未辨识未解决垂直步骤。",
+        "test": "比较现成集成、电子表格和 OCR。",
+        "stop": "无残余流程则不开发。"
+      },
+      "AI 数量级改善": {
+        "links": [
+          {
+            "evidenceId": "G12",
+            "role": "context",
+            "scope": "market"
+          },
+          {
+            "evidenceId": "C2",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "技术供给不等于数量级实测。",
+        "test": "具体垂直流程测量准确率和人审总时间。",
+        "stop": "无独立差异不恢复。"
+      },
+      "低平台替代风险": {
+        "links": [
+          {
+            "evidenceId": "C2",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "C5",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "C3",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "通用抽取易被既有平台吸收；防御性未证实。",
+        "test": "检查平台原生抽取和行业约束。",
+        "stop": "没有专业工作流护城河维持 HOLD。"
+      }
+    },
+    "archive": {
+      "长期痛点": {
+        "links": [
+          {
+            "evidenceId": "R4",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R13",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "G15",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "两处历史自述，当前版本持续频率未知；一项上游已修。",
+        "test": "5位管理员用最新稳定版复核20条匿名失败查询。",
+        "stop": "若历史问题均被修复或一次性，停止。"
+      },
+      "付费证明": {
+        "links": [],
+        "missing": "没有目标档案管理员实际购买/付款记录。",
+        "test": "2位重复遇到问题的客户实际付费试点。",
+        "stop": "付费证据缺失不立项。"
+      },
+      "低饱和度": {
+        "links": [
+          {
+            "evidenceId": "G12",
+            "role": "context",
+            "scope": "market"
+          },
+          {
+            "evidenceId": "G15",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "开源/原生搜索诊断替代覆盖未知，历史修复不是饱和度。",
+        "test": "按搜索模式、索引修复和本地语义检索比较。",
+        "stop": "现成方案足够则暂停。"
+      },
+      "现有方案不足": {
+        "links": [
+          {
+            "evidenceId": "R4",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R13",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "G15",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "多词漏检的历史原因已被上游针对修复；剩余失败未知。",
+        "test": "稳定版确认修复后分类 OCR、索引、查询；测恢复率。",
+        "stop": "若现有扩展恢复足够或低于80%目标，停止。"
+      },
+      "AI 数量级改善": {
+        "links": [
+          {
+            "evidenceId": "G12",
+            "role": "context",
+            "scope": "market"
+          },
+          {
+            "evidenceId": "G15",
+            "role": "context",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "无同档案、同任务的数量级测量。",
+        "test": "比较原生/人工与离线诊断用时及召回率。",
+        "stop": "不能安全访问文件或效果不足则停止。"
+      },
+      "低平台替代风险": {
+        "links": [
+          {
+            "evidenceId": "G15",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G12",
+            "role": "context",
+            "scope": "market"
+          }
+        ],
+        "missing": "上游迭代、本地搜索原生能力替代风险高，未验证独立空间。",
+        "test": "先测试最新稳定版、原生修复与插件。",
+        "stop": "若上游可吸收，不开发新档案平台。"
+      }
+    },
+    "cfo": {
+      "长期痛点": {
+        "links": [
+          {
+            "evidenceId": "G7",
+            "role": "context",
+            "scope": "market"
+          },
+          {
+            "evidenceId": "C4",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "搜索趋势和 QuickBooks 评论未证明 fractional CFO 重复工作。",
+        "test": "5位目标 CFO 逐步观察月结与报表流程。",
+        "stop": "无明确重复步骤则停止。"
+      },
+      "付费证明": {
+        "links": [
+          {
+            "evidenceId": "T3",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "T5",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "G10",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "相邻收入及模板标价不代表 CFO 实付。",
+        "test": "2个目标 CFO 实际付费试点。",
+        "stop": "无付款或数据授权则停止。"
+      },
+      "低饱和度": {
+        "links": [
+          {
+            "evidenceId": "C4",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "G10",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "现成工具与模板供给存在；专业服务细分饱和度未知。",
+        "test": "对照实际采购、模板和软件组合。",
+        "stop": "现有工具足够则停止。"
+      },
+      "现有方案不足": {
+        "links": [
+          {
+            "evidenceId": "C4",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "G10",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "评论非特定 CFO 工作流不足；具体缺口未知。",
+        "test": "同一授权账单报表数据进行端到端对照。",
+        "stop": "无可审计差异或不可授权数据则停止。"
+      },
+      "AI 数量级改善": {
+        "links": [],
+        "missing": "没有同质量报表准备的实测数据。",
+        "test": "仅在用户授权数据上测人工、现用方案及原型。",
+        "stop": "无显著节省或准确性下降则停止。"
+      },
+      "低平台替代风险": {
+        "links": [
+          {
+            "evidenceId": "G10",
+            "role": "counter",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "C4",
+            "role": "context",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "原生报表、模板和通用 AI 替代性待实测。",
+        "test": "对照 QuickBooks/模板原生功能。",
+        "stop": "若通用组合即可满足流程，停止。"
+      }
+    },
+    "homewarranty": {
+      "长期痛点": {
+        "links": [
+          {
+            "evidenceId": "H1",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "H2",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R11",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R12",
+            "role": "support",
+            "scope": "target-workflow"
+          }
+        ],
+        "missing": "历史个案反复沟通但当前买家频率、验房师持续需求未知。",
+        "test": "5位业主、3位验房师复核匿名报修日志。",
+        "stop": "一次性痛点不足以支持重复商业模式。"
+      },
+      "付费证明": {
+        "links": [
+          {
+            "evidenceId": "H4",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          },
+          {
+            "evidenceId": "H3",
+            "role": "context",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "相邻标价和内购非已成交证据。",
+        "test": "2个目标买家实际付款，仅核验匿名凭证。",
+        "stop": "未付款不扩建。"
+      },
+      "低饱和度": {
+        "links": [
+          {
+            "evidenceId": "H3",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "H5",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "H4",
+            "role": "context",
+            "scope": "adjacent-workflow"
+          }
+        ],
+        "missing": "直接保修及 B2B punch list 供给已存在，成交覆盖未知。",
+        "test": "比较目标买家实际采用的保修、验房工具。",
+        "stop": "若现有产品已足够，停止。"
+      },
+      "现有方案不足": {
+        "links": [
+          {
+            "evidenceId": "H1",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "H2",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "R12",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "H3",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "H5",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "跨渠道证据时间线相对直接竞品缺口未实测。",
+        "test": "用户主动提供脱敏日志，同样样本做只读证据包。",
+        "stop": "现有工具同等可用，或需法律判断/自动送达，停止。"
+      },
+      "AI 数量级改善": {
+        "links": [],
+        "missing": "未验证同等质量的数量级整理改善。",
+        "test": "测匿名记录到可追溯时间线的人工耗时。",
+        "stop": "准确性/出处不足或无显著节省，停止。"
+      },
+      "低平台替代风险": {
+        "links": [
+          {
+            "evidenceId": "H3",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "H5",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "通用文档/邮件 AI 及垂直平台替代未知。",
+        "test": "对比手工文档、通用模型及现有保修功能。",
+        "stop": "若无需独立工作流，停止。"
+      }
+    },
+    "familyinbox": {
+      "长期痛点": {
+        "links": [
+          {
+            "evidenceId": "F1",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "F2",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "F3",
+            "role": "support",
+            "scope": "target-workflow"
+          }
+        ],
+        "missing": "多个自述仍需核实双语、多学校家庭长期频率、负担。",
+        "test": "5个家庭主动提供一周匿名非敏感通知并复测。",
+        "stop": "无持续核对负担则停止。"
+      },
+      "付费证明": {
+        "links": [
+          {
+            "evidenceId": "F5",
+            "role": "context",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "F6",
+            "role": "context",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "公开标价/免费计划非目标家庭实际支付。",
+        "test": "两户独立目标家庭实际付款，记录匿名交易。",
+        "stop": "未付款不开发完整应用。"
+      },
+      "低饱和度": {
+        "links": [
+          {
+            "evidenceId": "F4",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "F6",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "已存在邮箱到日历等竞争；细分实际采用率未知。",
+        "test": "对照 Cleanmail、Ohai、共享日历与人工流程。",
+        "stop": "若现成方案已足够，停止。"
+      },
+      "现有方案不足": {
+        "links": [
+          {
+            "evidenceId": "F1",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "F3",
+            "role": "support",
+            "scope": "target-workflow"
+          },
+          {
+            "evidenceId": "F4",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "F6",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "变化确认、双语和跨门户归并仍是未验证假设。",
+        "test": "同一脱敏通知测试变化/重复识别及家长确认。",
+        "stop": "若工具足够或不能节省至少一半核对耗时，停止。"
+      },
+      "AI 数量级改善": {
+        "links": [],
+        "missing": "没有同质量、可追溯的10倍改善实测。",
+        "test": "对比原生日历与手动导入的核对时间和准确率。",
+        "stop": "低于50%节省停止；达到50%仍不自动通过10倍门槛。"
+      },
+      "低平台替代风险": {
+        "links": [
+          {
+            "evidenceId": "F4",
+            "role": "counter",
+            "scope": "alternative"
+          },
+          {
+            "evidenceId": "F6",
+            "role": "counter",
+            "scope": "alternative"
+          }
+        ],
+        "missing": "邮箱/日历与通用 AI 原生替代风险未排除。",
+        "test": "对照原生及竞品，禁止读取儿童私密数据或擅写日历。",
+        "stop": "通用免费组合足够则不开发。"
+      }
+    }
+  }
+}

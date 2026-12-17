@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "mode": "public-research-snapshot/manual-curated",
   "audits": [
     {
@@ -1414,6 +1414,42 @@
       "url": "https://www.getohai.com/pricing",
       "value": null,
       "unit": null
+    },
+    {
+      "id": "G14",
+      "source": "github",
+      "kind": "counter",
+      "subject": "Microsoft Playwright MCP",
+      "period": "2026-12-17 检索",
+      "observed": "2026-12-17",
+      "summary": "官方注册表已支持页面可访问性快照、截图、console 消息、网络请求详情；直接覆盖部分 agent UI 缺陷证据采集。未验证非技术用户可用性、复现质量或付费。",
+      "value": null,
+      "unit": null,
+      "url": "https://github.com/mcp/microsoft/playwright-mcp"
+    },
+    {
+      "id": "R13",
+      "source": "github",
+      "kind": "pain",
+      "subject": "Paperless-ngx 多词搜索漏检",
+      "period": "2026-02-21",
+      "observed": "2026-12-17",
+      "summary": "公开支持讨论报告普通标题/内容搜索漏掉含两个查询词的文档，扩展搜索可找到。另一条回复描述同类现象；同一讨论非独立样本，历史版本，非当下普遍故障或付费。",
+      "value": null,
+      "unit": null,
+      "url": "https://github.com/paperless-ngx/paperless-ngx/discussions/12134"
+    },
+    {
+      "id": "G15",
+      "source": "github",
+      "kind": "counter",
+      "subject": "Paperless-ngx 多词搜索修复",
+      "period": "2026-08-03",
+      "observed": "2026-12-17",
+      "summary": "相关 PR 已合并到开发分支，修改非相邻多词查询并增加回归测试；指向具体历史问题的上游修复，未核实当前安装版本或其他漏检原因。",
+      "value": null,
+      "unit": null,
+      "url": "https://github.com/paperless-ngx/paperless-ngx/pull/13504"
     }
   ]
 }

@@ -1,5 +1,5 @@
 export interface Evidence {id:string;source:string;kind:string;subject:string;summary:string;period:string;value:number|null;unit:string|null;url:string}
-export interface Candidate {id:string;title:string;buyer:string;pain:string;wedge:string;assessment:string;action:string;stop:string;verdict:string;priority:number;gates:Record<string,string>;sourceFamilies:string[];evidence:Evidence[];support:string[];counter:string[];liveContextIds:string[]}
+export interface Candidate {gateReview?:GateReview;id:string;title:string;buyer:string;pain:string;wedge:string;assessment:string;action:string;stop:string;verdict:string;priority:number;gates:Record<string,string>;sourceFamilies:string[];evidence:Evidence[];support:string[];counter:string[];liveContextIds:string[]}
 export interface Observation {source:string;key:string;title:string;metric:string;value:number;unit:string;period:string;scope:string;url:string;delta:number|null;comparison:string}
 export interface Lead {publishedAt?:string|null;inCurrentSample?:boolean;id:string;title:string;source:string;url:string;firstSeen:string;lastSeen:string;signals:string[];score:number;verdict:string;evidenceConfidence:string;hypothesis:string;next:string;stop:string;opportunityScore:null;scoreDimensions:Record<string,null>}
 export interface Domain {id:string;name:string;site:string;query:string;manual:string;status:string;count:number|null;period:string|null;url:string|null;limitation:string}
@@ -26,3 +26,6 @@ export interface CommercialObservation {asOf:string;source:string;processor:stri
 export interface CommercialComparison {days:number;metric:'mrrUSD'|'revenue30dUSD';previousDate:string;currentDate:string;previousValue:number|null;currentValue:number|null;delta:number|null;growthPct:number|null;reason:string}
 export interface CommercialHistoryGroup {observations:CommercialObservation[];comparisons:CommercialComparison[];distinctDates:number;conflictDates:string[];arrUSD:null;retention:null}
 export interface CommercialHistory {schemaVersion:number;asOf:string;policy:string;byProduct:Record<string,CommercialHistoryGroup>}
+export interface GateLink {evidenceId:string;role:'support'|'counter'|'context';scope:'target-workflow'|'adjacent-workflow'|'market'|'alternative';sourceFamily:string}
+export interface GateAssessment {gate:string;state:'PARTIAL'|'COUNTER'|'MIXED'|'UNKNOWN';result:'UNKNOWN';links:GateLink[];missing:string;test:string;stop:string}
+export interface GateReview {reviewedAt:string;policy:string;gates:GateAssessment[];counts:Record<string,number>;passed:number;required:number;opportunityScore:number|null;scoreDimensions:Record<string,number|null>;scoreWeights:Record<string,number>;scoreReason:string}

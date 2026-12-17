@@ -24,6 +24,44 @@ def fixture(u):
     if "modelcontextprotocol.io" in u: return {"servers":[{"server":{"name":"org.test/invoice","version":"1"}}]}
     raise AssertionError(u)
 class CollectorTests(unittest.TestCase):
+    def test_gate_audit_all_candidates_and_reference_roles(self):
+        from analyze import build
+        from discover import WEIGHTS
+        a=build(collect(fixture,clock=CLOCK))
+        self.assertEqual(len(a['candidates']),8)
+        for c in a['candidates']:
+            g=c['gateReview']
+            self.assertEqual((g['passed'],g['required']),(0,6))
+            self.assertEqual(g['scoreWeights'],WEIGHTS)
+            self.assertIsNone(g['opportunityScore'])
+            self.assertTrue(all(v is None for v in g['scoreDimensions'].values()))
+            self.assertTrue(all(r['result']=='UNKNOWN' and r['test'] and r['stop'] and r['missing'] for r in g['gates']))
+            pay=next(r for r in g['gates'] if r['gate']=='付费证明')
+            self.assertTrue(all(l['role']=='context' for l in pay['links']))
+        archive=next(c for c in a['candidates'] if c['id']=='archive')
+        gap=next(r for r in archive['gateReview']['gates'] if r['gate']=='现有方案不足')
+        self.assertEqual(gap['state'],'MIXED')
+        self.assertTrue({'R13','G15'}<={l['evidenceId'] for l in gap['links']})
+        self.assertEqual(a['counts']['go'],0)
+
+    def test_gate_audit_input_rejects_false_support_and_unrelated_refs(self):
+        import copy,json
+        from gate_review import build,ROOT
+        candidates=json.loads((ROOT/'research/candidates.json').read_text())
+        research=json.loads((ROOT/'research/round.json').read_text())
+        ev={e['id']:e for e in research['evidence']}
+        base=json.loads((ROOT/'research/gate-review.json').read_text())
+        def reject(edit):
+            d=copy.deepcopy(base);edit(d['candidates']['construction'])
+            with self.assertRaises(ValueError):build(candidates,ev,research['audits'],doc=d)
+        reject(lambda c:c.pop('低平台替代风险'))
+        reject(lambda c:c['付费证明']['links'][0].update(role='support'))
+        reject(lambda c:c['低饱和度']['links'][0].update(evidenceId='F1'))
+        reject(lambda c:c['长期痛点']['links'].append(c['长期痛点']['links'][0]))
+        reject(lambda c:c['长期痛点'].update(stop=''))
+        reject(lambda c:c['长期痛点']['links'][0].update(role='support'))
+        reject(lambda c:c['AI 数量级改善'].update(result='PASS'))
+
     def test_source_health_registry_and_permissions(self):
         from source_health import build,SCOPES
         from analyze import build as analyze
@@ -231,7 +269,7 @@ class AnalysisTests(unittest.TestCase):
         from analyze import build
         d=collect(fixture,clock=CLOCK);a=build(d)
         self.assertEqual(a["counts"]["registered"],49)
-        self.assertEqual(a["counts"]["evidenceDisposition"],56)
+        self.assertEqual(a["counts"]["evidenceDisposition"],59)
         self.assertEqual(a["counts"]["review"]+a["counts"]["context"],len(d["observations"]))
         self.assertEqual(a["counts"]["go"],0)
         self.assertEqual(len(a["candidates"]),8)
