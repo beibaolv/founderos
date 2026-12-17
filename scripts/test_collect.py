@@ -24,6 +24,55 @@ def fixture(u):
     if "modelcontextprotocol.io" in u: return {"servers":[{"server":{"name":"org.test/invoice","version":"1"}}]}
     raise AssertionError(u)
 class CollectorTests(unittest.TestCase):
+    def test_source_health_registry_and_permissions(self):
+        from source_health import build,SCOPES
+        from analyze import build as analyze
+        current=collect(fixture,clock=CLOCK)
+        current['intelligence']=analyze(current)
+        health=build(current)
+        rows={r['id']:r for r in health['rows']}
+        self.assertEqual(len(rows),49)
+        self.assertEqual(set(SCOPES),set(ADAPTERS))
+        self.assertEqual(health['counts'],{'existing-adapter':9,'manual-only':15,'permission-required':9,'unverified':16})
+        self.assertEqual(rows['hn']['family'],rows['hnshow']['family'])
+        self.assertEqual(rows['github']['family'],rows['starhistory']['family'])
+        for src in ('reddit','producthunt','trustmrr','trends'):
+            self.assertEqual(rows[src]['access'],'permission-required')
+            for field in ('currentCount','lastAttemptAt','lastSuccessfulAt','lastFailureAt','consecutiveFailures'):
+                self.assertIsNone(rows[src][field])
+        self.assertEqual(sum(r['currentCount'] or 0 for r in rows.values()), len(current['observations']))
+
+    def test_source_health_partial_failure_and_recovery(self):
+        import copy
+        from source_health import build
+        from analyze import build as analyze
+        first=collect(fixture,clock=CLOCK)
+        def bad(u):
+            from urllib.error import HTTPError
+            if 'apple.com' in u: raise HTTPError(u,403,'blocked',None,None)
+            return fixture(u)
+        second=collect(bad,clock=CLOCK+timedelta(days=1))
+        second['intelligence']=analyze(second)
+        row=next(r for r in build(second,[first,first])['rows'] if r['id']=='appstore')
+        self.assertEqual(row['autoStatus'],'failed')
+        self.assertIsNone(row['currentCount'])
+        self.assertEqual(row['lastSuccessfulCount'],20)
+        self.assertEqual(row['lastSuccessfulAt'],first['asOf'])
+        self.assertEqual(row['lastAttemptAt'],second['asOf'])
+        self.assertEqual(row['lastFailureAt'],second['asOf'])
+        self.assertEqual(row['consecutiveFailures'],1)
+        self.assertIn('do not bypass',row['remediation'])
+        third=collect(fixture,clock=CLOCK+timedelta(days=2))
+        third['intelligence']=analyze(third)
+        row=next(r for r in build(third,[first,second,second])['rows'] if r['id']=='appstore')
+        self.assertEqual(row['currentCount'],20)
+        self.assertEqual(row['consecutiveFailures'],0)
+        self.assertEqual(row['lastFailureAt'],second['asOf'])
+        invalid=copy.deepcopy(third); invalid['audits'][0]['count']+=1
+        with self.assertRaises(ValueError):build(invalid)
+        invalid=copy.deepcopy(third);invalid['audits'].append(invalid['audits'][0])
+        with self.assertRaises(ValueError):build(invalid)
+
     def test_product_watch_provenance(self):
         import json, copy
         from product_watch import validate, ROOT

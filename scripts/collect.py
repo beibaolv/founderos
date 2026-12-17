@@ -3,6 +3,7 @@
 import json, os, sys, time, urllib.request, urllib.parse, urllib.error
 from analyze import build as analyze
 from product_watch import build as product_watch
+from source_health import build as source_health
 from discover import build as discover, ROOT
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -237,6 +238,7 @@ def main():
         return 2
     history=[json.loads(p.read_text()) for p in sorted((dest/"history").glob("*.json")) if p.is_file()]
     data["intelligence"]=analyze(data,history)
+    data["sourceHealth"]=source_health(data,history)
     data["discovery"]=discover(data,history)
     data["productWatch"]=product_watch(history)
     stamp=datetime.fromisoformat(data["asOf"]).strftime("%Y%m%dT%H%M%SZ")

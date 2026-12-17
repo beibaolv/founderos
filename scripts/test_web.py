@@ -14,6 +14,8 @@ class Quiet(SimpleHTTPRequestHandler):
             from product_watch import build
             data=json.loads((ROOT/'live/latest.json').read_text())
             data['productWatch']=build()
+            from source_health import build as health_build
+            data['sourceHealth']=health_build(data,[json.loads(f.read_text()) for f in sorted((ROOT/'live/history').glob('*.json'))])
             from semantic_review import build as semantic_build
             data['discovery']['semanticReview']=semantic_build(data)
             body=json.dumps(data,ensure_ascii=False).encode()
@@ -107,6 +109,22 @@ with sync_playwright() as p:
     assert page.get_by_role('heading',name='新产品发布 · Show HN').is_visible()
     page.get_by_role('button',name='数据与研究底库',exact=False).first.click()
     assert page.get_by_role('link',name='完整 V2.2 历史报告 ↗').is_visible()
+    matrix=page.get_by_role('region',name='数据源健康矩阵')
+    if latest:
+        assert matrix.locator('.source-health-row').count()==49
+        matrix.get_by_label('源访问权限').select_option('permission-required')
+        assert matrix.locator('.source-health-row').count()==9
+        row=matrix.locator('.source-health-row').filter(has=matrix.get_by_role('link',name='Reddit',exact=False)).first
+        assert '未接通 · 未知' in row.inner_text()
+        assert row.get_by_role('link',name='来源规则/文档 ↗').get_attribute('href')=='https://redditinc.com/policies/developer-terms'
+        matrix.get_by_label('源访问权限').select_option('all')
+        matrix.get_by_label('源采集状态').select_option('ok')
+        assert matrix.locator('.source-health-row').count()==9
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.set_viewport_size({'width':1440,'height':900})
+    else:
+        assert matrix.get_by_text('此历史快照没有源健康矩阵',exact=False).is_visible()
     page.get_by_role('button',name='机会雷达',exact=False).first.click()
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
