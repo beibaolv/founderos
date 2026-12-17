@@ -58,7 +58,7 @@ with sync_playwright() as p:
         card=section.locator('article').filter(has=page.get_by_role('heading',name='Stowria · home'))
         assert card.is_visible()
         card.get_by_text('供需证据链 · 9 条 · 6 个来源族').click()
-        assert card.get_by_text('相邻产品付款自述',exact=False).is_visible()
+        assert card.get_by_text('相邻产品付款自述 · 相邻产品 · apple ·',exact=False).is_visible()
         assert card.get_by_text('目标客户实付：未知',exact=False).is_visible()
     page.get_by_role('button',name='增长赢家',exact=False).first.click()
     assert page.get_by_role('heading',name='新产品商业观察').is_visible()
@@ -70,7 +70,7 @@ with sync_playwright() as p:
         assert page.locator('.productwatch').count()==1
         assert page.get_by_role('link',name='补充直接竞品反证 ↗').get_attribute('href')=='https://getremio.com/'
         page.get_by_text('供需证据链 · 9 条 · 6 个来源族').click()
-        assert page.get_by_text('相邻产品付款自述',exact=False).is_visible()
+        assert page.get_by_text('相邻产品付款自述 · 相邻产品 · apple ·',exact=False).is_visible()
         assert page.locator('.productwatch').get_by_text('暂缓',exact=True).is_visible()
         page.get_by_label('搜索当前视图').fill('Itemtopia')
         assert page.locator('.productwatch').count()==1
