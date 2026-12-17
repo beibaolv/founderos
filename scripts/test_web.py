@@ -114,7 +114,7 @@ with sync_playwright() as p:
         assert matrix.locator('.source-health-row').count()==49
         matrix.get_by_label('源访问权限').select_option('permission-required')
         assert matrix.locator('.source-health-row').count()==9
-        row=matrix.locator('.source-health-row').filter(has=matrix.get_by_role('link',name='Reddit',exact=False)).first
+        row=matrix.locator('.source-health-row').filter(has=page.get_by_role('link',name='Reddit',exact=True)).first
         assert '未接通 · 未知' in row.inner_text()
         assert row.get_by_role('link',name='来源规则/文档 ↗').get_attribute('href')=='https://redditinc.com/policies/developer-terms'
         matrix.get_by_label('源访问权限').select_option('all')
