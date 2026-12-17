@@ -13,7 +13,7 @@ class Quiet(SimpleHTTPRequestHandler):
         if os.getenv('FOUNDEROS_TEST_LATEST')=='1' and self.path=='/live/latest.json':
             from product_watch import build
             data=json.loads((ROOT/'live/latest.json').read_text())
-            data['productWatch']=build()
+            data['productWatch']=build([json.loads(f.read_text()) for f in sorted((ROOT/'live/history').glob('*.json'))],as_of=data['asOf'][:10])
             from source_health import build as health_build
             data['sourceHealth']=health_build(data,[json.loads(f.read_text()) for f in sorted((ROOT/'live/history').glob('*.json'))])
             from semantic_review import build as semantic_build
@@ -61,7 +61,7 @@ with sync_playwright() as p:
         section=page.get_by_role('region',name='跨来源场景映射')
         card=section.locator('article').filter(has=page.get_by_role('heading',name='Stowria · home'))
         assert card.is_visible()
-        card.get_by_text('供需证据链 · 9 条 · 6 个来源族').click()
+        card.get_by_text('供需证据链 · 10 条 · 6 个来源族').click()
         assert card.get_by_text('相邻产品付款自述 · 相邻产品 · apple ·',exact=False).is_visible()
         assert card.get_by_text('目标客户实付：未知',exact=False).is_visible()
     page.get_by_role('button',name='增长赢家',exact=False).first.click()
@@ -72,8 +72,13 @@ with sync_playwright() as p:
         assert page.get_by_text('30日可比增长：未知',exact=False).count()==3
         page.get_by_label('搜索当前视图').fill('Stowria')
         assert page.locator('.productwatch').count()==1
+        page.get_by_text('日期与增长核验 · 2 个来源日期').click()
+        history=page.locator('.commercial-history')
+        assert history.get_by_role('link',name='2026-12-15 ↗').is_visible()
+        assert history.get_by_role('link',name='2026-12-17 ↗').is_visible()
+        assert history.get_by_text('缺精确日期观测').count()==6
         assert page.get_by_role('link',name='补充直接竞品反证 ↗').get_attribute('href')=='https://getremio.com/'
-        page.get_by_text('供需证据链 · 9 条 · 6 个来源族').click()
+        page.get_by_text('供需证据链 · 10 条 · 6 个来源族').click()
         assert page.get_by_text('相邻产品付款自述 · 相邻产品 · apple ·',exact=False).is_visible()
         assert page.locator('.productwatch').get_by_text('暂缓',exact=True).is_visible()
         page.get_by_label('搜索当前视图').fill('Itemtopia')

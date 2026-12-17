@@ -97,20 +97,70 @@ class CollectorTests(unittest.TestCase):
         prior['products'][1]['payment']['asOf']='2026-11-15'
         self.assertEqual(build([{'productWatch':prior}])['distinctPaymentDates']['stowria'],2)
 
+    def test_commercial_history_exact_windows_and_missing(self):
+        from commercial_history import build
+        from product_watch import build as watch
+        import copy
+        data=watch()
+        product=data['products'][1]
+        # Synthetic fixtures only: current/previous separated by 30 days, disjoint windows.
+        product['payment'].update(mrrUSD=8,revenue30dUSD=60,revenueWindow={'start':'2026-11-18','end':'2026-12-17','basis':'explicitly-reported'})
+        prior=copy.deepcopy(data)
+        prior['products'][1]['payment'].update(asOf='2026-11-17',mrrUSD=4,revenue30dUSD=40,revenueWindow={'start':'2026-10-19','end':'2026-11-17','basis':'explicitly-reported'})
+        def rows(history,cutoff='2026-12-17'):
+            return build(data,history,cutoff)['byProduct']['stowria']
+        r=rows([{'productWatch':prior},{'productWatch':prior}])
+        self.assertEqual(r['distinctDates'],2)
+        c={(x['metric'],x['days']):x for x in r['comparisons']}
+        self.assertEqual(c['mrrUSD',30]['growthPct'],100)
+        self.assertEqual(c['revenue30dUSD',30]['growthPct'],50)
+        self.assertIsNone(c['mrrUSD',7]['growthPct'])
+        self.assertIsNone(r['arrUSD'])
+        self.assertTrue(all(x['growthPct'] is None for x in rows([{'productWatch':prior}],'2026-12-25')['comparisons']))
+        overlap=copy.deepcopy(prior)
+        overlap['products'][1]['payment'].update(asOf='2026-12-10',revenueWindow={'start':'2026-11-11','end':'2026-12-10','basis':'explicitly-reported'})
+        c={(x['metric'],x['days']):x for x in rows([{'productWatch':overlap}])['comparisons']}
+        self.assertEqual(c['revenue30dUSD',7]['reason'],'overlapping-windows')
+        self.assertIsNone(c['revenue30dUSD',7]['growthPct'])
+        prior['products'][1]['payment'].update(mrrUSD=0,revenueWindow=None)
+        c={(x['metric'],x['days']):x for x in rows([{'productWatch':prior}])['comparisons']}
+        self.assertEqual(c['mrrUSD',30]['reason'],'zero-base')
+        self.assertIsNone(c['mrrUSD',30]['growthPct'])
+        self.assertEqual(c['revenue30dUSD',30]['reason'],'unknown-window')
+
+    def test_commercial_history_conflict_identity_and_validation(self):
+        from commercial_history import build
+        from product_watch import build as watch
+        import copy
+        data=watch();different=copy.deepcopy(data);different['products'][1]['payment']['processor']='Stripe'
+        different['products'][1]['payment']['asOf']='2026-11-17'
+        conflict=copy.deepcopy(data);conflict['products'][1]['payment']['mrrUSD']=999
+        h=build(data,[{'productWatch':different},{'productWatch':conflict}],'2026-12-17')['byProduct']['stowria']
+        self.assertEqual(h['distinctDates'],1)
+        self.assertEqual(h['conflictDates'],['2026-12-17'])
+        self.assertIsNone(h['observations'][0]['mrrUSD'])
+        self.assertTrue(all(x['growthPct'] is None for x in h['comparisons']))
+        invalid=copy.deepcopy(data);invalid['products'][1]['payment']['asOf']='2026-12-18'
+        with self.assertRaises(ValueError):build(invalid,[],'2026-12-17')
+        invalid=copy.deepcopy(data);invalid['products'][1]['payment']['mrrUSD']=True
+        with self.assertRaises(ValueError):build(invalid,[],'2026-12-17')
+        invalid=copy.deepcopy(data);invalid['products'][1]['payment'].update(revenue30dUSD=10,revenueWindow={'start':'2026-12-01','end':'2026-12-17','basis':'explicitly-reported'})
+        with self.assertRaises(ValueError):build(invalid,[],'2026-12-17')
+
     def test_cross_source_product_evidence(self):
         from product_watch import build
         d=build()['evidenceMap']['byProduct']
         s=d['stowria']
         self.assertEqual(s['reviewState'],'HOLD')
         self.assertEqual(s['demandFamilies'],['google-play','reddit'])
-        self.assertEqual(len(s['rows']),9)
+        self.assertEqual(len(s['rows']),10)
         self.assertEqual(len(s['sourceFamilies']),6)
         self.assertEqual(s['targetPayment'],'UNKNOWN')
         self.assertEqual(s['growth'],'UNKNOWN')
         self.assertEqual(s['ongoingFrequency'],'UNKNOWN')
         apple=[r for r in s['rows'] if r['sourceFamily']=='apple']
         self.assertEqual({r['role'] for r in apple},{'payment-self-report','counter'})
-        self.assertEqual(len([r for r in s['rows'] if r['sourceFamily']=='google-play']),3)
+        self.assertEqual(len([r for r in s['rows'] if r['sourceFamily']=='google-play']),4)
 
     def test_cross_source_rejects_ambiguous_and_misclassified_links(self):
         import json,copy,tempfile

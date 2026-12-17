@@ -49,6 +49,30 @@
       "scope": "direct-alternative",
       "summary": "官方商店说明已支持照片、可搜索箱内物品、扫码查看、多设备共享、离线和移动物品。",
       "limitation": "厂商功能自述，未实测；与同页用户评论共享 Apple 来源族。"
+    },
+    {
+      "id": "home-stow-free-alternative",
+      "productId": "stowria",
+      "domain": "home",
+      "subject": "Stow: Home Inventory",
+      "url": "https://play.google.com/store/apps/details?id=dev.tejada.stow",
+      "period": "reviewed 2026-12-17",
+      "role": "counter",
+      "scope": "direct-alternative",
+      "summary": "官方商店早期体验版称免费、无广告和应用内购买，已支持位置/容器搜索、离线和导出。",
+      "limitation": "厂商自述，未实测，免费不代表收入；与其他 Google Play 证据属同源族。"
+    },
+    {
+      "id": "work-desktop-video-compress",
+      "productId": "snappd",
+      "domain": "work",
+      "subject": "Desktop Video Compress",
+      "url": "https://github.com/matthewpick/desktop-video-compress",
+      "period": "reviewed 2026-12-17",
+      "role": "counter",
+      "scope": "direct-alternative",
+      "summary": "项目说明称 macOS 可监控指定目录并自动对录屏以硬件编码缩小文件，提供撤销。",
+      "limitation": "项目功能声明未实测，面向相邻压缩任务；不证明付费、实际使用或性能。"
     }
   ]
 }

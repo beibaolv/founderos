@@ -29,17 +29,11 @@ def validate(data):
 if __name__=='__main__':
     print('PASS: '+str(validate(json.loads((ROOT/'research/product-watch.json').read_text())))+' reviewed product records')
 
-def build(history=(), root=ROOT):
+def build(history=(), root=ROOT, as_of=None):
     """Expose reviewed products and distinct evidence dates; a collector run is not a new payment observation."""
     data=json.loads((root/'research/product-watch.json').read_text())
     validate(data)
-    # The immutable collector history retains complete prior public snapshots. Deduplicate
-    # repeated references to the same date; conflicting revisions are never averaged.
-    by_product={}
-    for snapshot in [*(s.get('productWatch',{}) for s in history),data]:
-        for p in snapshot.get('products',[]):
-            m=p['payment']
-            key=(m['source'],m['processor'],m['asOf'])
-            by_product.setdefault(p['id'],set()).add(key)
     from product_evidence import build as evidence_map
-    return {**data,'evidenceMap':evidence_map(data['products'],root),'distinctPaymentDates':{p['id']:sum(1 for source,processor,_ in by_product[p['id']] if (source,processor)==(p['payment']['source'],p['payment']['processor'])) for p in data['products']}}
+    from commercial_history import build as history_build
+    trends=history_build(data,history,as_of or data['reviewedAt'])
+    return {**data,'evidenceMap':evidence_map(data['products'],root),'commercialHistory':trends,'distinctPaymentDates':{pid:r['distinctDates'] for pid,r in trends['byProduct'].items()}}

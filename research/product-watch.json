@@ -56,14 +56,14 @@
       "payment": {
         "source": "https://trustmrr.com/startup/stowria",
         "processor": "RevenueCat",
-        "asOf": "2026-12-15",
+        "asOf": "2026-12-17",
         "status": "reported-connected",
         "lifetimeRevenueUSD": 35,
         "mrrUSD": 4,
         "activeSubscriptions": 2,
         "revenue30dUSD": null,
         "growthPct": null,
-        "dateNote": "平台页面 Last updated 显示 Dec 15；页面检索日不是收入观测日，时区未知。"
+        "dateNote": "12月17日人工核查同一 RevenueCat 报告：页面更新日 Dec 17（时区未知），累计收入、MRR、活跃订阅与12月15日相同。近30日标题数据的窗口未明确，不录为可比收入。"
       },
       "pricing": "Google Play 列出5次免费 AI 扫描及付费无限扫描；价格未知。",
       "demand": {

@@ -240,7 +240,7 @@ def main():
     data["intelligence"]=analyze(data,history)
     data["sourceHealth"]=source_health(data,history)
     data["discovery"]=discover(data,history)
-    data["productWatch"]=product_watch(history)
+    data["productWatch"]=product_watch(history,as_of=data["asOf"][:10])
     stamp=datetime.fromisoformat(data["asOf"]).strftime("%Y%m%dT%H%M%SZ")
     serialized=json.dumps(data,ensure_ascii=False,indent=2)+"\n"
     hist=dest/"history";hist.mkdir(exist_ok=True)

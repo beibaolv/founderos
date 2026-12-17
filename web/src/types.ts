@@ -10,7 +10,7 @@ export interface Snapshot {sourceHealth?:SourceHealth;productWatch?:ProductWatch
 
 export interface ProductReference {url:string;summary:string}
 export interface ProductWatchItem {id:string;name:string;domain:string;website:string;productReference:string;productReferenceType:string;foundedMonth:string;teamSizeReported:number|null;description:string;audience:string;pricing:string;launchDate:string|null;retention:null;payment:{source:string;processor:string;asOf:string;status:'expired'|'reported-connected';lifetimeRevenueUSD:number|null;mrrUSD:number|null;activeSubscriptions:number|null;revenue30dUSD:number|null;growthPct:null;dateNote?:string};demand:ProductReference;counter:ProductReference;additionalCounter?:ProductReference;verdict:'RESEARCH'|'HOLD'|'WATCH_STALE';decision:string;next:string}
-export interface ProductWatch {evidenceMap?:ProductEvidenceMap;reviewedAt:string;policy:string;products:ProductWatchItem[];distinctPaymentDates:Record<string,number>}
+export interface ProductWatch {commercialHistory?:CommercialHistory;evidenceMap?:ProductEvidenceMap;reviewedAt:string;policy:string;products:ProductWatchItem[];distinctPaymentDates:Record<string,number>}
 
 export interface ProductEvidenceRow {id:string;productId:string;domain:string;subject:string;url:string;period:string;role:'demand'|'payment-self-report'|'payment-platform'|'counter'|'supply';scope:string;summary:string;limitation:string;sourceFamily:string}
 export interface ProductEvidenceGroup {rows:ProductEvidenceRow[];sourceFamilies:string[];demandFamilies:string[];targetPayment:'UNKNOWN';growth:'UNKNOWN';ongoingFrequency:'UNKNOWN';reviewState:string;next:string}
@@ -21,3 +21,8 @@ export interface SemanticReview {schemaVersion:number;policy:string;domains:{id:
 
 export interface SourceHealthRow {id:string;name:string;family:string;access:'existing-adapter'|'permission-required'|'manual-only'|'unverified';accessNote:string;policyUrl:string;url:string;manualStatus:string;manualObserved:string|null;evidenceCount:number;autoStatus:'ok'|'failed'|'not-collected'|'not-connected';currentCount:number|null;lastAttemptAt:string|null;lastSuccessfulAt:string|null;lastSuccessfulCount:number|null;lastFailureAt:string|null;consecutiveFailures:number|null;metrics:string[];scope:string;retention:string;limitation:string;remediation:string;error:string|null}
 export interface SourceHealth {schemaVersion:number;asOf:string;policyReviewed:string;policy:string;actionsUrl:string;rows:SourceHealthRow[];counts:Record<string,number>;statusCounts:Record<string,number>}
+
+export interface CommercialObservation {asOf:string;source:string;processor:string;status:'expired'|'reported-connected'|'conflict';lifetimeRevenueUSD:number|null;mrrUSD:number|null;activeSubscriptions:number|null;revenue30dUSD:number|null;revenueWindow:{start:string;end:string;basis:string}|null}
+export interface CommercialComparison {days:number;metric:'mrrUSD'|'revenue30dUSD';previousDate:string;currentDate:string;previousValue:number|null;currentValue:number|null;delta:number|null;growthPct:number|null;reason:string}
+export interface CommercialHistoryGroup {observations:CommercialObservation[];comparisons:CommercialComparison[];distinctDates:number;conflictDates:string[];arrUSD:null;retention:null}
+export interface CommercialHistory {schemaVersion:number;asOf:string;policy:string;byProduct:Record<string,CommercialHistoryGroup>}
