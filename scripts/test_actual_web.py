@@ -31,7 +31,7 @@ try:
         page.unroute('**/live/latest.json')
         page.get_by_role('button',name='↻ 刷新数据').click()
         page.get_by_role('heading',name='值得优先验证的方向').wait_for()
-        assert page.get_by_text('站点快照',exact=False).is_visible()
+        assert page.locator('header').get_by_text('站点快照',exact=False).is_visible()
         assert page.locator('.opp').count()==len(data['intelligence']['candidates'])
         assert page.get_by_role('link',name='打开完整历史报告').count()==0
         for label,heading in [('市场需求','供需证据映射'),('增长赢家','新产品商业观察'),

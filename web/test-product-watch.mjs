@@ -52,3 +52,31 @@ try {
  console.log('PASS: research queue sorting, focus, HOLD/pause, stale and legacy, local lifecycle separation');
  console.log('PASS: React SSR cards, unknown/stale, independent competitor, filter and fallback');
 }finally{await server.close();}
+const guardServer=await createServer({server:{middlewareMode:true},appType:'custom'});
+try {
+ const fs=await import('node:fs/promises');
+ const latest=JSON.parse(await fs.readFile('../live/latest.json','utf8'));
+ const baseline=JSON.parse(await fs.readFile('../live/v23-baseline.json','utf8'));
+ const {validSnapshot}=await guardServer.ssrLoadModule('/src/snapshotGuard.ts');
+ const {loadSnapshot}=await guardServer.ssrLoadModule('/src/data.ts');
+ assert.ok(validSnapshot(latest),'actual latest must be accepted');
+ assert.ok(validSnapshot(baseline),'actual legacy fallback must be accepted');
+ const badChanges=[
+  d=>delete d.audits,d=>delete d.intelligence.githubTrends,d=>delete d.discovery.registry,
+  d=>d.intelligence.candidates[0].gateReview={gates:[]},
+  d=>d.sourceHealth={rows:null},d=>d.productWatch={products:[]},
+  d=>d.discovery.semanticReview={rows:null},d=>d.intelligence.candidates[0].evidence[0].url='javascript:alert(1)',
+  d=>d.asOf='invalid',d=>d.discovery.leads=[null]
+ ];
+ for(const mutate of badChanges){const d=structuredClone(latest);mutate(d);assert.equal(validSnapshot(d),false);}
+ const realFetch=globalThis.fetch;
+ try{
+  let called=[];
+  globalThis.fetch=async path=>{called.push(path);return {ok:true,json:async()=>called.length===1?{asOf:latest.asOf}:baseline}};
+  assert.equal((await loadSnapshot()).origin,'站点快照');assert.equal(called.length,2);
+  called=[];globalThis.fetch=async path=>{called.push(path);if(called.length<3)throw Error('offline');return {ok:true,json:async()=>baseline}};
+  assert.equal((await loadSnapshot()).origin,'发布基线（非新采集）');assert.equal(called.length,3);
+  globalThis.fetch=async()=>{throw Error('offline')};await assert.rejects(loadSnapshot);
+ }finally{globalThis.fetch=realFetch}
+ console.log('PASS: actual latest + legacy validation, 10 malformed/unsafe snapshots, valid fallback, offline fallback, total failure');
+}finally{await guardServer.close()}

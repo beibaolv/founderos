@@ -1,0 +1,33 @@
+import type {Snapshot} from './types';
+type Row=Record<string,unknown>;
+const record=(x:unknown):x is Row=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const str=(x:unknown):x is string=>typeof x==='string';
+const num=(x:unknown)=>typeof x==='number'&&Number.isFinite(x);
+const arr=(x:unknown,p:(v:unknown)=>boolean):boolean=>Array.isArray(x)&&x.every(p);
+const texts=(x:unknown)=>arr(x,str);
+const fields=(x:unknown,ks:string[])=>record(x)&&ks.every(k=>str(x[k]));
+const rows=(x:unknown,ks:string[])=>arr(x,v=>fields(v,ks));
+const https=(x:unknown)=>{try{return str(x)&&new URL(x).protocol==='https:'}catch{return false}};
+const date=(x:unknown)=>str(x)&&Number.isFinite(Date.parse(x));
+const optional=(x:unknown,p:(v:unknown)=>boolean)=>x===undefined||p(x);
+const metricMap=(v:unknown)=>record(v)&&Object.values(v).every(x=>x===null||num(x));
+const evidence=(v:unknown)=>record(v)&&fields(v,['id','source','kind','subject','summary','period'])&&https(v.url)&&(v.value===null||num(v.value));
+const gateReview=(v:unknown)=>record(v)&&date(v.reviewedAt)&&num(v.passed)&&num(v.required)&&metricMap(v.scoreWeights)&&metricMap(v.scoreDimensions)&&arr(v.gates,g=>record(g)&&fields(g,['gate','state','result','missing','test','stop'])&&rows(g.links,['evidenceId','role','scope','sourceFamily']));
+const candidate=(v:unknown)=>record(v)&&fields(v,['id','title','buyer','pain','wedge','assessment','action','stop','verdict'])&&['VALIDATE','RESEARCH','HOLD'].includes(v.verdict as string)&&num(v.priority)&&record(v.gates)&&arr(v.evidence,evidence)&&texts(v.support)&&texts(v.counter)&&texts(v.sourceFamilies)&&texts(v.liveContextIds)&&optional(v.gateReview,gateReview);
+const lead=(v:unknown)=>record(v)&&fields(v,['id','title','source','firstSeen','lastSeen','evidenceConfidence','hypothesis','next','stop','verdict'])&&https(v.url)&&texts(v.signals)&&num(v.score);
+const trend=(v:unknown)=>record(v)&&fields(v,['id','title','period'])&&https(v.url)&&num(v.total)&&metricMap(v.deltas);
+const ref=(v:unknown)=>record(v)&&https(v.url)&&str(v.summary);
+const watch=(v:unknown)=>record(v)&&date(v.reviewedAt)&&record(v.distinctPaymentDates)&&arr(v.products,p=>record(p)&&fields(p,['id','name','description','audience','decision','next'])&&https(p.website)&&https(p.productReference)&&ref(p.demand)&&ref(p.counter)&&optional(p.additionalCounter,ref)&&record(p.payment)&&https(p.payment.source)&&date(p.payment.asOf))&&optional(v.evidenceMap,m=>record(m)&&record(m.byProduct)&&Object.values(m.byProduct).every(g=>record(g)&&texts(g.sourceFamilies)&&texts(g.demandFamilies)&&rows(g.rows,['id','subject','summary','period','sourceFamily','role','scope','limitation'])))&&optional(v.commercialHistory,h=>record(h)&&record(h.byProduct)&&Object.values(h.byProduct).every(g=>record(g)&&texts(g.conflictDates)&&rows(g.comparisons,['metric','previousDate','currentDate','reason'])&&rows(g.observations,['asOf','processor','status','source'])));
+const semantic=(v:unknown)=>record(v)&&record(v.counts)&&record(v.topicDecisions)&&arr(v.domains,d=>record(d)&&fields(d,['id','name'])&&texts(d.sourceFamilies))&&arr(v.rows,r=>record(r)&&fields(r,['id','title','role','period','sourceFamily','summary','routing'])&&https(r.url)&&arr(r.tags,t=>record(t)&&str(t.domain)&&texts(t.phrases)));
+const health=(v:unknown)=>record(v)&&date(v.asOf)&&record(v.counts)&&https(v.actionsUrl)&&arr(v.rows,r=>record(r)&&fields(r,['id','name','family','access','autoStatus'])&&https(r.url)&&https(r.policyUrl)&&texts(r.metrics)&&['lastAttemptAt','lastSuccessfulAt','lastFailureAt'].every(k=>r[k]===null||str(r[k])));
+// Every external anchor must be HTTPS. A damaged newest response is rejected, not rendered.
+function linksSafe(v:unknown):boolean{
+ if(Array.isArray(v))return v.every(linksSafe);
+ if(!record(v))return true;
+ return Object.entries(v).every(([k,x])=>((/^(url|website|productReference|policyUrl|actionsUrl)$/i.test(k)&&x!==null)?https(x):true)&&linksSafe(x));
+}
+export function validSnapshot(x:unknown):x is Snapshot{
+ if(!record(x)||x.schemaVersion!==1||!date(x.asOf)||!record(x.intelligence)||!record(x.discovery))return false;
+ const i=x.intelligence,d=x.discovery;
+ return arr(x.audits,a=>record(a)&&fields(a,['source','name','status'])&&num(a.count))&&arr(x.observations,o=>record(o)&&fields(o,['source','key','title','metric','unit','period','scope'])&&num(o.value)&&https(o.url))&&date(i.researchAsOf)&&arr(i.candidates,candidate)&&arr(i.researchEvidence,evidence)&&arr(i.githubTrends,trend)&&optional(i.adoptionTrends,t=>arr(t,trend))&&rows(i.sourceCoverage,['id','name','manualStatus','apiStatus','limitation','nextAction'])&&rows(i.observations,['id','source','title','period','reason','disposition'])&&record(i.counts)&&num(i.counts.go)&&arr(d.leads,lead)&&optional(d.launches,l=>arr(l,lead))&&rows(d.domainCoverage,['id','name','site','query','manual'])&&record(d.registry)&&rows(d.registry.entities,['id','source','title','lastSeen'])&&metricMap(d.scoreWeights)&&str(d.scorePolicy)&&optional(d.semanticReview,semantic)&&optional(x.sourceHealth,health)&&optional(x.productWatch,watch)&&linksSafe(x);
+}

@@ -202,5 +202,23 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':1440,'height':900})
     page.screenshot(path='/tmp/founderos-v23-desktop.png')
     print('PASS: candidate count / filter / detail / gates / watch / stage / reload / prompt / demand / winners / new leads / source / mobile / console')
+    # Actual browser resilience: corrupt but HTTP-successful newest input,
+    # fallback to pinned historical data, then complete refresh failure.
+    broken=browser.new_page()
+    failures=[]
+    broken.on('pageerror',lambda e:failures.append(str(e)))
+    broken.route('https://raw.githubusercontent.com/**',lambda r:r.fulfill(status=200,json={'asOf':'2026-12-17','intelligence':{'candidates':[]},'discovery':{'leads':[],'domainCoverage':[]}}))
+    broken.route('**/live/latest.json',lambda r:r.fulfill(status=200,json={'schemaVersion':1,'asOf':'invalid'}))
+    broken.goto(url)
+    broken.get_by_role('heading',name='值得优先验证的方向').wait_for()
+    assert broken.get_by_role('status').get_by_text('发布基线',exact=False).is_visible()
+    assert broken.locator('.opp').count()==7
+    broken.route('**/live/v23-baseline.json',lambda r:r.abort())
+    broken.get_by_role('button',name='↻ 刷新数据').click()
+    broken.get_by_text('暂时无法读取有效情报快照',exact=False).wait_for()
+    assert broken.locator('.opp').count()==7, 'refresh failure must retain valid prior view'
+    assert not failures,failures
+    broken.close()
+    print('PASS: corrupted latest, explicit historical fallback, full failed refresh retains good data')
     browser.close()
 server.shutdown()
