@@ -8,6 +8,9 @@ on:
       - 'scripts/test_web.py'
       - 'scripts/test_actual_web.py'
       - 'scripts/verify_release.py'
+      - 'scripts/verify_readiness.py'
+      - 'scripts/test_verify_readiness.py'
+      - 'research/release-v3-protected.json'
       - 'scripts/test_verify_release.py'
       - 'scripts/positive_evidence.py'
       - 'scripts/opportunity_score.py'
@@ -39,6 +42,8 @@ jobs:
           for asset in dist/assets/*; do cmp "$asset" "assets/$(basename "$asset")"; done
       - run: python -m unittest discover -s scripts -p test_collect.py -v
       - run: python -m unittest discover -s scripts -p test_verify_release.py -v
+      - run: python -m unittest discover -s scripts -p test_verify_readiness.py -v
+      - run: python scripts/verify_readiness.py --snapshot-only
       - run: python -m unittest discover -s scripts -p test_positive_evidence.py -v
       - run: python -m unittest discover -s scripts -p test_opportunity_score.py -v
       - run: |
