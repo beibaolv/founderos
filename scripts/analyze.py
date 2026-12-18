@@ -117,7 +117,7 @@ def build(data,history=(),root=ROOT):
         seen.add(oid); matches,why=related(o)
         assert set(matches)<=ids
         obs.append(dict(id=oid,source=o['source'],title=o['title'],metric=o['metric'],value=o['value'],unit=o['unit'],period=o['period'],scope=o['scope'],url=o['url'],candidateIds=matches,disposition='context' if matches else 'review',reason=why))
-    gate_reviews=gate_review(candidates,ev,round_['audits'],root)
+    gate_reviews=gate_review(candidates,ev,round_['audits'],root,as_of=data['asOf'][:10])
     assessed=[]
     for c in candidates:
         support=[ev[i] for i in c['support']]

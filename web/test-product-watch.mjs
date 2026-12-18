@@ -69,6 +69,17 @@ try {
   d=>d.asOf='invalid',d=>d.discovery.leads=[null]
  ];
  for(const mutate of badChanges){const d=structuredClone(latest);mutate(d);assert.equal(validSnapshot(d),false);}
+ // The backend fixture remains in test code; no synthetic proof in live data.
+ const fixture=JSON.parse(execFileSync('python',['-c','import sys,json;sys.path.insert(0,"../scripts");from test_positive_evidence import fixture,DAY;from gate_review import build;c,e,a,g,d=fixture();print(json.dumps({"review":build(c,e,a,doc=g,as_of=DAY,proof_doc=d)["example"],"evidence":list(e.values())},ensure_ascii=False))'],{encoding:'utf8'}));
+ const typed=structuredClone(latest);const c=typed.intelligence.candidates[0];c.gateReview=fixture.review;c.evidence.push(...fixture.evidence);
+ assert.equal(c.gateReview.passed,2);assert.ok(validSnapshot(typed));
+ const {GateReview}=await guardServer.ssrLoadModule('/src/GateReview.tsx');
+ const html=renderToStaticMarkup(React.createElement(GateReview,{candidate:c}));
+ for(const token of ['已验证通过 2/6','类型化证据已核验','USD 100','10.00x','https://github.com/fixture-1-0','UNKNOWN'])assert.ok(html.includes(token),token);
+ const wrong=structuredClone(typed);const pay=wrong.intelligence.candidates[0].gateReview.gates.find(g=>g.gate==='付费证明');pay.proofs.pop();assert.equal(validSnapshot(wrong),false);
+ const missing=structuredClone(typed);missing.intelligence.candidates[0].evidence=missing.intelligence.candidates[0].evidence.filter(e=>e.id!=='fixture-1-0');assert.equal(validSnapshot(missing),false);
+ const q=await guardServer.ssrLoadModule('/src/researchQueue.ts');const row=q.buildQueue([c],[],{}, {[c.id]:'付费证明'},'2026-12-17',typed.asOf)[0];assert.equal(row.focusValid,false);assert.notEqual(row.gate.gate,'付费证明');
+ console.log('PASS: typed payment and benchmark rendered with provenance; reject insufficient/missing proof; passed gate excluded from focus');
  const realFetch=globalThis.fetch;
  try{
   let called=[];

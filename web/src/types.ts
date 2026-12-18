@@ -27,5 +27,7 @@ export interface CommercialComparison {days:number;metric:'mrrUSD'|'revenue30dUS
 export interface CommercialHistoryGroup {observations:CommercialObservation[];comparisons:CommercialComparison[];distinctDates:number;conflictDates:string[];arrUSD:null;retention:null}
 export interface CommercialHistory {schemaVersion:number;asOf:string;policy:string;byProduct:Record<string,CommercialHistoryGroup>}
 export interface GateLink {evidenceId:string;role:'support'|'counter'|'context';scope:'target-workflow'|'adjacent-workflow'|'market'|'alternative';sourceFamily:string}
-export interface GateAssessment {gate:string;state:'PARTIAL'|'COUNTER'|'MIXED'|'UNKNOWN';result:'UNKNOWN';links:GateLink[];missing:string;test:string;stop:string}
+export interface GateAssessment {gate:string;state:'PARTIAL'|'COUNTER'|'MIXED'|'UNKNOWN'|'VERIFIED';result:'UNKNOWN'|'PASS';links:GateLink[];missing:string;test:string;stop:string;proofs?:PositiveProof[];proofReason?:string}
 export interface GateReview {reviewedAt:string;policy:string;gates:GateAssessment[];counts:Record<string,number>;passed:number;required:number;opportunityScore:number|null;scoreDimensions:Record<string,number|null>;scoreWeights:Record<string,number>;scoreReason:string}
+
+export interface PositiveProof {id:string;eventId:string;eventDate:string;reviewedAt:string;evidenceIds:string[];sourceFamilies:string[];status:'QUALIFIED'|'STALE'|'COUNTER';summary:string}

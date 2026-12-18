@@ -9,6 +9,11 @@ on:
       - 'scripts/test_actual_web.py'
       - 'scripts/verify_release.py'
       - 'scripts/test_verify_release.py'
+      - 'scripts/positive_evidence.py'
+      - 'scripts/gate_review.py'
+      - 'scripts/test_positive_evidence.py'
+      - 'scripts/analyze.py'
+      - 'research/positive-evidence.json'
       - '.github/workflows/founderos-web-check.yml'
   workflow_dispatch:
 permissions:
@@ -31,6 +36,7 @@ jobs:
           for asset in dist/assets/*; do cmp "$asset" "assets/$(basename "$asset")"; done
       - run: python -m unittest discover -s scripts -p test_collect.py -v
       - run: python -m unittest discover -s scripts -p test_verify_release.py -v
+      - run: python -m unittest discover -s scripts -p test_positive_evidence.py -v
       - run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium

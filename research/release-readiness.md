@@ -20,3 +20,7 @@ Long-lag and access-limited criteria may remain explicitly UNKNOWN in a usable r
 ### Actual release audit checkpoint (2026-12-17)
 
 Pinned main `fcf672cab2accbd786982b17ccac2b5720798524`: published 23:53:54 UTC, 9/9 adapters, 145 observations, 60 evidence, 8 candidates, 0 GO; 49 source rows, ten domains, 164 semantic rows, 48 independent gates, 13 earlier immutable snapshots. Exact replay of all four sections and production index/JS/CSS/legacy/latest + raw bytes passed. Added `scripts/verify_release.py`, four negative/positive tests, actual JSON browser outage/recovery acceptance, and [operations runbook](operations.md). 33 Python tests and build/SSR pass locally. Final branch/main browser verification and post-publication Git history preservation and byte checks remain required. Sign-off is not implied by this checkpoint.
+
+### Typed positive evidence checkpoint (2026-12-18)
+
+Payment and AI improvement now accept only separately reviewed public, independently corroborated, exactly scoped typed evidence (see [policy and source checks](positive-evidence-policy.md)). Test fixtures exercise both positive and negative paths; actual registry empty, all existing 48 gates UNKNOWN. Remaining four gate contracts and calibrated eight-dimensional scoring are open, no score reallocation or GO. Technical release checks still required for each increment.
