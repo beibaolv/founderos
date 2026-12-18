@@ -137,6 +137,9 @@ with sync_playwright() as p:
         assert page.get_by_text('30日可比增长：未知',exact=False).count()==3
         page.get_by_label('搜索当前视图').fill('Stowria')
         assert page.locator('.productwatch').count()==1
+        page.get_by_text('下一次同口径 MRR 核验').click()
+        assert page.locator('.payment-review').get_by_text('历史日期不可补造',exact=False).is_visible()
+        assert page.locator('.payment-review li').count()==3
         page.get_by_text('日期与增长核验 · 2 个来源日期').click()
         history=page.locator('.commercial-history')
         assert history.get_by_role('link',name='2026-12-15 ↗').is_visible()
