@@ -16,3 +16,7 @@ Review date: 2026-12-17. Development checkpoint V2.9b; this is **not** a V3.0 re
 | V3.0 sign-off | **NOT YET SIGNED OFF** | Next round: run actual end-to-end sign-off and fix any release blocker, with reproducible operations/recovery runbook, input/processing/outcome/deployment evidence. Unknown/lags and permission requirements explicit, no fabricated market fit. No GO needed. |
 
 Long-lag and access-limited criteria may remain explicitly UNKNOWN in a usable release if no supported conclusion relies on them. Do not change or duplicate other automations.
+
+### Actual release audit checkpoint (2026-12-17)
+
+Pinned main `fcf672cab2accbd786982b17ccac2b5720798524`: published 23:53:54 UTC, 9/9 adapters, 145 observations, 60 evidence, 8 candidates, 0 GO; 49 source rows, ten domains, 164 semantic rows, 48 independent gates, 13 earlier immutable snapshots. Exact replay of all four sections and production index/JS/CSS/legacy/latest + raw bytes passed. Added `scripts/verify_release.py`, four negative/positive tests, actual JSON browser outage/recovery acceptance, and [operations runbook](operations.md). 33 Python tests and build/SSR pass locally. Final branch/main browser verification and post-publication Git history preservation and byte checks remain required. Sign-off is not implied by this checkpoint.
