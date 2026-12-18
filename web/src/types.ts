@@ -28,6 +28,8 @@ export interface CommercialHistoryGroup {observations:CommercialObservation[];co
 export interface CommercialHistory {schemaVersion:number;asOf:string;policy:string;byProduct:Record<string,CommercialHistoryGroup>}
 export interface GateLink {evidenceId:string;role:'support'|'counter'|'context';scope:'target-workflow'|'adjacent-workflow'|'market'|'alternative';sourceFamily:string}
 export interface GateAssessment {gate:string;state:'PARTIAL'|'COUNTER'|'MIXED'|'UNKNOWN'|'VERIFIED';result:'UNKNOWN'|'PASS';links:GateLink[];missing:string;test:string;stop:string;proofs?:PositiveProof[];proofReason?:string}
-export interface GateReview {reviewedAt:string;policy:string;gates:GateAssessment[];counts:Record<string,number>;passed:number;required:number;opportunityScore:number|null;scoreDimensions:Record<string,number|null>;scoreWeights:Record<string,number>;scoreReason:string}
+export interface GateReview {reviewedAt:string;policy:string;gates:GateAssessment[];counts:Record<string,number>;passed:number;required:number;opportunityScore:number|null;scoreDimensions:Record<string,number|null>;scoreWeights:Record<string,number>;scoreReason:string;scoreMeasurements?:Record<string,ScoreMeasurement[]>}
 
 export interface PositiveProof {id:string;eventId:string;eventDate:string;reviewedAt:string;evidenceIds:string[];sourceFamilies:string[];status:'QUALIFIED'|'STALE'|'COUNTER';summary:string}
+
+export interface ScoreMeasurement {id:string;eventId:string;windowStart:string;windowEnd:string;reviewedAt:string;evidenceIds:string[];sourceFamilies:string[];status:"MEASURED"|"DISPUTED"|"STALE";numerator:number;denominator:number;metric:number;unit:string;score:number|null;method:string;protocolId:string;datasetId:string}

@@ -55,6 +55,7 @@ with sync_playwright() as p:
         matrix.get_by_text('八维评分（独立于硬门槛）',exact=True).click()
         assert matrix.get_by_text('真实需求 · 权重 20%').is_visible()
         assert matrix.get_by_text('UNKNOWN',exact=True).count()>=8
+        assert matrix.get_by_text('已测量 0/8',exact=False).is_visible()
     else:
         assert page.get_by_text('历史快照未包含逐门槛证据核验',exact=False).is_visible()
     page.get_by_role('button',name='☆ 加入关注').click()

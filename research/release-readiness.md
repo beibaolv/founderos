@@ -28,3 +28,8 @@ Payment and AI improvement now accept only separately reviewed public, independe
 ### Complete hard-gate contract checkpoint (2026-12-18)
 
 All six gates now have independent typed positive/counter/stale routes. The remaining four use bounded aggregate buyer and matched-task studies; exact scope, record and source identity, metric units and predefined criteria required. Actual registry still empty; no synthetic samples released. Actual published replay remains exact. Calibrated eight-dimensional scores and full final release sign-off remain open. See [policy](positive-evidence-policy.md) for the decision thresholds, limits and direct Buildertrend competitor countercheck.
+
+
+### Eight-dimensional scoring checkpoint (2026-12-18)
+
+Implemented separate measurable, source-linked score contracts, original weights, exact temporal/target boundaries, adverse zero, stale/disputed/same-window conflicts, and null total on incomplete dimensions. The registry remains empty so actual prior snapshot replays exactly; no synthetic score or GO. See [score policy](opportunity-score-policy.md) for reproducible formulas, sampling limits, and contemporary vendor survey countercheck. Initial mapping thresholds are conservative implementation policy, not empirical calibration. Next step is final technical sign-off against current main, actual deployed bytes, protected history, and all browser/CI modes; real paid data/horizon accumulation and external authorizations remain explicit unknowns.

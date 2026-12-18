@@ -88,6 +88,13 @@ try {
  for(const token of ['已验证通过 6/6','https://github.com/fixture-pain-0','https://github.com/fixture-saturation-0','https://github.com/fixture-gap-0','https://github.com/fixture-platform-0'])assert.ok(mh.includes(token),token);
  const wrongKind=structuredClone(marketSnapshot);wrongKind.intelligence.candidates[0].evidence.find(e=>e.id==='fixture-gap-0').kind='budget';assert.equal(validSnapshot(wrongKind),false);
  console.log('PASS: all six independently typed gates, original references and wrong-kind rejection');
+ const scored=JSON.parse(execFileSync('python',['-c','import sys,json;sys.path.insert(0,"../scripts");from test_opportunity_score import score_fixture,DAY;from gate_review import build;c,e,a,g,p,s=score_fixture();print(json.dumps({"review":build(c,e,a,doc=g,as_of=DAY,proof_doc=p,score_doc=s)["example"],"evidence":list(e.values())},ensure_ascii=False))'],{encoding:'utf8'}));
+ const scoreSnapshot=structuredClone(latest);const sc=scoreSnapshot.intelligence.candidates[0];sc.gateReview=scored.review;sc.evidence.push(...scored.evidence);
+ assert.equal(sc.gateReview.opportunityScore,60);assert.ok(validSnapshot(scoreSnapshot));
+ const sh=renderToStaticMarkup(React.createElement(GateReview,{candidate:sc}));
+ for(const token of ['已测量 8/8','24/30','https://github.com/score-demand-0','33.33'])assert.ok(sh.includes(token),token);
+ for(const mutate of [d=>d.opportunityScore=100,d=>d.scoreDimensions['市场增长']=99,d=>d.scoreWeights['市场增长']=99,d=>d.scoreMeasurements['真实需求'][0].evidenceIds=['missing','fake'],d=>d.scoreMeasurements['真实需求'][0].status='STALE']){const broken=structuredClone(scoreSnapshot);mutate(broken.intelligence.candidates[0].gateReview);assert.equal(validSnapshot(broken),false);}
+ console.log('PASS: eight measured dimensions, unaltered weights, original links and malformed score rejection');
  const realFetch=globalThis.fetch;
  try{
   let called=[];
