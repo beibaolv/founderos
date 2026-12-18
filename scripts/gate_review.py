@@ -53,7 +53,7 @@ def build(candidates,evidence,audits,root=ROOT,doc=None,as_of=None,proof_doc=Non
             roles={l['role'] for l in refs}
             state='MIXED' if {'support','counter'}<=roles else 'COUNTER' if 'counter' in roles else 'PARTIAL' if 'support' in roles else 'UNKNOWN'
             assessment=dict(gate=gate,state=state,result='UNKNOWN',links=refs,missing=r['missing'],test=r['test'],stop=r['stop'])
-            proof_type={'付费证明':'payment','AI 数量级改善':'benchmark'}.get(gate)
+            proof_type=dict(zip(GATES,('pain','payment','saturation','gap','benchmark','platform')))[gate]
             typed=proofs.get((c['id'],proof_type),[])
             if typed:
                 passed,reason=decision(typed,proof_type,'counter' in roles)

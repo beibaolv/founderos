@@ -14,7 +14,56 @@ MAX_AGE_DAYS=180
 SOURCE_HOSTS={'github':{'github.com'},'hn':{'news.ycombinator.com'},'reddit':{'reddit.com'},'g2':{'g2.com'},'capterra':{'capterra.com'},'indiehackers':{'indiehackers.com'},'quora':{'quora.com'}}
 ALLOWED=set(SOURCE_HOSTS)
 KINDS={'payment':('buyer-payment-record','payment-verification'),
-       'benchmark':('independent-benchmark','benchmark-verification')}
+       'benchmark':('independent-benchmark','benchmark-verification'),
+       'pain':('buyer-workflow-study','pain-study-verification'),
+       'saturation':('target-market-census','census-verification'),
+       'gap':('incumbent-task-study','gap-study-verification'),
+       'platform':('platform-substitution-study','substitution-verification')}
+BASIS={'payment':'buyer-published-settled-payment','benchmark':'independent-reproducible-benchmark',
+       'pain':'independent-longitudinal-buyer-study','saturation':'independent-bounded-market-census',
+       'gap':'independent-incumbent-task-test','platform':'independent-platform-task-test'}
+REASONS={'pain':'至少90天、5家独立目标组织，至少60%持续每周受阻',
+         'saturation':'有界市场普查：至少30个方案、30家买方，充分替代产品≤3且买方可用率≤20%',
+         'gap':'至少3种直接替代、30个同口径任务，最佳现有方案至少50%未达标',
+         'platform':'至少3种通用平台、30个同口径任务，至少80%全部未达标且存在结构性限制'}
+def count(v,lo=0,hi=100000):
+    require(type(v) is int and lo<=v<=hi,'invalid count/sample size')
+    return v
+
+def market_measure(typ,d,event):
+    common={'protocolId','datasetId','sampleCount','affectedCount','independent','predefinedCriteria','windowStart','windowEnd'}
+    extras={'pain':{'distinctOrganizations','weeklyRecurrence'},
+            'saturation':{'alternativesAssessed','adequateAlternatives','discoveryChannels','boundedScope','includesFreeAndPaid','distinctOrganizations'},
+            'gap':{'alternativesTested','bestAvailable','sameTasks','endToEnd','includesFreeOrManual'},
+            'platform':{'platformsTested','currentVersions','sameTasks','endToEnd','structuralBarrier','includesNativeAndIntegrations'}}
+    require(set(d)==common|extras[typ],'incomplete market measurement')
+    require(slug(d['protocolId']) and slug(d['datasetId']),'invalid protocol/dataset')
+    require(d['independent'] is True and d['predefinedCriteria'] is True,'not independent or predefined')
+    start,end=exact_day(d['windowStart']),exact_day(d['windowEnd'])
+    require(start<=end==event,'invalid measurement window')
+    n=count(d['sampleCount'],5 if typ=='pain' else 30)
+    affected=count(d['affectedCount'],0,n)
+    rate=Decimal(affected)*100/n
+    if typ=='pain':
+        require(d['distinctOrganizations'] is True and d['weeklyRecurrence'] is True and (end-start).days>=90,'not longitudinal recurring buyer sample')
+        qualified=rate>=60
+        unit='percent target buyers recurrently affected'
+    elif typ=='saturation':
+        options=count(d['alternativesAssessed'],30)
+        adequate=count(d['adequateAlternatives'],0,options)
+        require(count(d['discoveryChannels'],3) and d['boundedScope'] is True and d['includesFreeAndPaid'] is True and d['distinctOrganizations'] is True,'incomplete bounded census')
+        qualified=adequate<=3 and rate<=20
+        unit='percent target buyers with adequate substitute'
+    elif typ=='gap':
+        require(count(d['alternativesTested'],3) and all(d[k] is True for k in ('bestAvailable','sameTasks','endToEnd','includesFreeOrManual')),'incomplete incumbent comparison')
+        qualified=rate>=50
+        unit='percent tasks unmet by best incumbent'
+    else:
+        require(count(d['platformsTested'],3) and all(d[k] is True for k in ('currentVersions','sameTasks','endToEnd','includesNativeAndIntegrations')),'incomplete platform comparison')
+        require(type(d['structuralBarrier']) is bool,'structural barrier must be evaluated')
+        qualified=rate>=80 and d['structuralBarrier']
+        unit='percent tasks unmet by all tested platforms'
+    return qualified,rate.quantize(Decimal('0.01')),unit,f'{affected}/{n} · {rate:.2f}% · {REASONS[typ]}'
 
 def require(v,msg):
     if not v:raise ValueError('positive evidence: '+msg)
@@ -66,7 +115,7 @@ def evaluate(candidates,evidence,audits,as_of,root=ROOT,doc=None):
         ids.add(r['id']);event_ids.add(r['eventId'])
         event,review=exact_day(r['eventDate']),exact_day(r['reviewedAt'])
         require(event<=review<=today,'future or reversed dates')
-        require(r['basis']==('buyer-published-settled-payment' if typ=='payment' else 'independent-reproducible-benchmark'),'unsupported basis')
+        require(r['basis']==BASIS[typ],'unsupported basis')
         refs=(r['evidenceId'],r['corroborationId'])
         require(len(set(refs))==2 and all(i in c['ids'] and i in evidence and i not in used_refs for i in refs),'duplicate/unrelated/missing references')
         es=[evidence[i] for i in refs]
@@ -87,7 +136,7 @@ def evaluate(candidates,evidence,audits,as_of,root=ROOT,doc=None):
             require(all(number(e['value'])==value and e['unit']=='USD actual payment' for e in es),'payment evidence amount/unit mismatch')
             qualified=d['status']=='settled'
             label=f"{d['status']} · USD {d['amount']}"
-        else:
+        elif typ=='benchmark':
             require(set(d)=={'protocolId','datasetId','metric','baseline','ai','sampleCount','baselineQuality','aiQuality','endToEnd','sameTasks','sameWindows','baselineWindow','aiWindow','independent','includesHumanReview'},'incomplete comparison')
             require(slug(d['protocolId']) and slug(d['datasetId']) and d['metric']=='minutes-per-task','invalid protocol/metric')
             require(all(d[k] is True for k in ('endToEnd','sameTasks','sameWindows','independent','includesHumanReview')),'unmatched or incomplete experiment')
@@ -107,8 +156,11 @@ def evaluate(candidates,evidence,audits,as_of,root=ROOT,doc=None):
             require(all(number(e['value'])==ratio.quantize(Decimal('0.01')) and e['unit']=='x end-to-end speedup' for e in es),'comparison value/unit mismatch')
             qualified=ratio>=10 and aq>=bq and aq>=98
             label=f"{d['baseline']} → {d['ai']} min/task · {ratio:.2f}x · n={d['sampleCount']} · quality {bq}% → {aq}%"
+        else:
+            qualified,value,unit,label=market_measure(typ,d,event)
+            require(all(number(e['value'])==value and e['unit']==unit for e in es),'market evidence value/unit mismatch')
         age=(today-event).days
-        status='STALE' if age>MAX_AGE_DAYS else 'QUALIFIED' if qualified else 'COUNTER'
+        status='STALE' if age>(90 if typ=='platform' else MAX_AGE_DAYS) else 'QUALIFIED' if qualified else 'COUNTER'
         result[(cid,typ)].append(dict(id=r['id'],eventId=r['eventId'],eventDate=r['eventDate'],reviewedAt=r['reviewedAt'],evidenceIds=list(refs),sourceFamilies=sources,status=status,summary=label))
     return dict(result)
 
@@ -121,4 +173,5 @@ def decision(rows,typ,existing_counter=False):
         passed=len(eligible)>=2 and len({r['sourceFamilies'][0] for r in eligible})>=2
         return passed,'两条独立、已结算的目标实付记录' if passed else '需至少两条独立的已结算目标实付记录'
     passed=bool(eligible)
+    if typ in REASONS:return passed,REASONS[typ] if passed else '缺少仍有效且符合口径的独立研究'
     return passed,'独立复核的同任务端到端 ≥10 倍、质量不降且 ≥98%' if passed else '缺少仍有效且符合口径的成对实验'

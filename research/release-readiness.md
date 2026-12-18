@@ -24,3 +24,7 @@ Pinned main `fcf672cab2accbd786982b17ccac2b5720798524`: published 23:53:54 UTC, 
 ### Typed positive evidence checkpoint (2026-12-18)
 
 Payment and AI improvement now accept only separately reviewed public, independently corroborated, exactly scoped typed evidence (see [policy and source checks](positive-evidence-policy.md)). Test fixtures exercise both positive and negative paths; actual registry empty, all existing 48 gates UNKNOWN. Remaining four gate contracts and calibrated eight-dimensional scoring are open, no score reallocation or GO. Technical release checks still required for each increment.
+
+### Complete hard-gate contract checkpoint (2026-12-18)
+
+All six gates now have independent typed positive/counter/stale routes. The remaining four use bounded aggregate buyer and matched-task studies; exact scope, record and source identity, metric units and predefined criteria required. Actual registry still empty; no synthetic samples released. Actual published replay remains exact. Calibrated eight-dimensional scores and full final release sign-off remain open. See [policy](positive-evidence-policy.md) for the decision thresholds, limits and direct Buildertrend competitor countercheck.
