@@ -1,6 +1,6 @@
 # V3.0 release readiness — maintained acceptance checklist
 
-Review date: 2026-12-17. Development checkpoint V2.9b; this is **not** a V3.0 release claim. All evidence uses public authorized/limited manual sources; separate collection schedules remain unchanged.
+**Status: V3.0 TECHNICAL RELEASE ACCEPTED — 2026-12-18.** See [final signed-off audit](release-acceptance-20261218.md). The table and checkpoints below retain the historical development record; actual market evidence limitations remain open. All evidence uses public authorized/limited manual sources; separate collection schedules remain unchanged.
 
 | Criterion | Current evidence / status | Reproducible acceptance / next gap |
 |---|---|---|
@@ -13,7 +13,7 @@ Review date: 2026-12-17. Development checkpoint V2.9b; this is **not** a V3.0 re
 | Lifecycle/personalization/action | V2.9b: local evidence-backed research queue, stage/watch/focus, active vs pause/HOLD/reject, source-linked next test/stop; existing bookmarks and local keys kept | Verify stage/focus reload, follow filter, HOLD never activated by local stage, storage malformed/legacy, no requests on local changes, no market judgment mutation. Snapshot and review age flagged; local-only. |
 | UX and regression | V2.6c browser replay passed; V2.9b branch/main CI required | `python -m unittest discover -s scripts -p test_collect.py -v`; `cd web && npm ci && npm run build && node test-product-watch.mjs`; browser fallback/actual replay and mobile/no-console-error; asset hashes. |
 | Deployment/operations | Prior V2.6c Pages/collector/web verified | Non-force main update from reviewed base only after branch CI green; then verify actual collector, main CI, Pages, raw/latest equals production JSON and all old immutable snapshots. Record next action in PIPELINE. |
-| V3.0 sign-off | **NOT YET SIGNED OFF** | Next round: run actual end-to-end sign-off and fix any release blocker, with reproducible operations/recovery runbook, input/processing/outcome/deployment evidence. Unknown/lags and permission requirements explicit, no fabricated market fit. No GO needed. |
+| V3.0 sign-off | **TECHNICAL PASS** (Dec 18; see signed-off audit) | Ongoing maintenance and meaningful evidence increments only. Unknown/lags and permission requirements explicit, no fabricated market fit. No GO needed. |
 
 Long-lag and access-limited criteria may remain explicitly UNKNOWN in a usable release if no supported conclusion relies on them. Do not change or duplicate other automations.
 
