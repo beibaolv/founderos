@@ -72,6 +72,10 @@ def verify_processing(data, history, root=ROOT):
         'discovery': discover(data, history, root),
         'productWatch': product_watch(history, root, data['asOf'][:10]),
     }
+    if 'sourcePolicy' in data:
+        from collect import focus_sources
+        focus_sources(expected)
+        require(data.get('sourcePolicy') == json.loads(json.dumps(expected.pop('sourcePolicy'))), 'source selection policy differs from replay')
     for name, result in expected.items():
         require(data.get(name) == result, f'{name}: published output differs from exact replay')
     return expected

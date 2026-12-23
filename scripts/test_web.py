@@ -21,6 +21,9 @@ class Quiet(SimpleHTTPRequestHandler):
             data['sourceHealth']=health_build(data,[json.loads(f.read_text()) for f in sorted((ROOT/'live/history').glob('*.json'))])
             from semantic_review import build as semantic_build
             data['discovery']['semanticReview']=semantic_build(data)
+            if 'sourcePolicy' in data:
+                from collect import focus_sources
+                focus_sources(data)
             body=json.dumps(data,ensure_ascii=False).encode()
             self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
             return
@@ -188,20 +191,25 @@ with sync_playwright() as p:
         from analyze import build as analyze
         from source_health import build as health_build
         published['intelligence']=analyze(published)
-        expected=health_build(published)
+        published['sourceHealth']=health_build(published)
+        if 'sourcePolicy' in published:
+            from collect import focus_sources
+            focus_sources(published)
+        expected=published['sourceHealth']
         assert matrix.locator('.source-health-row').count()==len(expected['rows'])
         matrix.get_by_label('源访问权限').select_option('permission-required')
-        assert matrix.locator('.source-health-row').count()==expected['counts']['permission-required']
+        assert matrix.locator('.source-health-row').count()==expected['counts'].get('permission-required',0)
         if any(r['id']=='starterstory' for r in expected['rows']):
             starter=matrix.locator('.source-health-row').filter(has=page.get_by_role('link',name='Starter Story Data',exact=True))
             assert '未接通 · 未知' in starter.inner_text()
             assert starter.get_by_role('link',name='来源规则/文档 ↗').get_attribute('href')=='https://legal.hubspot.com/website-terms-of-use'
-        row=matrix.locator('.source-health-row').filter(has=page.get_by_role('link',name='Reddit',exact=True)).first
-        assert '未接通 · 未知' in row.inner_text()
-        assert row.get_by_role('link',name='来源规则/文档 ↗').get_attribute('href')=='https://redditinc.com/policies/developer-terms'
+        if any(r['id']=='reddit' for r in expected['rows']):
+            row=matrix.locator('.source-health-row').filter(has=page.get_by_role('link',name='Reddit',exact=True)).first
+            assert '未接通 · 未知' in row.inner_text()
+            assert row.get_by_role('link',name='来源规则/文档 ↗').get_attribute('href')=='https://redditinc.com/policies/developer-terms'
         matrix.get_by_label('源访问权限').select_option('all')
         matrix.get_by_label('源采集状态').select_option('ok')
-        assert matrix.locator('.source-health-row').count()==9
+        assert matrix.locator('.source-health-row').count()==sum(r['autoStatus']=='ok' for r in expected['rows'])
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.set_viewport_size({'width':1440,'height':900})

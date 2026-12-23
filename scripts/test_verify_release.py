@@ -37,6 +37,10 @@ class ReleaseVerificationTests(unittest.TestCase):
         data = copy.deepcopy(self.data)
         data.update(intelligence=analyze(data,self.history),sourceHealth=source_health(data,self.history),
                     discovery=discover(data,self.history),productWatch=product_watch(self.history,as_of=data['asOf'][:10]))
+        if 'sourcePolicy' in data:
+            from collect import focus_sources
+            focus_sources(data)
+            data = json.loads(json.dumps(data))
         verify_processing(data,self.history)
         data['intelligence']['counts']['go'] = 1
         with self.assertRaisesRegex(ValueError,'intelligence: published output differs'):

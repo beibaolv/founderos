@@ -5,6 +5,11 @@ on:
       - 'web/**'
       - 'index.html'
       - 'assets/**'
+      - 'distribution*'
+      - 'group-nav.css'
+      - 'group.html'
+      - 'scripts/test_distribution_web.py'
+      - 'scripts/verify_release.py'
       - 'scripts/test_web.py'
       - 'scripts/test_actual_web.py'
       - 'scripts/verify_release.py'
@@ -52,3 +57,4 @@ jobs:
           python scripts/test_web.py
           FOUNDEROS_TEST_LATEST=1 python scripts/test_web.py
           python scripts/test_actual_web.py
+          python scripts/test_distribution_web.py
