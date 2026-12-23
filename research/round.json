@@ -707,6 +707,22 @@
       "limitation": "标价与实际营收不同；供应商营销陈述未独立验证",
       "required": "逐项确认功能、试用及用户反馈",
       "cadence": "按机会研究"
+    },
+    {
+      "id": "starterstory",
+      "name": "Starter Story Data",
+      "tier": "core",
+      "family": "starterstory",
+      "status": "授权待核验（仅来源导航）",
+      "summary": "商业案例目录；仅登记入口，不采集或复制目录内容。",
+      "url": "https://www.starterstory.com/data",
+      "query": "通过独立原始来源研究垂直软件及付费证据",
+      "observed": "2026-12-22",
+      "registeredFrom": "2026-12-23",
+      "method": "来源规则核查；未获商业数据使用授权",
+      "limitation": "估算或自述不能当作实收、MRR、ARR、增长或独立需求；不可复制目录、绕过付费墙或提交个人信息。",
+      "required": "商业采集/再分发前需明确授权；仅登记链接，另查独立原始证据。",
+      "cadence": "授权后再评估；无自动采集"
     }
   ],
   "evidence": [

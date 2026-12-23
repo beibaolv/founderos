@@ -80,6 +80,34 @@ class CollectorTests(unittest.TestCase):
                 self.assertIsNone(rows[src][field])
         self.assertEqual(sum(r['currentCount'] or 0 for r in rows.values()), len(current['observations']))
 
+    def test_starterstory_link_only_registration(self):
+        from source_health import build as health
+        from analyze import build as analyze
+        from datetime import datetime, timezone
+        calls=[]
+        def record(url):
+            calls.append(url)
+            return fixture(url)
+        before=collect(record,clock=datetime(2026,12,22,23,59,tzinfo=timezone.utc))
+        before['intelligence']=analyze(before)
+        self.assertNotIn('starterstory',{r['id'] for r in health(before)['rows']})
+        after=collect(record,clock=datetime(2026,12,23,0,0,tzinfo=timezone.utc))
+        after['intelligence']=analyze(after)
+        result=health(after,[before])
+        row=next(r for r in result['rows'] if r['id']=='starterstory')
+        self.assertEqual(len(result['rows']),50)
+        self.assertEqual(result['counts']['permission-required'],10)
+        self.assertEqual(row['access'],'permission-required')
+        self.assertEqual(row['autoStatus'],'not-connected')
+        self.assertEqual(row['evidenceCount'],0)
+        self.assertEqual(row['policyUrl'],'https://legal.hubspot.com/website-terms-of-use')
+        for f in ('currentCount','lastAttemptAt','lastSuccessfulAt','lastSuccessfulCount','lastFailureAt','consecutiveFailures'):
+            self.assertIsNone(row[f])
+        self.assertFalse(any('starterstory.com' in u for u in calls))
+        self.assertNotIn('starterstory',ADAPTERS)
+        self.assertEqual(after['intelligence']['counts']['evidence'],before['intelligence']['counts']['evidence'])
+        self.assertEqual(after['intelligence']['counts']['go'],0)
+
     def test_source_health_partial_failure_and_recovery(self):
         import copy
         from source_health import build

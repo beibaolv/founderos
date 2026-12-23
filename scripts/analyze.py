@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
 from gate_review import build as gate_review, GATES
+from source_registry import active_audits
 # Direct, reviewed links to existing research. Supply/adoption is context, never validation.
 def related(o):
     s,t=o['source'],o['title'].lower()
@@ -103,7 +104,8 @@ def commercial_context(evidence):
 def build(data,history=(),root=ROOT):
     round_=json.loads((root/'research/round.json').read_text()); candidates=json.loads((root/'research/candidates.json').read_text())
     ev={x['id']:x for x in round_['evidence']}
-    assert len(ev)==len(round_['evidence']) and len(round_['audits'])==47
+    assert len(ev)==len(round_['evidence'])
+    round_['audits']=active_audits(round_['audits'],data['asOf'])
     commercial=commercial_context(ev.values())
     commercial_ids={x['evidenceId'] for x in commercial}
     audit={a['source']:a for a in data['audits']}; ids={x['id'] for x in candidates}

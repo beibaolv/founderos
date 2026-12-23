@@ -184,9 +184,18 @@ with sync_playwright() as p:
     assert page.get_by_role('link',name='完整 V2.2 历史报告 ↗').is_visible()
     matrix=page.get_by_role('region',name='数据源健康矩阵')
     if latest:
-        assert matrix.locator('.source-health-row').count()==49
+        published=json.loads((ROOT/'live/latest.json').read_text())
+        from analyze import build as analyze
+        from source_health import build as health_build
+        published['intelligence']=analyze(published)
+        expected=health_build(published)
+        assert matrix.locator('.source-health-row').count()==len(expected['rows'])
         matrix.get_by_label('源访问权限').select_option('permission-required')
-        assert matrix.locator('.source-health-row').count()==9
+        assert matrix.locator('.source-health-row').count()==expected['counts']['permission-required']
+        if any(r['id']=='starterstory' for r in expected['rows']):
+            starter=matrix.locator('.source-health-row').filter(has=page.get_by_role('link',name='Starter Story Data',exact=True))
+            assert '未接通 · 未知' in starter.inner_text()
+            assert starter.get_by_role('link',name='来源规则/文档 ↗').get_attribute('href')=='https://legal.hubspot.com/website-terms-of-use'
         row=matrix.locator('.source-health-row').filter(has=page.get_by_role('link',name='Reddit',exact=True)).first
         assert '未接通 · 未知' in row.inner_text()
         assert row.get_by_role('link',name='来源规则/文档 ↗').get_attribute('href')=='https://redditinc.com/policies/developer-terms'

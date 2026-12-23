@@ -3,6 +3,7 @@ import json
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+from source_registry import active_audits
 
 ROOT=Path(__file__).resolve().parents[1]
 # Existing bounded collector scope only. Not a general license for reuse.
@@ -20,6 +21,7 @@ SCOPES={
 # Explicit blocks, no new terms accepted. Other registered sources are manual
 # research only where previously sampled; automation remains unverified.
 BLOCKED={
+    'starterstory':('https://legal.hubspot.com/website-terms-of-use','Commercial use and redistribution not authorized. Link only; no automated or manual dataset ingestion.'),
     'reddit':('https://redditinc.com/policies/developer-terms','Commercial API/data use needs separate agreement; no automated ingestion.'),
     'producthunt':('https://www.producthunt.com/v2/docs','Default API use is noncommercial; seek permission for business use.'),
     'trustmrr':('https://trustmrr.com/terms','API-derived public display requires separate written permission; limited manual analytical references only.'),
@@ -56,10 +58,11 @@ def audits(snapshot, allowed):
 
 def build(data,history=(),root=ROOT):
     coverage=data['intelligence']['sourceCoverage']
-    registry={a['id']:a for a in json.loads((root/'research/round.json').read_text())['audits']}
+    registered=json.loads((root/'research/round.json').read_text())['audits']
+    registry={a['id']:a for a in active_audits(registered,data['asOf'])}
     registry.update({'stackexchange':{'family':'stackexchange'},'hnshow':{'family':'hn'}})
     ids={r['id'] for r in coverage}
-    if len(ids)!=len(coverage) or ids!=registry.keys() or not (set(SCOPES)|set(BLOCKED)|MANUAL) <= ids:
+    if len(ids)!=len(coverage) or ids!=registry.keys() or not (set(SCOPES)|set(BLOCKED)|MANUAL) <= ({a['id'] for a in registered}|{'stackexchange','hnshow'}):
         raise ValueError('source registry mismatch')
     current=audits(data,SCOPES)
     # Historical snapshot dates are unique, no future data or duplicate replay.
@@ -95,7 +98,7 @@ def build(data,history=(),root=ROOT):
         else:
             access='permission-required' if src in BLOCKED else 'manual-only' if src in MANUAL else 'unverified'
             link,note=BLOCKED.get(src,(None,'Automation, commercial use and redistribution rights not verified; no automated collection.'))
-            scope='Limited reviewed public references; no configured metric feed.'
+            scope='Navigation link only; no data feed or copied records.' if src=='starterstory' else 'Limited reviewed public references; no configured metric feed.'
             remediation=reg.get('required',r['nextAction'])
-        rows.append(dict(id=src,name=r['name'],family=reg['family'],access=access,accessNote=note,policyUrl=link or r['url'],url=r['url'],manualStatus=r['manualStatus'],manualObserved=reg.get('observed'),evidenceCount=r['evidenceCount'],autoStatus=status,currentCount=a['count'] if a and status=='ok' else None,lastAttemptAt=past[-1][0].isoformat() if past else None,lastSuccessfulAt=last[0].isoformat() if last else None,lastSuccessfulCount=last[1]['count'] if last else None,lastFailureAt=failures[-1].isoformat() if failures else None,consecutiveFailures=streak if past else None,metrics=sorted({x['metric']+' / '+x['unit'] for x in data['observations'] if x['source']==src}),scope=scope,retention=RETENTION if auto else MANUAL_RETENTION,limitation=r['limitation'],remediation=remediation,error=a.get('error') if a else None))
+        rows.append(dict(id=src,name=r['name'],family=reg['family'],access=access,accessNote=note,policyUrl=link or r['url'],url=r['url'],manualStatus=r['manualStatus'],manualObserved=reg.get('observed'),evidenceCount=r['evidenceCount'],autoStatus=status,currentCount=a['count'] if a and status=='ok' else None,lastAttemptAt=past[-1][0].isoformat() if past else None,lastSuccessfulAt=last[0].isoformat() if last else None,lastSuccessfulCount=last[1]['count'] if last else None,lastFailureAt=failures[-1].isoformat() if failures else None,consecutiveFailures=streak if past else None,metrics=sorted({x['metric']+' / '+x['unit'] for x in data['observations'] if x['source']==src}),scope=scope,retention=RETENTION if auto else 'Source URL and access decision only.' if src=='starterstory' else MANUAL_RETENTION,limitation=r['limitation'],remediation=remediation,error=a.get('error') if a else None))
     return dict(schemaVersion=1,asOf=data['asOf'],policyReviewed='2026-12-17',policy=POLICY,actionsUrl=ACTIONS,rows=rows,counts=dict(Counter(r['access'] for r in rows)),statusCounts=dict(Counter(r['autoStatus'] for r in rows)))
