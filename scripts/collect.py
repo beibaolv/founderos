@@ -184,12 +184,35 @@ def compare(now,old):
         result.append(dict(o,delta=change,comparison=kind,previousPeriod=p["period"] if p else None))
     return result
 
-def collect(fetch=get_json, old=None, clock=None):
+# Keep historical evidence and fixtures intact. Only the active research
+# set is polled or counted in the current dashboard's health denominator.
+DAILY = ("appstore", "github", "hn")
+REVIEW = ("trustmrr", "upwork", "vendor")
+
+def focus_sources(data):
+    from collections import Counter
+    active = DAILY + REVIEW
+    intel, health = data["intelligence"], data["sourceHealth"]
+    catalog = intel["sourceCoverage"]
+    if not set(active).issubset({row["id"] for row in catalog}):
+        raise ValueError("missing active source")
+    data["sourcePolicy"] = dict(daily=DAILY, manualReview=REVIEW,
+        inactive=[row["id"] for row in catalog if row["id"] not in active],
+        scope="Current research only. Prior evidence and launch channels remain separate.")
+    intel["sourceCoverage"] = [row for row in catalog if row["id"] in active]
+    intel["counts"]["registered"] = len(active)
+    health["rows"] = rows = [row for row in health["rows"] if row["id"] in active]
+    health["counts"] = dict(Counter(row["access"] for row in rows))
+    health["statusCounts"] = dict(Counter(row["autoStatus"] for row in rows))
+    data["discovery"]["launches"] = []
+
+def collect(fetch=get_json, old=None, clock=None, sources=None):
     global NOW
     NOW=clock or datetime.now(timezone.utc)
     if NOW.tzinfo is None: raise ValueError("timezone-aware clock required")
     audits=[];observations=[]
-    for k,ad in ADAPTERS.items():
+    for k in (ADAPTERS if sources is None else sources):
+        ad=ADAPTERS[k]
         try:
             records=ad(fetch)
             if not records or len({key(x) for x in records})!=len(records): raise ValueError("empty/duplicate observations")
@@ -230,7 +253,7 @@ def main():
     dest.mkdir(parents=True,exist_ok=True)
     last=dest/"latest.json"
     old=json.loads(last.read_text()) if last.exists() else {}
-    data=collect(old=old)
+    data=collect(old=old, sources=DAILY)
     good=sum(a["status"]=="ok" for a in data["audits"])
     print(json.dumps(data["audits"],ensure_ascii=False,indent=2))
     if good==0:
@@ -241,12 +264,13 @@ def main():
     data["sourceHealth"]=source_health(data,history)
     data["discovery"]=discover(data,history)
     data["productWatch"]=product_watch(history,as_of=data["asOf"][:10])
+    focus_sources(data)
     stamp=datetime.fromisoformat(data["asOf"]).strftime("%Y%m%dT%H%M%SZ")
     serialized=json.dumps(data,ensure_ascii=False,indent=2)+"\n"
     hist=dest/"history";hist.mkdir(exist_ok=True)
     (hist/(stamp+".json")).write_text(serialized,encoding="utf-8")
     tmp=last.with_suffix(".tmp");tmp.write_text(serialized,encoding="utf-8");tmp.replace(last)
-    print(f"PASS: {good}/{len(ADAPTERS)} API adapters; {len(data['observations'])} observations; {len(data['signals'])} research leads.")
+    print(f"PASS: {good}/{len(DAILY)} API adapters; {len(data['observations'])} observations; {len(data['signals'])} research leads.")
     return 0
 
 if __name__=="__main__":sys.exit(main())
