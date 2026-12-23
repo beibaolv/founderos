@@ -116,10 +116,15 @@ try {
  const realFetch=globalThis.fetch;
  try{
   let called=[];
-  globalThis.fetch=async path=>{called.push(path);return {ok:true,json:async()=>called.length===1?{asOf:latest.asOf}:baseline}};
+  globalThis.fetch=async path=>{called.push(path);return {ok:true,json:async()=>path.startsWith('https')?{asOf:latest.asOf}:baseline}};
   assert.equal((await loadSnapshot()).origin,'站点快照');assert.equal(called.length,2);
   called=[];globalThis.fetch=async path=>{called.push(path);if(called.length<3)throw Error('offline');return {ok:true,json:async()=>baseline}};
   assert.equal((await loadSnapshot()).origin,'发布基线（非新采集）');assert.equal(called.length,3);
+  globalThis.fetch=async path=>({ok:true,json:async()=>path.startsWith('https')?baseline:latest});
+  assert.equal((await loadSnapshot()).origin,'站点快照');
+  assert.equal((await loadSnapshot()).data.asOf,latest.asOf);
+  globalThis.fetch=async path=>({ok:true,json:async()=>path.startsWith('https')?latest:baseline});
+  assert.equal((await loadSnapshot()).origin,'GitHub 最新快照');
   globalThis.fetch=async()=>{throw Error('offline')};await assert.rejects(loadSnapshot);
  }finally{globalThis.fetch=realFetch}
  console.log('PASS: actual latest + legacy validation, 10 malformed/unsafe snapshots, valid fallback, offline fallback, total failure');

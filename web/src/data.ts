@@ -1,8 +1,18 @@
 import type {Snapshot,Candidate,Lead} from './types';
 import {validSnapshot} from './snapshotGuard';
 export async function loadSnapshot():Promise<{data:Snapshot;origin:string}> {
- const endpoints=['https://raw.githubusercontent.com/beibaolv/founderos/main/live/latest.json','./live/latest.json','./live/v23-baseline.json'];
- for (const path of endpoints) {try {const r=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)continue;const data:unknown=await r.json();if(!validSnapshot(data))continue;return {data,origin:path.includes('baseline')?'发布基线（非新采集）':path.startsWith('https')?'GitHub 最新快照':'站点快照'};}catch{/* try next */}}
+ const read=async (path:string,origin:string)=>{
+  try{const r=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)return null;const data:unknown=await r.json();return validSnapshot(data)?{data,origin}:null;}catch{return null;}
+ };
+ // A valid but stale cache must not shadow a newer deployed scientific snapshot.
+ const [raw,site]=await Promise.all([
+  read('https://raw.githubusercontent.com/beibaolv/founderos/refs/heads/main/live/latest.json','GitHub 最新快照'),
+  read('./live/latest.json','站点快照')
+ ]);
+ if(raw&&site)return Date.parse(site.data.asOf)>Date.parse(raw.data.asOf)?site:raw;
+ if(raw||site)return (raw??site)!;
+ const baseline=await read('./live/v23-baseline.json','发布基线（非新采集）');
+ if(baseline)return baseline;
  throw new Error('暂时无法读取有效情报快照');
 }
 export const fmt=(n:number|null|undefined)=>n==null?'未知':n.toLocaleString('en-US');

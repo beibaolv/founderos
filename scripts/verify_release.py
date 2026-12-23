@@ -17,7 +17,7 @@ from product_watch import build as product_watch
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = "https://beibaolv.github.io/founderos/"
-RAW = "https://raw.githubusercontent.com/beibaolv/founderos/main/"
+RAW = "https://raw.githubusercontent.com/beibaolv/founderos/refs/heads/main/"
 
 def require(condition, message):
     if not condition:
