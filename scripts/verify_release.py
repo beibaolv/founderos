@@ -66,12 +66,13 @@ def verify_input(data):
 
 def verify_processing(data, history, root=ROOT):
     # Exact replay uses only pre-current immutable history, not the current output itself.
-    expected = {
-        'intelligence': analyze(data, history, root),
-        'sourceHealth': source_health(data, history, root),
-        'discovery': discover(data, history, root),
-        'productWatch': product_watch(history, root, data['asOf'][:10]),
-    }
+    # Rebuild in collector order: source_health/discover consume the full intelligence registry.
+    replay = dict(data)
+    replay['intelligence'] = analyze(replay, history, root)
+    replay['sourceHealth'] = source_health(replay, history, root)
+    replay['discovery'] = discover(replay, history, root)
+    replay['productWatch'] = product_watch(history, root, data['asOf'][:10])
+    expected = {name: replay[name] for name in ('intelligence','sourceHealth','discovery','productWatch')}
     if 'sourcePolicy' in data:
         from collect import focus_sources
         focus_sources(expected)

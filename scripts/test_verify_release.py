@@ -35,8 +35,10 @@ class ReleaseVerificationTests(unittest.TestCase):
         from source_health import build as source_health
         from product_watch import build as product_watch
         data = copy.deepcopy(self.data)
-        data.update(intelligence=analyze(data,self.history),sourceHealth=source_health(data,self.history),
-                    discovery=discover(data,self.history),productWatch=product_watch(self.history,as_of=data['asOf'][:10]))
+        data['intelligence']=analyze(data,self.history)
+        data['sourceHealth']=source_health(data,self.history)
+        data['discovery']=discover(data,self.history)
+        data['productWatch']=product_watch(self.history,as_of=data['asOf'][:10])
         if 'sourcePolicy' in data:
             from collect import focus_sources
             focus_sources(data)
